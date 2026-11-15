@@ -14,6 +14,9 @@ const travelYear = now.getMonth() >= 7 ? now.getFullYear() + 1 : now.getFullYear
 
 export const metadata: Metadata = {
   metadataBase: new URL("https://www.viajapp.app"),
+  other: {
+    "google-adsense-account": "ca-pub-3991602479547271",
+  },
   title: {
     default: "Guía de Viaje a Japón — Todo para tu viaje | ViajApp",
     template: "%s | ViajApp",
