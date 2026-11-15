@@ -4,6 +4,7 @@
 export const TITULAR = {
   nombre: "Antonio Pérez Cortés",
   nif: "76638147P",
-  domicilio: "Calle Anita Adamuz 7 B",
+  // Solo la ciudad: las páginas añaden «, España» o «, Spain» según el idioma.
+  domicilio: "Málaga",
   email: "antpercor@gmail.com",
 };
