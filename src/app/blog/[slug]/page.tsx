@@ -149,9 +149,9 @@ export default async function BlogPostPage({ params }: Props) {
               inLanguage: "es",
               mainEntityOfPage: `https://www.viajapp.app/blog/${post.slug}`,
               author: {
-                "@type": "Organization",
-                name: "ViajApp",
-                url: "https://www.viajapp.app",
+                "@type": "Person",
+                name: "Antonio Pérez Cortés",
+                url: "https://www.viajapp.app/about",
               },
               publisher: {
                 "@type": "Organization",
@@ -190,7 +190,14 @@ export default async function BlogPostPage({ params }: Props) {
         </div>
 
         <h1 className="text-3xl sm:text-4xl font-bold text-gray-900 mb-4">{post.title}</h1>
-        <p className="text-gray-600 text-lg mb-8">{post.description}</p>
+        <p className="text-gray-600 text-lg mb-3">{post.description}</p>
+        <p className="text-sm text-gray-500 mb-8">
+          Por{" "}
+          <Link href="/about" className="text-red-600 hover:underline">
+            Antonio Pérez Cortés
+          </Link>{" "}
+          · Publicado el {post.date}
+        </p>
 
         <div className="prose prose-lg max-w-none">
           {renderContent(post.content)}

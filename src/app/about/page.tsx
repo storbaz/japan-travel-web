@@ -1,95 +1,121 @@
 import type { Metadata } from "next";
+import Link from "next/link";
 
 export const metadata: Metadata = {
-  title: "Quiénes Somos",
-  description: "Conoce al equipo detrás de ViajApp, tu guía de viaje a Japón. Somos viajeros apasionados que ayudan a otros a descubrir Japón de forma auténtica.",
+  title: "Sobre ViajApp",
+  description:
+    "ViajApp es una guía independiente de Japón para hispanohablantes: quién la escribe, cómo se elabora el contenido y cómo se financian las herramientas.",
+  alternates: { canonical: "/about" },
 };
 
 export default function AboutPage() {
   return (
-    <div className="max-w-4xl mx-auto px-4 py-12">
-      <h1 className="text-4xl font-bold text-gray-900 mb-8">Quiénes Somos</h1>
+    <div className="max-w-3xl mx-auto px-4 py-12">
+      <h1 className="text-4xl font-bold text-gray-900 mb-3">Sobre ViajApp</h1>
+      <p className="text-sm text-gray-500 mb-10">Última actualización: 15 de noviembre de 2026</p>
 
       <div className="prose prose-lg max-w-none text-gray-700 space-y-6">
         <section>
-          <h2 className="text-2xl font-bold text-gray-900 mb-3">Nuestra Misión</h2>
           <p>
-            <strong>ViajApp</strong> nació con un objetivo claro: hacer que viajar a Japón sea más fácil, auténtico y accesible para todos. No somos una agencia de viajes — somos viajeros que han recorrido Japón de punta a punta y queremos compartir lo que aprendimos.
+            <strong>ViajApp</strong> es una guía independiente de Japón escrita en español. Nace de un viaje
+            al país y de una frustración muy concreta: preparar el itinerario obliga a saltar entre veinte
+            pestañas, comparar precios en yenes, entender qué cubre el JR Pass y averiguar si el templo que
+            quieres ver cierra los lunes.
           </p>
           <p>
-            Creemos que la mejor forma de descubrir Japón no es seguir a una masa de turistas por los mismos spots, sino vivir como los locales: comer en konbini, pasear por barrios de verdad, y encontrar esos rincones que no aparecen en las guías tradicionales.
+            Aquí reúno esa información en un solo sitio y añado herramientas para resolver las dudas del
+            día a día: planificador de rutas, presupuesto, clima, frases útiles, transporte, equipaje y
+            números de emergencia.
           </p>
         </section>
 
         <section>
-          <h2 className="text-2xl font-bold text-gray-900 mb-3">Qué Ofrecemos</h2>
-          <div className="grid grid-cols-1 md:grid-cols-2 gap-4 not-prose my-6">
-            <div className="bg-red-50 rounded-xl p-4 border border-red-100">
-              <div className="text-xl mb-2">🗾</div>
-              <h3 className="font-bold text-gray-900">Planificación de Viajes</h3>
-              <p className="text-sm text-gray-600">Organiza tu itinerario día por día, calcula presupuestos, y reserva todo desde un solo lugar.</p>
-            </div>
-            <div className="bg-blue-50 rounded-xl p-4 border border-blue-100">
-              <div className="text-xl mb-2">🎌</div>
-              <h3 className="font-bold text-gray-900">Experiencias Auténticas</h3>
-              <p className="text-sm text-gray-600">Descubre lo que hacen los japoneses de verdad: mercados locales, onsen de barrio, konbini life.</p>
-            </div>
-            <div className="bg-green-50 rounded-xl p-4 border border-green-100">
-              <div className="text-xl mb-2">🆓</div>
-              <h3 className="font-bold text-gray-900">Free Tours</h3>
-              <p className="text-sm text-gray-600">Tours gratuitos con guías locales en Tokio, Kioto, Osaka y más ciudades.</p>
-            </div>
-            <div className="bg-purple-50 rounded-xl p-4 border border-purple-100">
-              <div className="text-xl mb-2">💳</div>
-              <h3 className="font-bold text-gray-900">Wallet Digital</h3>
-              <p className="text-sm text-gray-600">Guarda tus tickets, QR codes, y pases en un solo lugar. Con recordatorios automáticos.</p>
-            </div>
-          </div>
+          <h2 className="text-2xl font-bold text-gray-900 mb-3">Quién lo escribe</h2>
+          <p>
+            Escribo y mantengo el sitio yo mismo: <strong>Antonio Pérez Cortés</strong>. Viajé a Japón y
+            traslado aquí lo que aprendí, contrastado con fuentes oficiales cuando hay datos que cambian
+            (horarios, precios, normativa de transporte).
+          </p>
+          <p>
+            No soy una agencia de viajes, no vendo paquetes y no tengo relación con el gobierno japonés ni
+            con ninguna oficina de turismo. Si algo no lo he comprobado personalmente, lo digo o lo enlazo a
+            la fuente.
+          </p>
         </section>
 
         <section>
-          <h2 className="text-2xl font-bold text-gray-900 mb-3">Nuestros Valores</h2>
+          <h2 className="text-2xl font-bold text-gray-900 mb-3">Cómo se elabora el contenido</h2>
           <ul className="space-y-3">
-            <li><strong>Autenticidad:</strong> Todo nuestro contenido está basado en experiencias reales, no en información genérica de internet.</li>
-            <li><strong>Accesibilidad:</strong> La información está disponible en español, el idioma que hablamos los viajeros hispanohablantes.</li>
-            <li><strong>Utilidad práctica:</strong> Cada página, cada herramienta, cada consejo está diseñado para resolver un problema real del viajero.</li>
-            <li><strong>Respeto cultural:</strong> Promovemos un turismo respetuoso con la cultura y costumbres japonesas.</li>
+            <li>
+              <strong>Fuentes oficiales primero.</strong> Para transporte, visados, clima y emergencias se
+              usan la Japan National Tourism Organization (JNTO), la Agencia Meteorológica de Japón (JMA),
+              Japan Railways y las webs de cada aeropuerto o monumento.
+            </li>
+            <li>
+              <strong>Fechas visibles.</strong> Cada artículo indica cuándo se publicó. Cuando cambia un
+              precio o un horario relevante, se actualiza el texto y la fecha.
+            </li>
+            <li>
+              <strong>Sin relleno.</strong> Prefiero una página corta y útil a tres párrafos que repiten lo
+              mismo. Si una sección no aporta, se elimina.
+            </li>
           </ul>
         </section>
 
         <section>
-          <h2 className="text-2xl font-bold text-gray-900 mb-3">Cómo Funciona ViajApp</h2>
+          <h2 className="text-2xl font-bold text-gray-900 mb-3">Cómo se financia</h2>
           <p>
-            ViajApp es una plataforma web y móvil (PWA) que funciona como tu compañero de viaje completo. Puedes:
+            El sitio es gratuito. Se mantiene con enlaces de afiliado: si reservas un hotel, una entrada o
+            un alquiler de coche desde aquí, la plataforma me paga una comisión sin que tú pagues más. Esos
+            enlaces están marcados y nunca condicionan una recomendación: si algo no me parece útil, no
+            aparece.
           </p>
-          <ul className="space-y-2">
-            <li>🌤️ <strong>Ver el clima en tiempo real</strong> de cualquier ciudad japonesa</li>
-            <li>🗣️ <strong>Traducir con la cámara</strong> usando OCR y síntesis de voz</li>
-            <li>💰 <strong>Calcular tu presupuesto</strong> con conversión de divisas en tiempo real</li>
-            <li>⛩️ <strong>Descubrir eventos y festivales</strong> según la estación</li>
-            <li>🗺️ <strong>Explorar el mapa</strong> con restaurantes y lugares de interés</li>
-            <li>💳 <strong>Guardar tus tickets y QR codes</strong> en la wallet digital</li>
-            <li>🆓 <strong>Encontrar free tours</strong> en todas las ciudades principales</li>
-          </ul>
+          <p>
+            También hay espacios publicitarios. Los anuncios no los elige el autor del texto y no influyen
+            en el contenido.
+          </p>
         </section>
 
         <section>
-          <h2 className="text-2xl font-bold text-gray-900 mb-3">Contacto</h2>
+          <h2 className="text-2xl font-bold text-gray-900 mb-3">Correcciones y contacto</h2>
           <p>
-            ¿Tienes preguntas, sugerencias o quieres colaborar con nosotros?
+            Si ves un dato desactualizado, un error o algo que no funciona, escríbeme. Los avisos de
+            correcciones se revisan y, si procede, se corrigen con la fecha de actualización.
           </p>
-          <div className="bg-gray-50 rounded-xl p-6 not-prose">
-            <div className="space-y-3 text-sm">
-              <div><strong>📧 Email:</strong> <a href="mailto:contacto@viajapp.app" className="text-blue-600 hover:underline">contacto@viajapp.app</a></div>
-              <div><strong>🌐 Web:</strong> <a href="https://www.viajapp.app" className="text-blue-600 hover:underline">www.viajapp.app</a></div>
-              <div><strong>📝 Blog:</strong> <a href="https://www.viajapp.app/blog" className="text-blue-600 hover:underline">viajapp.app/blog</a></div>
+          <div className="bg-gray-50 rounded-xl p-6 not-prose space-y-2 text-sm">
+            <div>
+              <strong>Email:</strong>{" "}
+              <a href="mailto:antpercor@gmail.com" className="text-blue-600 hover:underline">
+                antpercor@gmail.com
+              </a>
+            </div>
+            <div>
+              <strong>Web:</strong>{" "}
+              <a href="https://www.viajapp.app" className="text-blue-600 hover:underline">
+                www.viajapp.app
+              </a>
+            </div>
+            <div>
+              <strong>Blog:</strong>{" "}
+              <Link href="/blog" className="text-blue-600 hover:underline">
+                viajapp.app/blog
+              </Link>
             </div>
           </div>
         </section>
 
         <section className="border-t border-gray-200 pt-6">
           <p className="text-sm text-gray-500">
-            ViajApp es un proyecto independiente, creado con pasión por los viajes y por Japón. No estamos afiliados al gobierno japonés ni a ninguna agencia oficial de turismo. Nuestro objetivo es ayudar viajeros hispanohablantes a tener la mejor experiencia posible en Japón.
+            ViajApp es un proyecto independiente. Las marcas y nombres comerciales que aparecen en el sitio
+            pertenecen a sus titulares. Consulta también el{" "}
+            <Link href="/aviso-legal" className="text-blue-600 hover:underline">
+              aviso legal
+            </Link>{" "}
+            y la{" "}
+            <Link href="/privacy" className="text-blue-600 hover:underline">
+              política de privacidad
+            </Link>
+            .
           </p>
         </section>
       </div>
