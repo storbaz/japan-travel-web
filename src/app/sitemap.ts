@@ -65,7 +65,6 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     { path: "/jr-pass", priority: 0.9, changeFrequency: "monthly" as const },
     { path: "/free-tours", priority: 0.9, changeFrequency: "weekly" as const },
     { path: "/authentic", priority: 0.9, changeFrequency: "weekly" as const },
-    { path: "/wallet", priority: 0.8, changeFrequency: "monthly" as const },
     { path: "/flights", priority: 0.8, changeFrequency: "monthly" as const },
     { path: "/vuelo-comodo", priority: 0.8, changeFrequency: "monthly" as const },
     { path: "/jet-lag", priority: 0.8, changeFrequency: "monthly" as const },
@@ -78,7 +77,6 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     { path: "/history", priority: 0.7, changeFrequency: "monthly" as const },
     { path: "/nature", priority: 0.7, changeFrequency: "monthly" as const },
     { path: "/shopping", priority: 0.7, changeFrequency: "monthly" as const },
-    { path: "/forgot-to-buy", priority: 0.8, changeFrequency: "monthly" as const },
     { path: "/tokyo", priority: 0.9, changeFrequency: "weekly" as const },
     { path: "/kyoto", priority: 0.9, changeFrequency: "weekly" as const },
     { path: "/osaka", priority: 0.9, changeFrequency: "weekly" as const },
@@ -100,6 +98,10 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     { path: "/distancia", priority: 0.8, changeFrequency: "monthly" as const },
     { path: "/alojamiento", priority: 0.9, changeFrequency: "monthly" as const },
     { path: "/mapa-util", priority: 0.9, changeFrequency: "monthly" as const },
+    { path: "/aviso-legal", priority: 0.3, changeFrequency: "yearly" as const },
+    { path: "/cookies", priority: 0.3, changeFrequency: "yearly" as const },
+    { path: "/terminos", priority: 0.3, changeFrequency: "yearly" as const },
+    { path: "/privacy", priority: 0.3, changeFrequency: "yearly" as const },
   ];
 
   return [

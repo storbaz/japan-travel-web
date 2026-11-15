@@ -44,6 +44,9 @@ export default function Footer() {
               <Link href="/about" className="block hover:text-white transition">Quiénes Somos</Link>
               <Link href="/contact" className="block hover:text-white transition">Contacto</Link>
               <Link href="/privacy" className="block hover:text-white transition">Politica de Privacidad</Link>
+              <Link href="/cookies" className="block hover:text-white transition">Política de Cookies</Link>
+              <Link href="/aviso-legal" className="block hover:text-white transition">Aviso Legal</Link>
+              <Link href="/terminos" className="block hover:text-white transition">Términos de Uso</Link>
               <Link href="/delete-account" className="block hover:text-white transition">Eliminar cuenta y datos</Link>
             </div>
           </div>
@@ -62,6 +65,9 @@ export default function Footer() {
             <Link href="/about" className="hover:text-white transition">About</Link>
             <Link href="/contact" className="hover:text-white transition">Contact</Link>
             <Link href="/privacy" className="hover:text-white transition">Privacy</Link>
+            <Link href="/cookies" className="hover:text-white transition">Cookies</Link>
+            <Link href="/aviso-legal" className="hover:text-white transition">Legal</Link>
+            <Link href="/terminos" className="hover:text-white transition">Terms</Link>
           </div>
         </div>
       </div>

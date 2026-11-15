@@ -74,8 +74,10 @@ function mergePosts(...sources: BlogPost[][]): BlogPost[] {
 }
 
 export default function BlogPage() {
-  const [posts, setPosts] = useState<BlogPost[]>([]);
-  const [loading, setLoading] = useState(true);
+  const [posts, setPosts] = useState<BlogPost[]>(
+    () => mergePosts([...generatedBlogPosts, ...localPosts] as BlogPost[])
+  );
+  const [loading, setLoading] = useState(false);
   const [activeCat, setActiveCat] = useState("Todos");
   const [page, setPage] = useState(0);
 
