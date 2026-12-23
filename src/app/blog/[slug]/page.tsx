@@ -100,6 +100,7 @@ const sourceHosts = [
   "en.tokyo-skytree.jp",
   "www.himejicastle.jp",
   "arigatojapan.com",
+  "www.mofa.go.jp",
 ];
 
 function renderInline(text: string): ReactNode[] {
