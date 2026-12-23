@@ -81,7 +81,7 @@ El JR Pass te da acceso ilimitado a la red de JR, incluido el **Shinkansen** (tr
 - **14 dias:** ~80,000 yenes
 - **21 dias:** ~100,000 yenes
 
-Antes de comprarlo, calcula si te sale rentable. Si solo haces Tokio-Kioto-Osaka, un billete de ida en shinkansen cuesta ~13,000 yenes, asi que un JR Pass de 7 dias solo se amortiza con al menos 3-4 viajes largos. Puedes usar la calculadora gratuita de ViajApp para comprobarlo.
+Antes de comprarlo, calcula si te sale rentable. Si solo haces Tokio-Kioto-Osaka, un billete de ida en shinkansen cuesta ~13,000 yenes, asi que un JR Pass de 7 dias solo se amortiza con al menos 3-4 viajes largos. Puedes usar la [calculadora gratuita de ViajApp](/jr-pass) para comprobarlo o leer [cuando merece la pena el JR Pass](/blog/merece-la-pena-jr-pass).
 
 ### El Shinkansen (tren bala)
 
@@ -297,7 +297,7 @@ Las konbini como 7-Eleven, Lawson y FamilyMart tienen comida deliciosa y barata.
 
 ## 2. Usa el JR Pass sabiamente
 
-El JR Pass de 7 dias cuesta ~50,000 yenes. Si planeas hacer Tokyo-Kioto-Osaka, se paga solo. Compralo por adelantado en linea.
+El JR Pass de 7 dias cuesta ~50,000 yenes. Si planeas hacer Tokyo-Kioto-Osaka y volver a Tokio, no compensa: los billetes sueltos cuestan unos 28,400 yenes. Mira [cuando merece la pena el JR Pass](/blog/merece-la-pena-jr-pass) antes de comprarlo.
 
 ## 3. Alojamiento en hostales y capsule hotels
 
@@ -747,6 +747,87 @@ Esta guia es el resumen. Si quieres la lista completa con precios orientativos y
 Y cuando aterrices en Narita o Haneda, recuerda que Japón te espera con sus trenes puntuales y su comida increible. Con el vuelo superado, lo mejor esta por llegar.
 
 [cta:equipaje]
+    `,
+  },
+  {
+    slug: "merece-la-pena-jr-pass",
+    title: "¿Merece la pena el JR Pass en 2026? Tres rutas con números",
+    description: "Para Tokio, Kioto y Osaka el JR Pass no compensa. Comparamos su precio de 2026 con los billetes sueltos en tres rutas para que sepas cuándo comprarlo.",
+    category: "Guias",
+    readTime: "5 min",
+    date: "2026-12-23",
+    tags: ["jr pass", "merece la pena jr pass", "jr pass 2026", "precio jr pass", "japan rail pass", "shinkansen precio", "trenes japon"],
+    content: `
+Para la ruta clásica, Tokio, Kioto, Osaka y vuelta a Tokio, **el JR Pass no compensa**: los billetes sueltos cuestan unos 28.400 yenes y el pase de 7 días, 50.000. Empieza a salir a cuenta cuando juntas varios trayectos muy largos en una misma semana, por ejemplo si llegas hasta Fukuoka y vuelves.
+
+## Cuánto cuesta el JR Pass
+
+El precio depende de dónde lo compres. Estos son los del pase ordinario para un adulto:
+
+- **7 días:** 50.000 yenes en la web oficial, 53.000 en agencias fuera de Japón
+- **14 días:** 80.000 yenes en la web oficial, 84.000 en agencias
+- **21 días:** 100.000 yenes en la web oficial, 105.000 en agencias
+
+Los niños de 6 a 11 años pagan la mitad. Con el cambio de finales de diciembre de 2026, 50.000 yenes son unos 290 euros. Confirma el precio en la [web oficial del Japan Rail Pass](https://japanrailpass.net/en/purchase/price/) antes de pagar.
+
+## Tres rutas con números
+
+He sumado asientos reservados en trenes Hikari, Kodama o Sakura, que son los que cubre el pase, en temporada normal y con las [tarifas de smartEX](https://smart-ex.jp/en/product/plan/service/), la web oficial de reservas. En taquilla pagarás unos 200 yenes más por trayecto.
+
+### Ruta 1: Tokio, Kioto, Osaka y vuelta a Tokio
+
+- Tokio a Kioto: 13.650 yenes
+- Kioto a Osaka en tren local: 580 yenes
+- Osaka a Tokio: 14.200 yenes
+- **Total: 28.430 yenes. Con el pase pagarías 21.570 de más.**
+
+### Ruta 2: Tokio, Kioto, Hiroshima y vuelta a Tokio
+
+- Tokio a Kioto: 13.650 yenes
+- Kioto a Hiroshima: 11.100 yenes
+- Hiroshima a Tokio: 18.710 yenes
+- **Total: 43.460 yenes. El pase sigue costando 6.540 más.** Solo se acerca si añades otras excursiones en trenes JR.
+
+### Ruta 3: Tokio, Kioto, Hiroshima, Fukuoka y vuelta a Tokio
+
+- Tokio a Kioto: 13.650 yenes
+- Kioto a Hiroshima: 11.100 yenes
+- Hiroshima a Fukuoka: 8.900 yenes
+- Fukuoka a Tokio: 22.550 yenes
+- **Total: 56.200 yenes. Aquí el pase ahorra 6.200**, siempre que hagas los cuatro trayectos en 7 días.
+
+¿Tu ruta es otra? Prueba con la calculadora:
+
+[cta:jrpass]
+
+## El truco que más ahorra: no volver a Tokio
+
+Si llegas a Tokio y te vas desde Osaka, te quitas el tren de vuelta. La ruta 1 baja de 28.430 a 14.230 yenes, además de ahorrarte unas dos horas y media de viaje. Compara el precio de ese vuelo antes de pensar en el pase.
+
+## Lo que el pase no incluye
+
+- **Nozomi y Mizuho**, los trenes más rápidos. Puedes subir pagando un [suplemento](https://japanrailpass.net/en/use/special-ticket/): 4.960 yenes entre Tokio y Kioto y 6.500 entre Tokio e Hiroshima, por trayecto. El Nozomi tarda unas 2 horas y 15 minutos hasta Kioto y el Hikari unos 25 minutos más.
+- **El metro** de Tokio, Kioto y Osaka.
+- **Los trenes privados.** Para Hakone, por ejemplo, el pase solo te lleva hasta Odawara.
+
+Sí incluye el monorraíl del aeropuerto de Haneda y el ferri de JR a Miyajima, salvo la tasa de visitante de 100 yenes.
+
+## Si pasas por Kanazawa
+
+Mira el [Hokuriku Arch Pass](https://www.westjr.co.jp/travel-information/en/tickets-passes/other/hokuriku-arch-pass/), que une Tokio con Kioto y Osaka por Kanazawa. Cuesta 35.000 yenes y dura 7 días. De Tokio a Kioto por Kanazawa pagarías unos 22.100 yenes en billetes sueltos, así que compensa si haces ese camino de ida y vuelta, pero no para un solo sentido.
+
+## Cómo decidir en un minuto
+
+1. Apunta solo los trayectos entre ciudades. Los viajes en metro no cuentan.
+2. Mira cuántos caben en 7 días seguidos, que es como corre el pase.
+3. Si suman menos de 50.000 yenes, compra billetes sueltos.
+4. Si suman más, compra el pase en la web oficial, que es más barata que las agencias y te deja reservar asientos antes de llegar.
+
+Cuando sepas cuánto se va en trenes, añádelo al resto del viaje:
+
+[cta:presupuesto]
+
+Precios consultados el 23 de diciembre de 2026. Los trenes cambian de tarifa según la temporada.
     `,
   },
 ];

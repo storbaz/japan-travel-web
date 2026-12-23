@@ -119,7 +119,7 @@ export default function BudgetPage() {
         title="¿Cuánto cuesta viajar a Japón?"
         paragraphs={[
           "El presupuesto diario de Japón sorprende a la mayoría de viajeros: se puede dormir en un hostal por 3.000-4.000 yenes (20-27 euros), comer ramen por 1.000 yenes y moverse en metro por 200-300 yenes por trayecto. Con una media de 10.000 yenes (65 euros) al día vives con comodidad, y por 15.000 yenes o más añades cenas en restaurantes con reserva y alojamiento en hoteles céntricos. El alojamiento es la partida que más pesa, especialmente en temporada alta.",
-          "El transporte interurbano es el segundo gran gasto. El shinkansen Tokio-Kioto cuesta unos 14.000 yenes (91 euros) por trayecto; si haces varias ciudades, el JR Pass o los billetes de 14 días pueden ahorrarte cientos de euros. Dentro de las ciudades, la tarjeta Suica o Pasmo mantiene cada trayecto por debajo de 350 yenes.",
+          "El transporte interurbano es el segundo gran gasto. El shinkansen Tokio-Kioto cuesta unos 14.000 yenes (81 euros) por trayecto; el JR Pass de 7 días cuesta 50.000 yenes y solo compensa si encadenas varios trayectos muy largos, así que suma antes tus billetes. Dentro de las ciudades, la tarjeta Suica o Pasmo mantiene cada trayecto por debajo de 350 yenes.",
           "Las entradas a atracciones suman: TeamLab Planets cuesta 2.400 yenes, la Tokyo Skytree unos 2.100 yenes y un onsen entre 1.000 y 2.000 yenes. Tenlo en cuenta al planificar el día a día. Esta calculadora te da una estimación realista combinando ciudad, estilo de viaje y duración, y la puedes usar para ajustar tu ruta y tu hucha.",
         ]}
         faqs={[

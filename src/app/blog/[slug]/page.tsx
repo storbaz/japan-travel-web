@@ -91,6 +91,8 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   };
 }
 
+const officialHosts = ["japanrailpass.net", "smart-ex.jp", "www.westjr.co.jp"];
+
 function renderInline(text: string): ReactNode[] {
   return text.split(/(\*\*[^*]+\*\*|\[[^\]]*\]\([^)]*\))/g).map((part, j) => {
     if (/^\*\*[^*]+\*\*$/.test(part)) {
@@ -98,8 +100,17 @@ function renderInline(text: string): ReactNode[] {
     }
     const linkMatch = part.match(/^\[([^\]]*)\]\(([^)]*)\)$/);
     if (linkMatch) {
+      const internalPath = linkMatch[2].replace(/^https?:\/\/(www\.)?viajapp\.app(?=\/)/, "");
+      if (internalPath.startsWith("/")) {
+        return (
+          <Link key={j} href={internalPath} className="text-red-600 hover:text-red-700 underline">
+            {linkMatch[1]}
+          </Link>
+        );
+      }
+      const isOfficial = officialHosts.some((host) => linkMatch[2].startsWith(`https://${host}/`));
       return (
-        <a key={j} href={linkMatch[2]} target="_blank" rel="noopener noreferrer sponsored" className="text-red-600 hover:text-red-700 underline break-all">
+        <a key={j} href={linkMatch[2]} target="_blank" rel={isOfficial ? "noopener noreferrer" : "noopener noreferrer sponsored"} className="text-red-600 hover:text-red-700 underline break-all">
           {linkMatch[1]}
         </a>
       );
@@ -111,10 +122,10 @@ function renderInline(text: string): ReactNode[] {
 function renderContent(content: string) {
   return content.split("\n").map((line, i) => {
     if (line.startsWith("## ")) return <h2 key={i} className="text-2xl font-bold text-gray-900 mt-8 mb-4">{line.replace("## ", "")}</h2>;
-    if (line.startsWith("### ")) return <h3 key={i} className="text-xl font-bold text-gray-800 mt-6 mb-3">{line.replace("### ", "")}</h3>;
+    if (line.startsWith("### ")) return <h3 key={i} className="text-xl font-bold text-gray-900 mt-6 mb-3">{line.replace("### ", "")}</h3>;
     if (line.startsWith("**") && line.endsWith("**")) return <p key={i} className="font-bold text-gray-900 mt-4 mb-2">{line.replace(/\*\*/g, "")}</p>;
     if (line.startsWith("- ")) return <li key={i} className="text-gray-700 ml-4 mb-1 list-disc">{renderInline(line.replace("- ", ""))}</li>;
-    if (line.match(/^\d+\./)) return <li key={i} className="text-gray-700 ml-4 mb-1 list-decimal">{renderInline(line.replace(/^\d+\.\s*/, ""))}</li>;
+    if (line.match(/^\d+\./)) return <li key={i} value={parseInt(line, 10)} className="text-gray-700 ml-4 mb-1 list-decimal">{renderInline(line.replace(/^\d+\.\s*/, ""))}</li>;
     if (line.trim() === "") return <br key={i} />;
     const ctaMatch = line.match(/^\[cta:([a-z0-9]+)\]$/);
     if (ctaMatch) return <ToolCta key={i} tool={ctaMatch[1]} />;

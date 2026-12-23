@@ -105,7 +105,7 @@ export default function TipsPage() {
           "Las compras también tienen su truco: las tiendas tax-free (libres de impuestos) te devuelven el 8-10% en compras superiores a 5.000 yenes en una misma tienda el mismo día, mostrando el pasaporte. Los supermercados bajan los precios de la comida preparada a partir de las 19:00-20:00, y los 100-yen shops (Daiso, Seria) son ideales para artículos de viaje baratos.",
         ]}
         faqs={[
-          { q: "¿Vale la pena el JR Pass en 2026?", a: "Depende del recorrido. Con una ruta Tokio-Kioto-Osaka de ida y vuelta, sí. Si solo vas a una ciudad o haces trayectos cortos, no. Compara el coste del pass con la suma de tus billetes individuales en el planificador de ViajApp." },
+          { q: "¿Vale la pena el JR Pass en 2026?", a: "Depende del recorrido. Con Tokio-Kioto-Osaka y vuelta a Tokio, no: los billetes sueltos cuestan unos 28.400 yenes y el pase de 7 días, 50.000. Puede compensar si haces varios trayectos muy largos en una semana, como llegar hasta Fukuoka y volver. Compáralo con tu ruta en la calculadora de JR Pass de ViajApp." },
           { q: "¿Se puede pagar con tarjeta en Japón?", a: "En tiendas, hoteles y restaurantes de ciudades grandes sí. Pero el efectivo sigue siendo necesario en pueblos, mercados y restaurantes familiares. Lleva siempre yenes encima y saca en cajeros de 7-Eleven o Japan Post." },
           { q: "¿Cuál es el mejor truco para ahorrar en comida?", a: "Desayunar y cenar en konbini, comer el plato del día en las plantas de comida de los centros comerciales y probar el sushi de cinta transportadora. Se come bien por 10-15 euros al día." },
         ]}

@@ -556,7 +556,7 @@ function getRouteExplanation(arrival: string, departure: string, interests: Inte
   const reasons: string[] = [];
   if (arrCity === "tokyo" && depCity === "osaka") {
     reasons.push("Ruta clásica este→oeste: llegas por Tokio y vuelves desde Osaka/Kansai");
-    reasons.push("Aprovechas elJR Pass al máximo viajando en línea recta");
+    reasons.push("Te ahorras el tren de vuelta a Tokio");
   } else if (arrCity === "osaka" && depCity === "tokyo") {
     reasons.push("Ruta oeste→este: llegas por Kansai y terminas en Tokio");
     reasons.push("Evitas volumen de equipaje al final del viaje");
@@ -1138,7 +1138,7 @@ export default function TripPlannerPage() {
                 <div className="text-2xl mb-1">🚄</div>
                 <div className="font-bold">JR Pass {days <= 7 ? "7d" : days <= 14 ? "14d" : "Sin pass"}</div>
                 <div className="text-sm text-gray-500">
-                  {days <= 7 ? "~230€" : days <= 14 ? "~370€" : "Compra billetes sueltos"}
+                  {days <= 7 ? "~290€, solo si haces varios trayectos largos" : days <= 14 ? "~460€, solo si haces varios trayectos largos" : "Compra billetes sueltos"}
                 </div>
               </div>
             </div>

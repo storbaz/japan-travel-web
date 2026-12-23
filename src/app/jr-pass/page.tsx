@@ -3,6 +3,7 @@
 import { useState, useMemo } from "react";
 import SeoContent from "@/components/SeoContent";
 import RelatedTools from "@/components/RelatedTools";
+import { useExchangeRate, yenToEur } from "@/hooks/useExchangeRate";
 
 interface RouteStop {
   city: string;
@@ -24,57 +25,55 @@ const cities = [
 ];
 
 const shinkansenFares: Record<string, number> = {
-  "osaka-tokyo": 14720,
-  "kyoto-tokyo": 13320,
-  "nagoya-tokyo": 11300,
-  "hiroshima-tokyo": 19760,
-  "hakone-tokyo": 3500,
-  "kanazawa-tokyo": 14380,
-  "nikko-tokyo": 5500,
-  "kamakura-tokyo": 950,
-  "nara-tokyo": 14500,
-  "kyoto-osaka": 2860,
-  "hiroshima-osaka": 10780,
-  "nagoya-osaka": 6680,
-  "nara-osaka": 820,
-  "kanazawa-osaka": 7260,
-  "fukuoka-osaka": 10780,
-  "hiroshima-kyoto": 12200,
-  "kyoto-nara": 720,
-  "kanazawa-kyoto": 4560,
-  "hiroshima-nagoya": 11760,
-  "kanazawa-nagoya": 4580,
-  "fukuoka-hiroshima": 9180,
+  "osaka-tokyo": 14200,
+  "kyoto-tokyo": 13650,
+  "nagoya-tokyo": 10890,
+  "hiroshima-tokyo": 18710,
+  "fukuoka-tokyo": 22550,
+  "hakone-tokyo": 3610,
+  "kanazawa-tokyo": 14600,
+  "nikko-tokyo": 5790,
+  "sapporo-tokyo": 29920,
+  "nagoya-osaka": 6270,
+  "hiroshima-osaka": 10220,
+  "fukuoka-osaka": 15080,
+  "kanazawa-osaka": 9210,
+  "kyoto-nagoya": 5500,
+  "hiroshima-kyoto": 11100,
+  "fukuoka-kyoto": 15730,
+  "kanazawa-kyoto": 7520,
+  "hiroshima-nagoya": 13870,
+  "fukuoka-nagoya": 18160,
+  "kanazawa-nagoya": 9080,
+  "fukuoka-hiroshima": 8900,
 };
 
 const localFares: Record<string, number> = {
-  "nikko-tokyo": 2000,
-  "kamakura-tokyo": 950,
-  "nara-osaka": 820,
+  "kamakura-tokyo": 1040,
+  "nara-osaka": 840,
   "kyoto-nara": 720,
-  "hakone-tokyo": 2300,
   "kyoto-osaka": 580,
 };
 
 const jrPassPrices = [
-  { id: "7day", days: 7, name: "JR Pass 7 días", price: 50000, priceEur: 311 },
-  { id: "14day", days: 14, name: "JR Pass 14 días", price: 80000, priceEur: 497 },
-  { id: "21day", days: 21, name: "JR Pass 21 días", price: 100000, priceEur: 621 },
+  { id: "7day", days: 7, name: "JR Pass 7 días", price: 50000 },
+  { id: "14day", days: 14, name: "JR Pass 14 días", price: 80000 },
+  { id: "21day", days: 21, name: "JR Pass 21 días", price: 100000 },
 ];
 
 // Sugerencias de day trips desde cada ciudad (solo JR lines incluidas en el pass)
 const dayTripSuggestions: Record<string, { city: string; fare: number; desc: string }[]> = {
   tokyo: [
-    { city: "kamakura", fare: 950, desc: "Templo Great Buddha" },
-    { city: "nikko", fare: 5500, desc: "Tosho-gu Shrine" },
-    { city: "hakone", fare: 3500, desc: "Onsen + vistas Fuji" },
+    { city: "kamakura", fare: 1040, desc: "Templo Great Buddha" },
+    { city: "nikko", fare: 5790, desc: "Tosho-gu Shrine" },
+    { city: "hakone", fare: 3610, desc: "Onsen + vistas Fuji, en JR hasta Odawara" },
   ],
   kyoto: [
     { city: "nara", fare: 720, desc: "Ciervos + templos" },
     { city: "osaka", fare: 580, desc: "Dotonbori + street food" },
   ],
   osaka: [
-    { city: "nara", fare: 820, desc: "Todai-ji + ciervos" },
+    { city: "nara", fare: 840, desc: "Todai-ji + ciervos" },
     { city: "kyoto", fare: 580, desc: "Templos + geishas" },
   ],
   hiroshima: [
@@ -87,20 +86,38 @@ function getRouteKey(a: string, b: string): string {
   return `${sorted[0]}-${sorted[1]}`;
 }
 
-function getFare(from: string, to: string): number {
+type Fare = { fare: number; type: "shinkansen" | "local" };
+
+function getDirectFare(from: string, to: string): Fare | null {
   const key = getRouteKey(from, to);
-  return shinkansenFares[key] || localFares[key] || 3000;
+  if (shinkansenFares[key] !== undefined) return { fare: shinkansenFares[key], type: "shinkansen" };
+  if (localFares[key] !== undefined) return { fare: localFares[key], type: "local" };
+  return null;
+}
+
+function getFare(from: string, to: string): Fare {
+  const direct = getDirectFare(from, to);
+  if (direct) return direct;
+
+  const best: Record<string, number> = { [from]: 0 };
+  const pending = new Set(cities.map((c) => c.id));
+  while (pending.size > 0) {
+    const current = [...pending].reduce((a, b) => ((best[a] ?? Infinity) <= (best[b] ?? Infinity) ? a : b));
+    pending.delete(current);
+    for (const next of pending) {
+      const leg = getDirectFare(current, next);
+      if (leg) best[next] = Math.min(best[next] ?? Infinity, best[current] + leg.fare);
+    }
+  }
+  return { fare: best[to], type: "shinkansen" };
 }
 
 function formatYen(yen: number): string {
   return `¥${yen.toLocaleString()}`;
 }
 
-function formatEur(yen: number): string {
-  return `~${Math.round(yen * 0.0062)}€`;
-}
-
 export default function JRPassCalculatorPage() {
+  const { rate } = useExchangeRate();
   const [route, setRoute] = useState<RouteStop[]>([
     { city: "tokyo" },
     { city: "kyoto" },
@@ -143,10 +160,8 @@ export default function JRPassCalculatorPage() {
       const from = route[i].city;
       const to = route[i + 1].city;
       if (from === to) continue;
-      const key = getRouteKey(from, to);
-      const isShinkansen = shinkansenFares[key] !== undefined;
-      const fare = isShinkansen ? shinkansenFares[key] : localFares[key] || 3000;
-      segments.push({ from, to, fare, type: isShinkansen ? "shinkansen" : "local" });
+      const { fare, type } = getFare(from, to);
+      segments.push({ from, to, fare, type });
       totalIndividual += fare;
     }
 
@@ -157,10 +172,9 @@ export default function JRPassCalculatorPage() {
       const firstCity = route[0].city;
       const lastCity = route[route.length - 1].city;
       if (firstCity !== lastCity) {
-        const key = getRouteKey(firstCity, lastCity);
-        const isShinkansen = shinkansenFares[key] !== undefined;
-        returnFare = isShinkansen ? shinkansenFares[key] : localFares[key] || 3000;
-        returnSegment = { from: lastCity, to: firstCity, fare: returnFare, type: isShinkansen ? "shinkansen" : "local" };
+        const { fare, type } = getFare(lastCity, firstCity);
+        returnFare = fare;
+        returnSegment = { from: lastCity, to: firstCity, fare, type };
       }
     }
 
@@ -173,11 +187,9 @@ export default function JRPassCalculatorPage() {
       const suggestions = dayTripSuggestions[stop.city] || [];
       suggestions.forEach((sug) => {
         if (!visitedCities.has(sug.city)) {
-          const key = getRouteKey(stop.city, sug.city);
-          const isShinkansen = shinkansenFares[key] !== undefined;
-          const fare = isShinkansen ? shinkansenFares[key] : sug.fare;
-          suggestedSegments.push({ from: stop.city, to: sug.city, fare, type: isShinkansen ? "shinkansen" : "local" });
-          suggestedTotal += fare;
+          const type = getDirectFare(stop.city, sug.city)?.type ?? "local";
+          suggestedSegments.push({ from: stop.city, to: sug.city, fare: sug.fare, type });
+          suggestedTotal += sug.fare;
           visitedCities.add(sug.city);
         }
       });
@@ -248,7 +260,7 @@ export default function JRPassCalculatorPage() {
       <div className="text-center mb-10">
         <h1 className="text-4xl font-bold text-gray-900 mb-3">🚄 Calculadora JR Pass</h1>
         <p className="text-lg text-gray-600 max-w-xl mx-auto">
-          Introduce tu ruta y te decimos si el JR Pass te ahorra dinero. Compara con precios reales de Shinkansen.
+          Introduce tu ruta y te decimos si el JR Pass te ahorra dinero. Compara con tarifas de shinkansen de 2026 en asiento reservado.
         </p>
       </div>
 
@@ -363,13 +375,13 @@ export default function JRPassCalculatorPage() {
                 {analysis.returnFare > 0 && (
                   <div className="flex justify-between">
                     <span className="text-amber-800">Con viaje de vuelta</span>
-                    <span className="font-medium text-amber-900">{formatYen(analysis.totalWithReturn)} ({formatEur(analysis.totalWithReturn)})</span>
+                    <span className="font-medium text-amber-900">{formatYen(analysis.totalWithReturn)} ({yenToEur(analysis.totalWithReturn, rate)})</span>
                   </div>
                 )}
                 {analysis.suggestedTotal > 0 && (
                   <div className="flex justify-between">
                     <span className="text-amber-800">Con vuelta + day trips</span>
-                    <span className="font-medium text-amber-900">{formatYen(analysis.totalWithEverything)} ({formatEur(analysis.totalWithEverything)})</span>
+                    <span className="font-medium text-amber-900">{formatYen(analysis.totalWithEverything)} ({yenToEur(analysis.totalWithEverything, rate)})</span>
                   </div>
                 )}
               </div>
@@ -380,7 +392,7 @@ export default function JRPassCalculatorPage() {
             <div className="bg-white rounded-xl shadow-sm border border-gray-100 p-5">
               <h3 className="font-bold text-gray-900 mb-3">💰 Sin JR Pass</h3>
               <div className="text-3xl font-bold text-red-600 mb-1">{formatYen(analysis.totalIndividual)}</div>
-              <div className="text-sm text-gray-500 mb-4">{formatEur(analysis.totalIndividual)}</div>
+              <div className="text-sm text-gray-500 mb-4">{yenToEur(analysis.totalIndividual, rate)}</div>
               <div className="space-y-2">
                 {analysis.segments.map((seg, i) => (
                   <div key={i} className="flex justify-between text-sm">
@@ -401,7 +413,7 @@ export default function JRPassCalculatorPage() {
               {analysis.bestPass ? (
                 <>
                   <div className="text-3xl font-bold text-green-600 mb-1">{formatYen(analysis.bestPass.price)}</div>
-                  <div className="text-sm text-gray-500 mb-4">{formatEur(analysis.bestPass.price)}</div>
+                  <div className="text-sm text-gray-500 mb-4">{yenToEur(analysis.bestPass.price, rate)}</div>
                   <div className="bg-green-50 rounded-lg p-3 mb-3">
                     <div className="font-medium text-green-800">{analysis.bestPass.name}</div>
                     <div className="text-sm text-green-600">Válido {analysis.bestPass.days} días — {analysis.numDays} días estimados en tu ruta</div>
@@ -414,7 +426,7 @@ export default function JRPassCalculatorPage() {
                   </div>
                   {analysis.recommendsDirect && (
                     <div className="mt-3 bg-green-50 rounded-lg p-3 text-sm text-green-800 font-medium">
-                      ✅ Te ahorras {formatYen(analysis.savingDirect)} ({formatEur(analysis.savingDirect)})
+                      ✅ Te ahorras {formatYen(analysis.savingDirect)} ({yenToEur(analysis.savingDirect, rate)})
                     </div>
                   )}
                   {!analysis.recommendsDirect && analysis.recommendsWithReturn && (
@@ -464,12 +476,12 @@ export default function JRPassCalculatorPage() {
           <div className="bg-gray-50 rounded-xl p-5">
             <h3 className="font-bold text-gray-900 mb-3">💡 Tips para ahorrar</h3>
             <ul className="space-y-2 text-sm text-gray-700">
-              <li>• <strong>Compra el JR Pass online antes del viaje</strong> — es más barato que en Japón</li>
-              <li>• <strong>El JR Pass no cubre Nozomi/Mizuho</strong> — usa Hikari o Kodama (más lentos pero incluidos)</li>
+              <li>• <strong>Compra el JR Pass en la web oficial</strong> — las agencias lo venden 3.000-5.000 yenes más caro</li>
+              <li>• <strong>Nozomi y Mizuho llevan suplemento</strong> — 4.960 yenes entre Tokio y Kioto; Hikari, Sakura y Kodama están incluidos</li>
               <li>• <strong>Para viajes cortos</strong>, un billete suelto suele ser más barato</li>
-              <li>• <strong>Si haces Tokyo→Kioto→Osaka→Tokio</strong>, el pass casi siempre merece la pena</li>
-              <li>• <strong>Incluye day trips</strong> — Nara, Kamakura, Nikko y Hakone están incluidos en el pass</li>
-              <li>• <strong>Actívalo en el aeropuerto</strong> al llegar para maximizar los días</li>
+              <li>• <strong>Si solo haces Tokio→Kioto→Osaka→Tokio</strong>, el pass no compensa: los billetes sueltos cuestan unos 28.400 yenes</li>
+              <li>• <strong>Incluye day trips</strong> — Nara, Kamakura y Nikko se pueden hacer en trenes JR; para Hakone, el pass solo te lleva hasta Odawara</li>
+              <li>• <strong>Empiézalo el día de tu primer trayecto largo</strong> — los días son consecutivos, así que no lo gastes en la ciudad de llegada</li>
             </ul>
           </div>
 
@@ -485,14 +497,14 @@ export default function JRPassCalculatorPage() {
       <SeoContent
         title="¿Merece la pena el JR Pass?"
         paragraphs={[
-          "El Japan Rail Pass es un pase que permite viajar ilimitadamente en los trenes de JR (incluido el shinkansen) durante 7, 14 o 21 días. En 2026 los precios del pase ordinario son de 50.000, 80.000 y 100.000 yenes respectivamente (el Green Car cuesta más), así que la decisión de comprarlo debe basarse en tus rutas y no en el instinto. La regla de oro: si vas a hacer un Tokio-Kioto-Osaka de ida y vuelta o más, el pase casi siempre compensa.",
-          "El pase no cubre los trenes Nozomi y Mizuho, los más rápidos del shinkansen; tendrás que usar Hikari o Kodama, que son apenas 10-15 minutos más lentos y sí están incluidos. También cubre los trenes locales de JR dentro de las ciudades (como la línea Yamanote de Tokio), el Narita Express desde el aeropuerto y ferris a Miyajima. No cubre el metro, ni los trenes privados (Kintetsu, Hankyu) ni los autobuses urbanos.",
-          "Desde hace unos años puedes comprar el pase oficial online en la web de JR antes de viajar y canjearlo en las oficinas de las estaciones principales o en los aeropuertos. La activación (el día que se empieza a contar) la eliges tú al canjearlo, así que conviene activarlo un día antes de empezar los trayectos largos. Esta calculadora compara el coste del pase con tus billetes reales para que no dejes dinero en la mesa.",
+          "El Japan Rail Pass es un pase que permite viajar ilimitadamente en los trenes de JR (incluido el shinkansen) durante 7, 14 o 21 días. En 2026 los precios del pase ordinario son de 50.000, 80.000 y 100.000 yenes respectivamente (el Green Car cuesta más), así que la decisión de comprarlo debe basarse en tus rutas y no en el instinto. Tokio-Kioto-Osaka con vuelta a Tokio cuesta unos 28.400 yenes en billetes sueltos, así que ahí no compensa. Empieza a salir a cuenta cuando sumas más de 50.000 yenes en 7 días, por ejemplo llegando hasta Fukuoka y volviendo.",
+          "Los trenes Nozomi y Mizuho, los más rápidos del shinkansen, exigen pagar un suplemento aunque tengas el pase: 4.960 yenes entre Tokio y Kioto. El Hikari sí está incluido y tarda unos 25 minutos más en ese trayecto. También cubre los trenes locales de JR dentro de las ciudades (como la línea Yamanote de Tokio), el Narita Express desde el aeropuerto y ferris a Miyajima. No cubre el metro, ni los trenes privados (Kintetsu, Hankyu) ni los autobuses urbanos.",
+          "Puedes comprar el pase en la web oficial de JR antes de viajar y recogerlo con tu pasaporte en las estaciones principales o en los aeropuertos. El día en que empieza a contar lo eliges tú, así que haz que coincida con tu primer trayecto largo. Esta calculadora usa tarifas de asiento reservado en temporada normal; si no hay tarifa directa entre dos ciudades, suma los tramos, así que tómala como una estimación.",
         ]}
         faqs={[
-          { q: "¿Cuánto cuesta el JR Pass en 2026?", a: "El pase ordinario cuesta 50.000 yenes (7 días), 80.000 (14 días) y 100.000 (21 días). El Green Car (primera clase) sale por 70.000, 110.000 y 140.000 yenes. Compra online antes del viaje para evitar colas." },
+          { q: "¿Cuánto cuesta el JR Pass en 2026?", a: "El pase ordinario cuesta 50.000 yenes (7 días), 80.000 (14 días) y 100.000 (21 días). El Green Car (primera clase) sale por 70.000, 110.000 y 140.000 yenes. Son los precios de la web oficial; en agencias fuera de Japón cuesta algo más." },
           { q: "¿El JR Pass incluye el metro de Tokio?", a: "No. Solo los trenes de JR (líneas Yamanote, Chuo, Saikyo, el Narita Express y el shinkansen). El metro de Tokio y Osaka y los trenes privados van aparte: usa Suica/Pasmo para esos." },
-          { q: "¿Puedo usar el shinkansen con el JR Pass?", a: "Sí, excepto los servicios Nozomi y Mizuho. Reserva plaza gratis en taquilla para asegurar asiento en los trayectos largos, sobre todo en temporada alta." },
+          { q: "¿Puedo usar el shinkansen con el JR Pass?", a: "Sí. En los Nozomi y Mizuho tienes que pagar además un suplemento por trayecto. Reserva plaza gratis en taquilla para asegurar asiento en los trayectos largos, sobre todo en temporada alta." },
         ]}
       />
 

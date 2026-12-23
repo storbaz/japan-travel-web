@@ -150,13 +150,13 @@ const reservations: Reservation[] = [
     platform: "官方网站 / Agencias",
     platformUrl: "https://www.japan-bullettrain.com/?via=antonio-perez-cortes",
     tips: [
-      "Compra online antes del viaje (más barato que en Japón)",
-      "Actívalo en el aeropuerto al llegar",
+      "Cómpralo antes del viaje: la web oficial es más barata que las agencias",
+      "Empiézalo el día de tu primer trayecto largo, no al llegar",
       "7 días: ~50,000¥ | 14 días: ~80,000¥",
-      "Solo vale la pena si haces Tokio-Kioto-Osaka",
-      "No cubre todos los trenes (excluye Nozomi/Mizuho)",
+      "Tokio-Kioto-Osaka no lo amortiza; suma antes tus billetes",
+      "Nozomi y Mizuho llevan suplemento",
     ],
-    price: "50,000-140,000 yenes (~300-850€)",
+    price: "50,000-140,000 yenes (~290-810€)",
     altBooking: ["JR官方网站", "Agencias de viaje"],
   },
   {

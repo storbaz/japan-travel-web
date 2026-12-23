@@ -5,6 +5,13 @@ import { API_URL } from "@/lib/api";
 import { SkeletonCards } from "@/components/Skeleton";
 import { useExchangeRate, yenToEur } from "@/hooks/useExchangeRate";
 
+const jrPassTips = [
+  "Tokio-Kioto-Osaka con vuelta a Tokio cuesta unos 28.400 yenes en billetes sueltos: el pase de 7 días no compensa",
+  "Empieza a compensar cuando sumas más de 50.000 yenes de trenes en 7 días seguidos",
+  "Nozomi y Mizuho llevan suplemento; Hikari, Sakura y Kodama están incluidos",
+  "Recógelo con tu pasaporte y reserva los asientos gratis",
+];
+
 export default function TransportPage() {
   const [tab, setTab] = useState("jrpass");
   const [data, setData] = useState<any>(null);
@@ -45,8 +52,8 @@ export default function TransportPage() {
             <div className="text-2xl">🚄</div>
             <div>
               <h3 className="font-bold text-gray-900">Comprar JR Pass</h3>
-              <p className="text-sm text-gray-600">Los mejores precios en JRPass.com. Envio a domicilio o recogida en aeropuerto.</p>
-              <a href="https://www.jrpass.com" target="_blank" rel="noopener noreferrer" className="inline-block mt-2 bg-blue-600 text-white text-sm font-medium px-4 py-2 rounded-lg hover:bg-blue-700 transition">
+              <p className="text-sm text-gray-600">La web oficial es más barata que las agencias. Lo recoges en Japón con tu pasaporte.</p>
+              <a href="https://japanrailpass.net/en/" target="_blank" rel="noopener noreferrer" className="inline-block mt-2 bg-blue-600 text-white text-sm font-medium px-4 py-2 rounded-lg hover:bg-blue-700 transition">
                 Comprar JR Pass ↗
               </a>
             </div>
@@ -80,7 +87,7 @@ export default function TransportPage() {
           </div>
           <div className="bg-white rounded-xl shadow-sm border border-gray-100 p-6">
             <h3 className="font-bold text-lg mb-3">Consejos</h3>
-            <ul className="space-y-2">{data.tips?.map((tip: string, i: number) => <li key={i} className="text-gray-700">• {tip}</li>)}</ul>
+            <ul className="space-y-2">{jrPassTips.map((tip, i) => <li key={i} className="text-gray-700">• {tip}</li>)}</ul>
           </div>
         </div>
       ) : tab === "connections" && data ? (
@@ -202,7 +209,7 @@ export default function TransportPage() {
         <h2 className="text-2xl font-bold text-gray-900 mb-6">Preguntas frecuentes sobre transporte en Japon</h2>
         <div className="space-y-4">
           {[
-            { q: "Necesito JR Pass?", a: "Depende de tu ruta. Si haces Tokio-Kioto-Osaka, el JR Pass de 7 dias (~50,000 yen) se paga solo. Si solo estas en Tokio, no lo necesitas." },
+            { q: "Necesito JR Pass?", a: "Depende de tu ruta. Tokio-Kioto-Osaka con vuelta a Tokio cuesta unos 28,400 yen en billetes sueltos, asi que el JR Pass de 7 dias (~50,000 yen) no compensa. Si que puede compensar si llegas hasta Fukuoka y vuelves en 7 dias." },
             { q: "Como funcionan las tarjetas IC (Suica/Pasmo)?", a: "Son tarjetas recargables que sirven para metro, trenes, autobuses y hasta konbini. Recarga en maquinas de estacion. No necesitas comprar billetes." },
             { q: "Ultimo tren a que hora?", a: "Normalmente ~midnight. Los trenes nocturnos (shibuya, etc.) son raros. Planifica tu noche o toma un taxi." },
             { q: "Se puede viajar sin saber japones?", a: "Si! Los carteles del metro estan en ingles, los trenes tienen anuncios en ingles y Google Maps funciona perfecto." },

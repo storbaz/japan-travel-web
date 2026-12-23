@@ -224,7 +224,7 @@ export default function DistanciaPage() {
           "Los taxis en Japón son caros (tarifa inicial de unos 600 yenes y 350 yenes por kilómetro adicional, con recargo nocturno del 20%), así que esta herramienta te ayuda a decidir si compensa coger uno o ir andando o en transporte público. Para trayectos de menos de 2 km, casi siempre gana caminar o el metro; para maletas o lluvia, el taxi se justifica.",
         ]}
         faqs={[
-          { q: "¿Cuánto se tarda de Tokio a Kioto?", a: "En shinkansen Hikari, unas 2 horas y 15 minutos. En Nozomi (no incluido en el JR Pass), 2 horas y 5 minutos. En avión es contraproducente por los desplazamientos a los aeropuertos." },
+          { q: "¿Cuánto se tarda de Tokio a Kioto?", a: "En shinkansen Nozomi, unas 2 horas y 15 minutos (con JR Pass se paga suplemento). En Hikari, unas 2 horas y 40 minutos. En avión es contraproducente por los desplazamientos a los aeropuertos." },
           { q: "¿Es caro el taxi en Japón?", a: "Sí, más que en España: la bajada de bandera ronda los 600 yenes (4 euros) y cada kilómetro adicional unos 350 yenes (2,3 euros), con +20% de 22:00 a 5:00. Úsalo para trayectos cortos o con maletas." },
           { q: "¿Cuánto se camina al día en un viaje a Japón?", a: "Entre 15.000 y 25.000 pasos (12-20 km) si haces turismo normal. Lleva zapatillas cómodas y reparte las visitas: un par de zonas al día es suficiente." },
         ]}
