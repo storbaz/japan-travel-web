@@ -91,7 +91,16 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   };
 }
 
-const officialHosts = ["japanrailpass.net", "smart-ex.jp", "www.westjr.co.jp"];
+const sourceHosts = [
+  "japanrailpass.net",
+  "smart-ex.jp",
+  "www.westjr.co.jp",
+  "www.ecb.europa.eu",
+  "www.tokyometro.jp",
+  "en.tokyo-skytree.jp",
+  "www.himejicastle.jp",
+  "arigatojapan.com",
+];
 
 function renderInline(text: string): ReactNode[] {
   return text.split(/(\*\*[^*]+\*\*|\[[^\]]*\]\([^)]*\))/g).map((part, j) => {
@@ -108,9 +117,9 @@ function renderInline(text: string): ReactNode[] {
           </Link>
         );
       }
-      const isOfficial = officialHosts.some((host) => linkMatch[2].startsWith(`https://${host}/`));
+      const isSource = sourceHosts.some((host) => linkMatch[2].startsWith(`https://${host}/`));
       return (
-        <a key={j} href={linkMatch[2]} target="_blank" rel={isOfficial ? "noopener noreferrer" : "noopener noreferrer sponsored"} className="text-red-600 hover:text-red-700 underline break-all">
+        <a key={j} href={linkMatch[2]} target="_blank" rel={isSource ? "noopener noreferrer" : "noopener noreferrer sponsored"} className="text-red-600 hover:text-red-700 underline break-all">
           {linkMatch[1]}
         </a>
       );

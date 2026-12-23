@@ -5,20 +5,20 @@ import SeoContent from "@/components/SeoContent";
 import RelatedTools from "@/components/RelatedTools";
 
 const visaData: Record<string, { days: number; visa_required: boolean; notes: string }> = {
-  "España": { days: 90, visa_required: false, notes: "Entrada sin visa hasta 90 dias. Pasaporte con vigencia restante minima de 6 meses." },
+  "España": { days: 90, visa_required: false, notes: "Sin visa para estancias hasta 90 dias. El pasaporte debe ser valido durante todo el viaje." },
   "Mexico": { days: 90, visa_required: false, notes: "Exento de visa hasta 90 dias. Se recomienda tener seguro de viaje." },
   "Argentina": { days: 90, visa_required: false, notes: "Sin visa para estancias hasta 90 dias." },
-  "Colombia": { days: 90, visa_required: false, notes: "Sin visa para estancias hasta 90 dias." },
+  "Colombia": { days: 90, visa_required: true, notes: "Necesita visa. Colombia no está en la lista de países exentos de Japón: tramítala en la embajada antes de viajar." },
   "Chile": { days: 90, visa_required: false, notes: "Sin visa para estancias hasta 90 dias." },
-  "Peru": { days: 90, visa_required: false, notes: "Sin visa para estancias hasta 90 dias." },
-  "Brasil": { days: 90, visa_required: false, notes: "Sin visa para estancias hasta 90 dias." },
-  "Estados Unidos": { days: 90, visa_required: true, notes: "Necesita visa B1/B2. Tramitar en la embajada. ESTA no aplica para Japon." },
-  "Canada": { days: 90, visa_required: true, notes: "Necesita visa de turista. Tramitar en la embajada de Japon." },
+  "Peru": { days: 90, visa_required: false, notes: "Sin visa hasta 90 dias con pasaporte electrónico (con chip). Si el tuyo no lo es, consulta con la embajada." },
+  "Brasil": { days: 90, visa_required: false, notes: "Sin visa hasta 90 dias con pasaporte electrónico (con chip). Si el tuyo no lo es, consulta con la embajada." },
+  "Estados Unidos": { days: 90, visa_required: false, notes: "Sin visa para estancias hasta 90 dias." },
+  "Canada": { days: 90, visa_required: false, notes: "Sin visa para estancias hasta 90 dias." },
   "Reino Unido": { days: 90, visa_required: false, notes: "Sin visa para estancias hasta 90 dias." },
   "Alemania": { days: 90, visa_required: false, notes: "Sin visa para estancias hasta 90 dias." },
   "Francia": { days: 90, visa_required: false, notes: "Sin visa para estancias hasta 90 dias." },
   "Italia": { days: 90, visa_required: false, notes: "Sin visa para estancias hasta 90 dias." },
-  "Australia": { days: 90, visa_required: false, notes: "Sin visa, pero necesita registrar datos biométricos online antes del viaje." },
+  "Australia": { days: 90, visa_required: false, notes: "Sin visa para estancias hasta 90 dias." },
   "China": { days: 15, visa_required: true, notes: "Necesita visa. Permiso de viaje short-term disponible para tour groups." },
   "Corea del Sur": { days: 90, visa_required: false, notes: "Sin visa para estancias hasta 90 dias." },
   "India": { days: 90, visa_required: true, notes: "Necesita visa de turista. Tramitar en la embajada." },
@@ -54,16 +54,18 @@ export default function VisaPage() {
             </span>
           </div>
           <div className="space-y-3">
-            <div className="flex items-center gap-2 text-gray-700">
-              <span className="font-medium">Estancia maxima sin visa:</span>
-              <span>{visaData[selected].days} dias</span>
-            </div>
+            {!visaData[selected].visa_required && (
+              <div className="flex items-center gap-2 text-gray-700">
+                <span className="font-medium">Estancia maxima sin visa:</span>
+                <span>{visaData[selected].days} dias</span>
+              </div>
+            )}
             <div className="bg-gray-50 rounded-lg p-4 text-gray-700">
               {visaData[selected].notes}
             </div>
           </div>
           <div className="mt-6 bg-blue-50 border border-blue-200 rounded-lg p-4 text-sm text-blue-800">
-            <strong>Importante:</strong> Los requisitos pueden cambiar. Verifica siempre en la embajada o consulado de Japon mas cercano antes de viajar.
+            <strong>Importante:</strong> Los requisitos pueden cambiar. Verifica siempre la <a href="https://www.mofa.go.jp/j_info/visit/visa/short/novisa.html" target="_blank" rel="noopener noreferrer" className="underline">lista oficial de paises exentos</a> o pregunta en la embajada de Japon antes de viajar.
           </div>
         </div>
       )}
@@ -78,9 +80,9 @@ export default function VisaPage() {
       <SeoContent
         title="Requisitos para entrar en Japón"
         paragraphs={[
-          "Japón mantiene un sistema de exención de visado muy favorable: los ciudadanos de España, México, Argentina, Chile, Perú, Colombia, Brasil, Reino Unido, Alemania, Francia, Italia y Australia pueden entrar sin visado para estancias de hasta 90 días, siempre que el pasaporte tenga al menos 6 meses de vigencia restante y el propósito sea turismo, visita a familiares o negocios de corta duración.",
+          "Japón mantiene un sistema de exención de visado muy favorable: los ciudadanos de España, México, Argentina, Chile, Estados Unidos, Canadá, Reino Unido, Alemania, Francia, Italia y Australia pueden entrar sin visado para estancias de hasta 90 días por turismo, visita a familiares o negocios de corta duración. También los de Perú y Brasil si su pasaporte es electrónico. El pasaporte debe ser válido durante todo el viaje; Japón no exige 6 meses de margen, pero algunas aerolíneas o países de escala sí.",
           "Al llegar, el control de inmigración suele ser rápido y ordenado. Las autoridades pueden pedir la reserva de hotel y el billete de vuelta, así que conviene llevarlos a mano (en el móvil vale). También se registran las huellas dactilares y una foto en la entrada, un trámite estándar que dura un par de minutos.",
-          "Para los ciudadanos de países que sí necesitan visa (como China o India en ciertos casos), el trámite se hace en la embajada o consulado de Japón de su país y conviene iniciarlo con 1-2 meses de antelación. Los requisitos pueden cambiar sin previo aviso, así que verifica siempre en el sitio oficial del Ministerio de Exteriores de Japón antes de viajar.",
+          "Para los ciudadanos de países que sí necesitan visa (como Colombia, China o India), el trámite se hace en la embajada o consulado de Japón de su país y conviene iniciarlo con 1-2 meses de antelación. Los requisitos pueden cambiar sin previo aviso, así que verifica siempre en el sitio oficial del Ministerio de Exteriores de Japón antes de viajar.",
         ]}
         faqs={[
           { q: "¿Cuánto tiempo puedo estar en Japón sin visado?", a: "La mayoría de los países exentos permiten estancias de hasta 90 días consecutivos. Si quieres quedarte más tiempo, necesitarás un visado y motivos que lo justifiquen (trabajo, estudios, etc.)." },

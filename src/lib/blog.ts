@@ -46,7 +46,7 @@ El billete de avion desde Espana cuesta entre 500 y 900 euros ida y vuelta. El a
 
 Los espanoles no necesitan visado para estancias turisticas de hasta 90 dias. Solo necesitas:
 
-- **Pasaporte** valido con al menos 6 meses de vigencia
+- **Pasaporte** valido durante todo el viaje. Japon no exige 6 meses de margen, pero algunas aerolineas o paises de escala si
 - **Billete de vuelta** (pueden pedirtelo en inmigracion)
 - **Confirmacion de alojamiento** (aunque no siempre lo piden)
 
@@ -828,6 +828,88 @@ Cuando sepas cuánto se va en trenes, añádelo al resto del viaje:
 [cta:presupuesto]
 
 Precios consultados el 23 de diciembre de 2026. Los trenes cambian de tarifa según la temporada.
+    `,
+  },
+  {
+    slug: "yenes-a-euros-que-comprar-japon",
+    title: "1.500 yenes en euros y qué compras con eso en Japón",
+    description: "1.500 yenes son unos 8,70 euros: dos días de metro en Tokio. Mira cuánto son 500, 800, 8.000 o 18.000 yenes y qué se compra en Japón con cada cantidad.",
+    category: "Ahorro",
+    readTime: "4 min",
+    date: "2026-12-23",
+    tags: ["yenes a euros", "1500 yenes a euros", "8000 yenes a euros", "800 yenes a euros", "precios en japon", "cuanto cuesta comer en japon"],
+    content: `
+**1.500 yenes son 8,68 euros** con el cambio del 23 de diciembre de 2026, cuando el [Banco Central Europeo](https://www.ecb.europa.eu/stats/policy_and_exchange_rates/euro_reference_exchange_rates/html/eurofxref-graph-jpy.en.html) publicó 172,73 yenes por euro. Dan para dos días de metro en Tokio o para un ramen y un onigiri.
+
+Otras cantidades, con el mismo cambio:
+
+- **500 yenes:** 2,89 €
+- **800 yenes:** 4,63 €
+- **1.000 yenes:** 5,79 €
+- **1.500 yenes:** 8,68 €
+- **5.000 yenes:** 28,95 €
+- **8.000 yenes:** 46,32 €
+- **18.000 yenes:** 104,21 €
+- **50.000 yenes:** 289,47 €
+
+¿Buscas otra cantidad? El conversor usa el cambio más reciente:
+
+[cta:moneda]
+
+## El truco para calcular de cabeza
+
+Quita tres ceros y multiplica por seis. Si un menú cuesta 1.500 yenes, son 1,5 por 6: unos 9 euros. El resultado sale un poco más alto que el real, que es el lado bueno para equivocarse.
+
+## Qué compras con menos de 500 yenes
+
+- **Un plato de sushi en una cadena:** desde 110 yenes (0,64 €) en Kura y desde 120 en Sushiro.
+- **Un onigiri de 7-Eleven:** entre 182 y 215 yenes, poco más de un euro.
+- **Un bol de ternera con arroz en Sukiya:** 480 yenes (2,78 €) el de tamaño normal. Es una comida completa.
+
+Estos precios vienen de la [recopilación de cadenas de Arigato Japan](https://arigatojapan.com/food/what-a-meal-costs-in-japan/), de 2026, y pueden cambiar de un local a otro.
+
+## Qué compras con 1.000 o 1.500 yenes
+
+- **Un ramen en Ichiran:** de 980 a 1.180 yenes según el local, entre 5,67 y 6,83 €.
+- **Un día de metro en Tokio:** el [Tokyo Subway Ticket](https://www.tokyometro.jp/tst/en/) de 24 horas cuesta 1.000 yenes.
+- **Dos días de metro:** 1.500 yenes. El de tres días, 2.000.
+
+Ese billete es para visitantes y cubre las líneas de Tokyo Metro y Toei, pero no los trenes JR. Subió de precio en marzo de 2026, así que no te fíes de las guías que aún dicen 800 yenes.
+
+## Qué compras con 2.000 o 3.000 yenes
+
+- **Subir a la Tokyo Skytree:** desde [1.800 yenes](https://en.tokyo-skytree.jp/ticket/) (10,42 €) comprando antes. En taquilla el mismo día son 500 más, y hay fechas bastante más caras.
+- **Entrar en el castillo de Himeji:** [2.500 yenes](https://www.himejicastle.jp/en) (14,47 €) para los adultos de fuera de la ciudad. Los menores de 18 años entran gratis.
+
+## Un día en Tokio por menos de 5.000 yenes
+
+Sumemos un día barato, sin contar el hotel:
+
+- Metro de 24 horas: 1.000 yenes
+- Dos onigiris para desayunar: 430 yenes
+- Bol de ternera a mediodía: 480 yenes
+- Skytree comprada con antelación, en un día de tarifa mínima: 1.800 yenes
+- Ramen para cenar: 1.180 yenes
+- **Total: 4.890 yenes, unos 28 euros**
+
+Con **8.000 yenes** (46,32 €) harías lo mismo y te sobrarían más de 3.000 para un café, una cerveza o un recuerdo.
+
+## Qué compras con 18.000 yenes
+
+Aquí ya hablamos de trenes. Con 104,21 € pagas el tren bala de Tokio a Kioto (13.650 yenes) o de Osaka a Tokio (14.200). Por poco no llegas al de Hiroshima a Tokio, que cuesta 18.710.
+
+Si vas a hacer varios trayectos largos, antes mira [si te compensa el JR Pass](https://www.viajapp.app/blog/merece-la-pena-jr-pass). El de 7 días cuesta 50.000 yenes (289,47 €) y para la ruta clásica no sale a cuenta.
+
+## Dos detalles al pagar
+
+- **Elige pagar en yenes.** Si el datáfono o el cajero te ofrece cobrar en euros, di que no: suele aplicar un cambio peor que el de tu banco.
+- **Mira qué precio es el final.** Muchas etiquetas muestran dos, con y sin impuestos. Pagarás el más alto, marcado como 税込.
+
+Cuando tengas claro lo que gastas en un día, multiplícalo por los días de viaje y añade hotel y trenes:
+
+[cta:presupuesto]
+
+Precios y cambio consultados el 23 de diciembre de 2026.
     `,
   },
 ];

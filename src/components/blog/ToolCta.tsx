@@ -9,6 +9,13 @@ export interface ToolInfo {
 }
 
 export const TOOLS: Record<string, ToolInfo> = {
+  moneda: {
+    href: "/currency",
+    title: "Pasa cualquier precio de yenes a euros",
+    description: "Conversor y tabla de 100 a 1.000.000 de yenes, con el cambio actualizado a diario.",
+    kanji: "円",
+    label: "Moneda",
+  },
   presupuesto: {
     href: "/budget",
     title: "Calcula tu presupuesto para Japón",

@@ -112,7 +112,7 @@ export default function Home() {
         ]}
         faqs={[
           { q: "¿Cuánto cuesta un viaje de una semana a Japón?", a: "Un viaje de 7 días cuesta desde 1.200 € por persona en modo económico (hostal, comida de konbini y transporte con Suica). Con hoteles business, restaurantes y el JR Pass, presupuesta entre 1.800 y 2.500 €. El vuelo desde España ida y vuelta ronda los 600-900 € si lo reservas con antelación." },
-          { q: "¿Necesito visado para viajar a Japón siendo español?", a: "No. Los ciudadanos españoles entran en Japón sin visado para estancias de hasta 90 días con el pasaporte con al menos 6 meses de validez. Consulta la página de visado de ViajApp para los requisitos de otros países." },
+          { q: "¿Necesito visado para viajar a Japón siendo español?", a: "No. Los ciudadanos españoles entran en Japón sin visado para estancias de hasta 90 días. El pasaporte debe ser válido durante todo el viaje. Consulta la página de visado de ViajApp para los requisitos de otros países." },
           { q: "¿Cuántos días necesito para ver Japón?", a: "Con 10-14 días puedes hacer la ruta clásica Tokio-Kioto-Osaka con escapadas a Nara, Miyajima o Nikko. Con 7 días aprietas el itinerario a dos ciudades. Japón recompensa el ritmo pausado, así que no intentes cubrir demasiado." },
           { q: "¿Se necesita hablar japonés para viajar?", a: "No, pero conviene saber algunas frases básicas. En las grandes ciudades el inglés funciona en estaciones y hoteles, pero fuera de ellas se agradece saber decir 'sumimasen' (disculpe), 'arigatou' (gracias) y 'kore kudasai' (esto, por favor). El traductor de ViajApp te ayuda con frases y audio." },
         ]}

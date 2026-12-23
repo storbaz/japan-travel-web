@@ -602,7 +602,7 @@ export default function FlightsPage() {
               <div>
                 <h4 className="font-semibold text-gray-700 mb-2">Imprescindible</h4>
                 <ul className="space-y-1 text-gray-600">
-                  <li>• Pasaporte (mínimo 6 meses validez)</li>
+                  <li>• Pasaporte válido durante todo el viaje (algunas escalas piden 6 meses)</li>
                   <li>• Seguro de viaje</li>
                   <li>• Adaptador de corriente (Japón usa tipo A/B)</li>
                   <li>• Ropa por capas (clima cambia rápido)</li>
