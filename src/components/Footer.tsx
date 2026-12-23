@@ -43,6 +43,7 @@ export default function Footer() {
             <div className="space-y-2 text-sm text-gray-400">
               <Link href="/about" className="block hover:text-white transition">Quiénes Somos</Link>
               <Link href="/contact" className="block hover:text-white transition">Contacto</Link>
+              <a href="https://malaga.viajapp.app" className="block hover:text-white transition">☀️ Guía de Málaga</a>
               <Link href="/privacy" className="block hover:text-white transition">Politica de Privacidad</Link>
               <Link href="/cookies" className="block hover:text-white transition">Política de Cookies</Link>
               <Link href="/aviso-legal" className="block hover:text-white transition">Aviso Legal</Link>
