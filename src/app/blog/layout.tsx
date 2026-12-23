@@ -14,7 +14,7 @@ export const metadata: Metadata = {
     description: "Guías para viajar a Japón: itinerarios, presupuesto, JR Pass, transporte, comida y consejos para tu primer viaje.",
     images: [
       {
-        url: "https://www.viajapp.app/og-image.svg",
+        url: "https://www.viajapp.app/og-image.png",
         width: 1200,
         height: 630,
         alt: "ViajApp - Blog para viajar a Japón",

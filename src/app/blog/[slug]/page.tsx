@@ -145,7 +145,7 @@ export default async function BlogPostPage({ params }: Props) {
               description: post.description || "",
               datePublished: post.date,
               dateModified: post.date,
-              image: "https://www.viajapp.app/og-image.svg",
+              image: "https://www.viajapp.app/og-image.png",
               inLanguage: "es",
               mainEntityOfPage: `https://www.viajapp.app/blog/${post.slug}`,
               author: {
@@ -159,7 +159,7 @@ export default async function BlogPostPage({ params }: Props) {
                 url: "https://www.viajapp.app",
                 logo: {
                   "@type": "ImageObject",
-                  url: "https://www.viajapp.app/og-image.svg",
+                  url: "https://www.viajapp.app/og-image.png",
                 },
               },
               keywords: Array.isArray(post.tags) ? post.tags.join(", ") : "",

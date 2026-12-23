@@ -35,7 +35,7 @@ export const metadata: Metadata = {
     description: "Guía completa para viajar a Japón: frases, presupuesto, eventos, comida, transporte, clima, mapa y traductor. Planifica tu viaje gratis.",
     images: [
       {
-        url: "https://www.viajapp.app/og-image.svg",
+        url: "https://www.viajapp.app/og-image.png",
         width: 1200,
         height: 630,
         alt: "ViajApp — Guía de Viaje a Japón",
@@ -46,7 +46,7 @@ export const metadata: Metadata = {
     card: "summary_large_image",
     title: `Guía de Viaje a Japón ${travelYear} | ViajApp`,
     description: "Todo lo que necesitas para viajar a Japón: frases, presupuesto, eventos, comida y más.",
-    images: ["https://www.viajapp.app/og-image.svg"],
+    images: ["https://www.viajapp.app/og-image.png"],
   },
   other: {
     "impact-site-verification": "29022043-7101-49da-88cf-8cd5516dfe25",
@@ -123,7 +123,7 @@ export default function RootLayout({
                 url: "https://www.viajapp.app",
                 logo: {
                   "@type": "ImageObject",
-                  url: "https://www.viajapp.app/og-image.svg",
+                  url: "https://www.viajapp.app/og-image.png",
                 },
               },
             }),
@@ -138,7 +138,7 @@ export default function RootLayout({
               name: "ViajApp",
               url: "https://www.viajapp.app",
               description: "Guía completa para viajar a Japón.",
-              logo: "https://www.viajapp.app/og-image.svg",
+              logo: "https://www.viajapp.app/og-image.png",
               founder: {
                 "@type": "Person",
                 name: "Antonio Pérez Cortés",
