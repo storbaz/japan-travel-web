@@ -59,7 +59,7 @@ body {
 }
 
 .dark .text-gray-400 {
-  color: #6b7280 !important;
+  color: #9ca3af !important;
 }
 
 .dark .border-gray-100 {
@@ -95,6 +95,696 @@ body {
   background-color: #374151 !important;
   border-color: #4b5563 !important;
   color: #f3f4f6 !important;
+}
+
+/* ── Dark mode: pastel surfaces and coloured text ── */
+.dark .text-gray-800 {
+  color: #e5e7eb !important;
+}
+
+.dark .border-gray-300 {
+  border-color: #4b5563 !important;
+}
+
+.dark .bg-red-50:not([class*="dark:bg"]),
+.dark .hover\:bg-red-50:not([class*="dark:hover:bg"]):hover {
+  background-color: color-mix(in srgb, var(--color-red-500) 14%, #1f2937);
+}
+
+.dark .from-red-50:not([class*="dark:from"]) {
+  --tw-gradient-from: color-mix(in srgb, var(--color-red-500) 14%, #1f2937);
+}
+
+.dark .via-red-50:not([class*="dark:via"]) {
+  --tw-gradient-via: color-mix(in srgb, var(--color-red-500) 14%, #1f2937);
+}
+
+.dark .to-red-50:not([class*="dark:to"]) {
+  --tw-gradient-to: color-mix(in srgb, var(--color-red-500) 14%, #1f2937);
+}
+
+.dark .bg-red-100:not([class*="dark:bg"]),
+.dark .hover\:bg-red-100:not([class*="dark:hover:bg"]):hover {
+  background-color: color-mix(in srgb, var(--color-red-500) 24%, #1f2937);
+}
+
+.dark .from-red-100:not([class*="dark:from"]) {
+  --tw-gradient-from: color-mix(in srgb, var(--color-red-500) 24%, #1f2937);
+}
+
+.dark .via-red-100:not([class*="dark:via"]) {
+  --tw-gradient-via: color-mix(in srgb, var(--color-red-500) 24%, #1f2937);
+}
+
+.dark .to-red-100:not([class*="dark:to"]) {
+  --tw-gradient-to: color-mix(in srgb, var(--color-red-500) 24%, #1f2937);
+}
+
+.dark .border-red-100:not([class*="dark:border"]),
+.dark .border-red-200:not([class*="dark:border"]),
+.dark .border-red-300:not([class*="dark:border"]) {
+  border-color: color-mix(in srgb, var(--color-red-500) 40%, #1f2937);
+}
+
+.dark .text-red-500:not([class*="dark:text"]),
+.dark .text-red-600:not([class*="dark:text"]),
+.dark .text-red-700:not([class*="dark:text"]),
+.dark .text-red-800:not([class*="dark:text"]),
+.dark .text-red-900:not([class*="dark:text"]) {
+  color: color-mix(in srgb, var(--color-red-500) 55%, #ffffff);
+}
+
+.dark .bg-orange-50:not([class*="dark:bg"]),
+.dark .hover\:bg-orange-50:not([class*="dark:hover:bg"]):hover {
+  background-color: color-mix(in srgb, var(--color-orange-500) 14%, #1f2937);
+}
+
+.dark .from-orange-50:not([class*="dark:from"]) {
+  --tw-gradient-from: color-mix(in srgb, var(--color-orange-500) 14%, #1f2937);
+}
+
+.dark .via-orange-50:not([class*="dark:via"]) {
+  --tw-gradient-via: color-mix(in srgb, var(--color-orange-500) 14%, #1f2937);
+}
+
+.dark .to-orange-50:not([class*="dark:to"]) {
+  --tw-gradient-to: color-mix(in srgb, var(--color-orange-500) 14%, #1f2937);
+}
+
+.dark .bg-orange-100:not([class*="dark:bg"]),
+.dark .hover\:bg-orange-100:not([class*="dark:hover:bg"]):hover {
+  background-color: color-mix(in srgb, var(--color-orange-500) 24%, #1f2937);
+}
+
+.dark .from-orange-100:not([class*="dark:from"]) {
+  --tw-gradient-from: color-mix(in srgb, var(--color-orange-500) 24%, #1f2937);
+}
+
+.dark .via-orange-100:not([class*="dark:via"]) {
+  --tw-gradient-via: color-mix(in srgb, var(--color-orange-500) 24%, #1f2937);
+}
+
+.dark .to-orange-100:not([class*="dark:to"]) {
+  --tw-gradient-to: color-mix(in srgb, var(--color-orange-500) 24%, #1f2937);
+}
+
+.dark .border-orange-100:not([class*="dark:border"]),
+.dark .border-orange-200:not([class*="dark:border"]),
+.dark .border-orange-300:not([class*="dark:border"]) {
+  border-color: color-mix(in srgb, var(--color-orange-500) 40%, #1f2937);
+}
+
+.dark .text-orange-500:not([class*="dark:text"]),
+.dark .text-orange-600:not([class*="dark:text"]),
+.dark .text-orange-700:not([class*="dark:text"]),
+.dark .text-orange-800:not([class*="dark:text"]),
+.dark .text-orange-900:not([class*="dark:text"]) {
+  color: color-mix(in srgb, var(--color-orange-500) 55%, #ffffff);
+}
+
+.dark .bg-amber-50:not([class*="dark:bg"]),
+.dark .hover\:bg-amber-50:not([class*="dark:hover:bg"]):hover {
+  background-color: color-mix(in srgb, var(--color-amber-500) 14%, #1f2937);
+}
+
+.dark .from-amber-50:not([class*="dark:from"]) {
+  --tw-gradient-from: color-mix(in srgb, var(--color-amber-500) 14%, #1f2937);
+}
+
+.dark .via-amber-50:not([class*="dark:via"]) {
+  --tw-gradient-via: color-mix(in srgb, var(--color-amber-500) 14%, #1f2937);
+}
+
+.dark .to-amber-50:not([class*="dark:to"]) {
+  --tw-gradient-to: color-mix(in srgb, var(--color-amber-500) 14%, #1f2937);
+}
+
+.dark .bg-amber-100:not([class*="dark:bg"]),
+.dark .hover\:bg-amber-100:not([class*="dark:hover:bg"]):hover {
+  background-color: color-mix(in srgb, var(--color-amber-500) 24%, #1f2937);
+}
+
+.dark .from-amber-100:not([class*="dark:from"]) {
+  --tw-gradient-from: color-mix(in srgb, var(--color-amber-500) 24%, #1f2937);
+}
+
+.dark .via-amber-100:not([class*="dark:via"]) {
+  --tw-gradient-via: color-mix(in srgb, var(--color-amber-500) 24%, #1f2937);
+}
+
+.dark .to-amber-100:not([class*="dark:to"]) {
+  --tw-gradient-to: color-mix(in srgb, var(--color-amber-500) 24%, #1f2937);
+}
+
+.dark .border-amber-100:not([class*="dark:border"]),
+.dark .border-amber-200:not([class*="dark:border"]),
+.dark .border-amber-300:not([class*="dark:border"]) {
+  border-color: color-mix(in srgb, var(--color-amber-500) 40%, #1f2937);
+}
+
+.dark .text-amber-500:not([class*="dark:text"]),
+.dark .text-amber-600:not([class*="dark:text"]),
+.dark .text-amber-700:not([class*="dark:text"]),
+.dark .text-amber-800:not([class*="dark:text"]),
+.dark .text-amber-900:not([class*="dark:text"]) {
+  color: color-mix(in srgb, var(--color-amber-500) 55%, #ffffff);
+}
+
+.dark .bg-yellow-50:not([class*="dark:bg"]),
+.dark .hover\:bg-yellow-50:not([class*="dark:hover:bg"]):hover {
+  background-color: color-mix(in srgb, var(--color-yellow-500) 14%, #1f2937);
+}
+
+.dark .from-yellow-50:not([class*="dark:from"]) {
+  --tw-gradient-from: color-mix(in srgb, var(--color-yellow-500) 14%, #1f2937);
+}
+
+.dark .via-yellow-50:not([class*="dark:via"]) {
+  --tw-gradient-via: color-mix(in srgb, var(--color-yellow-500) 14%, #1f2937);
+}
+
+.dark .to-yellow-50:not([class*="dark:to"]) {
+  --tw-gradient-to: color-mix(in srgb, var(--color-yellow-500) 14%, #1f2937);
+}
+
+.dark .bg-yellow-100:not([class*="dark:bg"]),
+.dark .hover\:bg-yellow-100:not([class*="dark:hover:bg"]):hover {
+  background-color: color-mix(in srgb, var(--color-yellow-500) 24%, #1f2937);
+}
+
+.dark .from-yellow-100:not([class*="dark:from"]) {
+  --tw-gradient-from: color-mix(in srgb, var(--color-yellow-500) 24%, #1f2937);
+}
+
+.dark .via-yellow-100:not([class*="dark:via"]) {
+  --tw-gradient-via: color-mix(in srgb, var(--color-yellow-500) 24%, #1f2937);
+}
+
+.dark .to-yellow-100:not([class*="dark:to"]) {
+  --tw-gradient-to: color-mix(in srgb, var(--color-yellow-500) 24%, #1f2937);
+}
+
+.dark .border-yellow-100:not([class*="dark:border"]),
+.dark .border-yellow-200:not([class*="dark:border"]),
+.dark .border-yellow-300:not([class*="dark:border"]) {
+  border-color: color-mix(in srgb, var(--color-yellow-500) 40%, #1f2937);
+}
+
+.dark .text-yellow-500:not([class*="dark:text"]),
+.dark .text-yellow-600:not([class*="dark:text"]),
+.dark .text-yellow-700:not([class*="dark:text"]),
+.dark .text-yellow-800:not([class*="dark:text"]),
+.dark .text-yellow-900:not([class*="dark:text"]) {
+  color: color-mix(in srgb, var(--color-yellow-500) 55%, #ffffff);
+}
+
+.dark .bg-green-50:not([class*="dark:bg"]),
+.dark .hover\:bg-green-50:not([class*="dark:hover:bg"]):hover {
+  background-color: color-mix(in srgb, var(--color-green-500) 14%, #1f2937);
+}
+
+.dark .from-green-50:not([class*="dark:from"]) {
+  --tw-gradient-from: color-mix(in srgb, var(--color-green-500) 14%, #1f2937);
+}
+
+.dark .via-green-50:not([class*="dark:via"]) {
+  --tw-gradient-via: color-mix(in srgb, var(--color-green-500) 14%, #1f2937);
+}
+
+.dark .to-green-50:not([class*="dark:to"]) {
+  --tw-gradient-to: color-mix(in srgb, var(--color-green-500) 14%, #1f2937);
+}
+
+.dark .bg-green-100:not([class*="dark:bg"]),
+.dark .hover\:bg-green-100:not([class*="dark:hover:bg"]):hover {
+  background-color: color-mix(in srgb, var(--color-green-500) 24%, #1f2937);
+}
+
+.dark .from-green-100:not([class*="dark:from"]) {
+  --tw-gradient-from: color-mix(in srgb, var(--color-green-500) 24%, #1f2937);
+}
+
+.dark .via-green-100:not([class*="dark:via"]) {
+  --tw-gradient-via: color-mix(in srgb, var(--color-green-500) 24%, #1f2937);
+}
+
+.dark .to-green-100:not([class*="dark:to"]) {
+  --tw-gradient-to: color-mix(in srgb, var(--color-green-500) 24%, #1f2937);
+}
+
+.dark .border-green-100:not([class*="dark:border"]),
+.dark .border-green-200:not([class*="dark:border"]),
+.dark .border-green-300:not([class*="dark:border"]) {
+  border-color: color-mix(in srgb, var(--color-green-500) 40%, #1f2937);
+}
+
+.dark .text-green-500:not([class*="dark:text"]),
+.dark .text-green-600:not([class*="dark:text"]),
+.dark .text-green-700:not([class*="dark:text"]),
+.dark .text-green-800:not([class*="dark:text"]),
+.dark .text-green-900:not([class*="dark:text"]) {
+  color: color-mix(in srgb, var(--color-green-500) 55%, #ffffff);
+}
+
+.dark .bg-emerald-50:not([class*="dark:bg"]),
+.dark .hover\:bg-emerald-50:not([class*="dark:hover:bg"]):hover {
+  background-color: color-mix(in srgb, var(--color-emerald-500) 14%, #1f2937);
+}
+
+.dark .from-emerald-50:not([class*="dark:from"]) {
+  --tw-gradient-from: color-mix(in srgb, var(--color-emerald-500) 14%, #1f2937);
+}
+
+.dark .via-emerald-50:not([class*="dark:via"]) {
+  --tw-gradient-via: color-mix(in srgb, var(--color-emerald-500) 14%, #1f2937);
+}
+
+.dark .to-emerald-50:not([class*="dark:to"]) {
+  --tw-gradient-to: color-mix(in srgb, var(--color-emerald-500) 14%, #1f2937);
+}
+
+.dark .bg-emerald-100:not([class*="dark:bg"]),
+.dark .hover\:bg-emerald-100:not([class*="dark:hover:bg"]):hover {
+  background-color: color-mix(in srgb, var(--color-emerald-500) 24%, #1f2937);
+}
+
+.dark .from-emerald-100:not([class*="dark:from"]) {
+  --tw-gradient-from: color-mix(in srgb, var(--color-emerald-500) 24%, #1f2937);
+}
+
+.dark .via-emerald-100:not([class*="dark:via"]) {
+  --tw-gradient-via: color-mix(in srgb, var(--color-emerald-500) 24%, #1f2937);
+}
+
+.dark .to-emerald-100:not([class*="dark:to"]) {
+  --tw-gradient-to: color-mix(in srgb, var(--color-emerald-500) 24%, #1f2937);
+}
+
+.dark .border-emerald-100:not([class*="dark:border"]),
+.dark .border-emerald-200:not([class*="dark:border"]),
+.dark .border-emerald-300:not([class*="dark:border"]) {
+  border-color: color-mix(in srgb, var(--color-emerald-500) 40%, #1f2937);
+}
+
+.dark .text-emerald-500:not([class*="dark:text"]),
+.dark .text-emerald-600:not([class*="dark:text"]),
+.dark .text-emerald-700:not([class*="dark:text"]),
+.dark .text-emerald-800:not([class*="dark:text"]),
+.dark .text-emerald-900:not([class*="dark:text"]) {
+  color: color-mix(in srgb, var(--color-emerald-500) 55%, #ffffff);
+}
+
+.dark .bg-teal-50:not([class*="dark:bg"]),
+.dark .hover\:bg-teal-50:not([class*="dark:hover:bg"]):hover {
+  background-color: color-mix(in srgb, var(--color-teal-500) 14%, #1f2937);
+}
+
+.dark .from-teal-50:not([class*="dark:from"]) {
+  --tw-gradient-from: color-mix(in srgb, var(--color-teal-500) 14%, #1f2937);
+}
+
+.dark .via-teal-50:not([class*="dark:via"]) {
+  --tw-gradient-via: color-mix(in srgb, var(--color-teal-500) 14%, #1f2937);
+}
+
+.dark .to-teal-50:not([class*="dark:to"]) {
+  --tw-gradient-to: color-mix(in srgb, var(--color-teal-500) 14%, #1f2937);
+}
+
+.dark .bg-teal-100:not([class*="dark:bg"]),
+.dark .hover\:bg-teal-100:not([class*="dark:hover:bg"]):hover {
+  background-color: color-mix(in srgb, var(--color-teal-500) 24%, #1f2937);
+}
+
+.dark .from-teal-100:not([class*="dark:from"]) {
+  --tw-gradient-from: color-mix(in srgb, var(--color-teal-500) 24%, #1f2937);
+}
+
+.dark .via-teal-100:not([class*="dark:via"]) {
+  --tw-gradient-via: color-mix(in srgb, var(--color-teal-500) 24%, #1f2937);
+}
+
+.dark .to-teal-100:not([class*="dark:to"]) {
+  --tw-gradient-to: color-mix(in srgb, var(--color-teal-500) 24%, #1f2937);
+}
+
+.dark .border-teal-100:not([class*="dark:border"]),
+.dark .border-teal-200:not([class*="dark:border"]),
+.dark .border-teal-300:not([class*="dark:border"]) {
+  border-color: color-mix(in srgb, var(--color-teal-500) 40%, #1f2937);
+}
+
+.dark .text-teal-500:not([class*="dark:text"]),
+.dark .text-teal-600:not([class*="dark:text"]),
+.dark .text-teal-700:not([class*="dark:text"]),
+.dark .text-teal-800:not([class*="dark:text"]),
+.dark .text-teal-900:not([class*="dark:text"]) {
+  color: color-mix(in srgb, var(--color-teal-500) 55%, #ffffff);
+}
+
+.dark .bg-cyan-50:not([class*="dark:bg"]),
+.dark .hover\:bg-cyan-50:not([class*="dark:hover:bg"]):hover {
+  background-color: color-mix(in srgb, var(--color-cyan-500) 14%, #1f2937);
+}
+
+.dark .from-cyan-50:not([class*="dark:from"]) {
+  --tw-gradient-from: color-mix(in srgb, var(--color-cyan-500) 14%, #1f2937);
+}
+
+.dark .via-cyan-50:not([class*="dark:via"]) {
+  --tw-gradient-via: color-mix(in srgb, var(--color-cyan-500) 14%, #1f2937);
+}
+
+.dark .to-cyan-50:not([class*="dark:to"]) {
+  --tw-gradient-to: color-mix(in srgb, var(--color-cyan-500) 14%, #1f2937);
+}
+
+.dark .bg-cyan-100:not([class*="dark:bg"]),
+.dark .hover\:bg-cyan-100:not([class*="dark:hover:bg"]):hover {
+  background-color: color-mix(in srgb, var(--color-cyan-500) 24%, #1f2937);
+}
+
+.dark .from-cyan-100:not([class*="dark:from"]) {
+  --tw-gradient-from: color-mix(in srgb, var(--color-cyan-500) 24%, #1f2937);
+}
+
+.dark .via-cyan-100:not([class*="dark:via"]) {
+  --tw-gradient-via: color-mix(in srgb, var(--color-cyan-500) 24%, #1f2937);
+}
+
+.dark .to-cyan-100:not([class*="dark:to"]) {
+  --tw-gradient-to: color-mix(in srgb, var(--color-cyan-500) 24%, #1f2937);
+}
+
+.dark .border-cyan-100:not([class*="dark:border"]),
+.dark .border-cyan-200:not([class*="dark:border"]),
+.dark .border-cyan-300:not([class*="dark:border"]) {
+  border-color: color-mix(in srgb, var(--color-cyan-500) 40%, #1f2937);
+}
+
+.dark .text-cyan-500:not([class*="dark:text"]),
+.dark .text-cyan-600:not([class*="dark:text"]),
+.dark .text-cyan-700:not([class*="dark:text"]),
+.dark .text-cyan-800:not([class*="dark:text"]),
+.dark .text-cyan-900:not([class*="dark:text"]) {
+  color: color-mix(in srgb, var(--color-cyan-500) 55%, #ffffff);
+}
+
+.dark .bg-sky-50:not([class*="dark:bg"]),
+.dark .hover\:bg-sky-50:not([class*="dark:hover:bg"]):hover {
+  background-color: color-mix(in srgb, var(--color-sky-500) 14%, #1f2937);
+}
+
+.dark .from-sky-50:not([class*="dark:from"]) {
+  --tw-gradient-from: color-mix(in srgb, var(--color-sky-500) 14%, #1f2937);
+}
+
+.dark .via-sky-50:not([class*="dark:via"]) {
+  --tw-gradient-via: color-mix(in srgb, var(--color-sky-500) 14%, #1f2937);
+}
+
+.dark .to-sky-50:not([class*="dark:to"]) {
+  --tw-gradient-to: color-mix(in srgb, var(--color-sky-500) 14%, #1f2937);
+}
+
+.dark .bg-sky-100:not([class*="dark:bg"]),
+.dark .hover\:bg-sky-100:not([class*="dark:hover:bg"]):hover {
+  background-color: color-mix(in srgb, var(--color-sky-500) 24%, #1f2937);
+}
+
+.dark .from-sky-100:not([class*="dark:from"]) {
+  --tw-gradient-from: color-mix(in srgb, var(--color-sky-500) 24%, #1f2937);
+}
+
+.dark .via-sky-100:not([class*="dark:via"]) {
+  --tw-gradient-via: color-mix(in srgb, var(--color-sky-500) 24%, #1f2937);
+}
+
+.dark .to-sky-100:not([class*="dark:to"]) {
+  --tw-gradient-to: color-mix(in srgb, var(--color-sky-500) 24%, #1f2937);
+}
+
+.dark .border-sky-100:not([class*="dark:border"]),
+.dark .border-sky-200:not([class*="dark:border"]),
+.dark .border-sky-300:not([class*="dark:border"]) {
+  border-color: color-mix(in srgb, var(--color-sky-500) 40%, #1f2937);
+}
+
+.dark .text-sky-500:not([class*="dark:text"]),
+.dark .text-sky-600:not([class*="dark:text"]),
+.dark .text-sky-700:not([class*="dark:text"]),
+.dark .text-sky-800:not([class*="dark:text"]),
+.dark .text-sky-900:not([class*="dark:text"]) {
+  color: color-mix(in srgb, var(--color-sky-500) 55%, #ffffff);
+}
+
+.dark .bg-blue-50:not([class*="dark:bg"]),
+.dark .hover\:bg-blue-50:not([class*="dark:hover:bg"]):hover {
+  background-color: color-mix(in srgb, var(--color-blue-500) 14%, #1f2937);
+}
+
+.dark .from-blue-50:not([class*="dark:from"]) {
+  --tw-gradient-from: color-mix(in srgb, var(--color-blue-500) 14%, #1f2937);
+}
+
+.dark .via-blue-50:not([class*="dark:via"]) {
+  --tw-gradient-via: color-mix(in srgb, var(--color-blue-500) 14%, #1f2937);
+}
+
+.dark .to-blue-50:not([class*="dark:to"]) {
+  --tw-gradient-to: color-mix(in srgb, var(--color-blue-500) 14%, #1f2937);
+}
+
+.dark .bg-blue-100:not([class*="dark:bg"]),
+.dark .hover\:bg-blue-100:not([class*="dark:hover:bg"]):hover {
+  background-color: color-mix(in srgb, var(--color-blue-500) 24%, #1f2937);
+}
+
+.dark .from-blue-100:not([class*="dark:from"]) {
+  --tw-gradient-from: color-mix(in srgb, var(--color-blue-500) 24%, #1f2937);
+}
+
+.dark .via-blue-100:not([class*="dark:via"]) {
+  --tw-gradient-via: color-mix(in srgb, var(--color-blue-500) 24%, #1f2937);
+}
+
+.dark .to-blue-100:not([class*="dark:to"]) {
+  --tw-gradient-to: color-mix(in srgb, var(--color-blue-500) 24%, #1f2937);
+}
+
+.dark .border-blue-100:not([class*="dark:border"]),
+.dark .border-blue-200:not([class*="dark:border"]),
+.dark .border-blue-300:not([class*="dark:border"]) {
+  border-color: color-mix(in srgb, var(--color-blue-500) 40%, #1f2937);
+}
+
+.dark .text-blue-500:not([class*="dark:text"]),
+.dark .text-blue-600:not([class*="dark:text"]),
+.dark .text-blue-700:not([class*="dark:text"]),
+.dark .text-blue-800:not([class*="dark:text"]),
+.dark .text-blue-900:not([class*="dark:text"]) {
+  color: color-mix(in srgb, var(--color-blue-500) 55%, #ffffff);
+}
+
+.dark .bg-indigo-50:not([class*="dark:bg"]),
+.dark .hover\:bg-indigo-50:not([class*="dark:hover:bg"]):hover {
+  background-color: color-mix(in srgb, var(--color-indigo-500) 14%, #1f2937);
+}
+
+.dark .from-indigo-50:not([class*="dark:from"]) {
+  --tw-gradient-from: color-mix(in srgb, var(--color-indigo-500) 14%, #1f2937);
+}
+
+.dark .via-indigo-50:not([class*="dark:via"]) {
+  --tw-gradient-via: color-mix(in srgb, var(--color-indigo-500) 14%, #1f2937);
+}
+
+.dark .to-indigo-50:not([class*="dark:to"]) {
+  --tw-gradient-to: color-mix(in srgb, var(--color-indigo-500) 14%, #1f2937);
+}
+
+.dark .bg-indigo-100:not([class*="dark:bg"]),
+.dark .hover\:bg-indigo-100:not([class*="dark:hover:bg"]):hover {
+  background-color: color-mix(in srgb, var(--color-indigo-500) 24%, #1f2937);
+}
+
+.dark .from-indigo-100:not([class*="dark:from"]) {
+  --tw-gradient-from: color-mix(in srgb, var(--color-indigo-500) 24%, #1f2937);
+}
+
+.dark .via-indigo-100:not([class*="dark:via"]) {
+  --tw-gradient-via: color-mix(in srgb, var(--color-indigo-500) 24%, #1f2937);
+}
+
+.dark .to-indigo-100:not([class*="dark:to"]) {
+  --tw-gradient-to: color-mix(in srgb, var(--color-indigo-500) 24%, #1f2937);
+}
+
+.dark .border-indigo-100:not([class*="dark:border"]),
+.dark .border-indigo-200:not([class*="dark:border"]),
+.dark .border-indigo-300:not([class*="dark:border"]) {
+  border-color: color-mix(in srgb, var(--color-indigo-500) 40%, #1f2937);
+}
+
+.dark .text-indigo-500:not([class*="dark:text"]),
+.dark .text-indigo-600:not([class*="dark:text"]),
+.dark .text-indigo-700:not([class*="dark:text"]),
+.dark .text-indigo-800:not([class*="dark:text"]),
+.dark .text-indigo-900:not([class*="dark:text"]) {
+  color: color-mix(in srgb, var(--color-indigo-500) 55%, #ffffff);
+}
+
+.dark .bg-purple-50:not([class*="dark:bg"]),
+.dark .hover\:bg-purple-50:not([class*="dark:hover:bg"]):hover {
+  background-color: color-mix(in srgb, var(--color-purple-500) 14%, #1f2937);
+}
+
+.dark .from-purple-50:not([class*="dark:from"]) {
+  --tw-gradient-from: color-mix(in srgb, var(--color-purple-500) 14%, #1f2937);
+}
+
+.dark .via-purple-50:not([class*="dark:via"]) {
+  --tw-gradient-via: color-mix(in srgb, var(--color-purple-500) 14%, #1f2937);
+}
+
+.dark .to-purple-50:not([class*="dark:to"]) {
+  --tw-gradient-to: color-mix(in srgb, var(--color-purple-500) 14%, #1f2937);
+}
+
+.dark .bg-purple-100:not([class*="dark:bg"]),
+.dark .hover\:bg-purple-100:not([class*="dark:hover:bg"]):hover {
+  background-color: color-mix(in srgb, var(--color-purple-500) 24%, #1f2937);
+}
+
+.dark .from-purple-100:not([class*="dark:from"]) {
+  --tw-gradient-from: color-mix(in srgb, var(--color-purple-500) 24%, #1f2937);
+}
+
+.dark .via-purple-100:not([class*="dark:via"]) {
+  --tw-gradient-via: color-mix(in srgb, var(--color-purple-500) 24%, #1f2937);
+}
+
+.dark .to-purple-100:not([class*="dark:to"]) {
+  --tw-gradient-to: color-mix(in srgb, var(--color-purple-500) 24%, #1f2937);
+}
+
+.dark .border-purple-100:not([class*="dark:border"]),
+.dark .border-purple-200:not([class*="dark:border"]),
+.dark .border-purple-300:not([class*="dark:border"]) {
+  border-color: color-mix(in srgb, var(--color-purple-500) 40%, #1f2937);
+}
+
+.dark .text-purple-500:not([class*="dark:text"]),
+.dark .text-purple-600:not([class*="dark:text"]),
+.dark .text-purple-700:not([class*="dark:text"]),
+.dark .text-purple-800:not([class*="dark:text"]),
+.dark .text-purple-900:not([class*="dark:text"]) {
+  color: color-mix(in srgb, var(--color-purple-500) 55%, #ffffff);
+}
+
+.dark .bg-pink-50:not([class*="dark:bg"]),
+.dark .hover\:bg-pink-50:not([class*="dark:hover:bg"]):hover {
+  background-color: color-mix(in srgb, var(--color-pink-500) 14%, #1f2937);
+}
+
+.dark .from-pink-50:not([class*="dark:from"]) {
+  --tw-gradient-from: color-mix(in srgb, var(--color-pink-500) 14%, #1f2937);
+}
+
+.dark .via-pink-50:not([class*="dark:via"]) {
+  --tw-gradient-via: color-mix(in srgb, var(--color-pink-500) 14%, #1f2937);
+}
+
+.dark .to-pink-50:not([class*="dark:to"]) {
+  --tw-gradient-to: color-mix(in srgb, var(--color-pink-500) 14%, #1f2937);
+}
+
+.dark .bg-pink-100:not([class*="dark:bg"]),
+.dark .hover\:bg-pink-100:not([class*="dark:hover:bg"]):hover {
+  background-color: color-mix(in srgb, var(--color-pink-500) 24%, #1f2937);
+}
+
+.dark .from-pink-100:not([class*="dark:from"]) {
+  --tw-gradient-from: color-mix(in srgb, var(--color-pink-500) 24%, #1f2937);
+}
+
+.dark .via-pink-100:not([class*="dark:via"]) {
+  --tw-gradient-via: color-mix(in srgb, var(--color-pink-500) 24%, #1f2937);
+}
+
+.dark .to-pink-100:not([class*="dark:to"]) {
+  --tw-gradient-to: color-mix(in srgb, var(--color-pink-500) 24%, #1f2937);
+}
+
+.dark .border-pink-100:not([class*="dark:border"]),
+.dark .border-pink-200:not([class*="dark:border"]),
+.dark .border-pink-300:not([class*="dark:border"]) {
+  border-color: color-mix(in srgb, var(--color-pink-500) 40%, #1f2937);
+}
+
+.dark .text-pink-500:not([class*="dark:text"]),
+.dark .text-pink-600:not([class*="dark:text"]),
+.dark .text-pink-700:not([class*="dark:text"]),
+.dark .text-pink-800:not([class*="dark:text"]),
+.dark .text-pink-900:not([class*="dark:text"]) {
+  color: color-mix(in srgb, var(--color-pink-500) 55%, #ffffff);
+}
+
+.dark .bg-rose-50:not([class*="dark:bg"]),
+.dark .hover\:bg-rose-50:not([class*="dark:hover:bg"]):hover {
+  background-color: color-mix(in srgb, var(--color-rose-500) 14%, #1f2937);
+}
+
+.dark .from-rose-50:not([class*="dark:from"]) {
+  --tw-gradient-from: color-mix(in srgb, var(--color-rose-500) 14%, #1f2937);
+}
+
+.dark .via-rose-50:not([class*="dark:via"]) {
+  --tw-gradient-via: color-mix(in srgb, var(--color-rose-500) 14%, #1f2937);
+}
+
+.dark .to-rose-50:not([class*="dark:to"]) {
+  --tw-gradient-to: color-mix(in srgb, var(--color-rose-500) 14%, #1f2937);
+}
+
+.dark .bg-rose-100:not([class*="dark:bg"]),
+.dark .hover\:bg-rose-100:not([class*="dark:hover:bg"]):hover {
+  background-color: color-mix(in srgb, var(--color-rose-500) 24%, #1f2937);
+}
+
+.dark .from-rose-100:not([class*="dark:from"]) {
+  --tw-gradient-from: color-mix(in srgb, var(--color-rose-500) 24%, #1f2937);
+}
+
+.dark .via-rose-100:not([class*="dark:via"]) {
+  --tw-gradient-via: color-mix(in srgb, var(--color-rose-500) 24%, #1f2937);
+}
+
+.dark .to-rose-100:not([class*="dark:to"]) {
+  --tw-gradient-to: color-mix(in srgb, var(--color-rose-500) 24%, #1f2937);
+}
+
+.dark .border-rose-100:not([class*="dark:border"]),
+.dark .border-rose-200:not([class*="dark:border"]),
+.dark .border-rose-300:not([class*="dark:border"]) {
+  border-color: color-mix(in srgb, var(--color-rose-500) 40%, #1f2937);
+}
+
+.dark .text-rose-500:not([class*="dark:text"]),
+.dark .text-rose-600:not([class*="dark:text"]),
+.dark .text-rose-700:not([class*="dark:text"]),
+.dark .text-rose-800:not([class*="dark:text"]),
+.dark .text-rose-900:not([class*="dark:text"]) {
+  color: color-mix(in srgb, var(--color-rose-500) 55%, #ffffff);
+}
+
+.dark .bg-white\/70:not([class*="dark:bg"]) {
+  background-color: rgba(17, 24, 39, 0.5) !important;
+}
+
+.dark .text-\[\#b5332e\]:not([class*="dark:text"]),
+.dark .text-\[\#b5332e\]\/70:not([class*="dark:text"]) {
+  color: #e0a1a0;
 }
 
 /* ── Safe area for notched phones ── */

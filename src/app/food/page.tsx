@@ -1,7 +1,7 @@
 "use client";
 
 import { useState, useEffect } from "react";
-import { API_URL } from "@/lib/api";
+import { CONTENT_URL } from "@/lib/api";
 import { SkeletonCards } from "@/components/Skeleton";
 import { useExchangeRate, formatPriceWithEur } from "@/hooks/useExchangeRate";
 
@@ -15,10 +15,10 @@ export default function FoodPage() {
   useEffect(() => {
     setLoading(true);
     let url = "";
-    if (tab === "guide") url = `${API_URL}/v1/food/guide`;
-    else if (tab === "konbini") url = `${API_URL}/v1/food/konbini`;
-    else if (tab === "dietary") url = `${API_URL}/v1/food/dietary`;
-    else if (tab === "etiquette") url = `${API_URL}/v1/food/etiquette`;
+    if (tab === "guide") url = `${CONTENT_URL}/food/guide`;
+    else if (tab === "konbini") url = `${CONTENT_URL}/food/konbini`;
+    else if (tab === "dietary") url = `${CONTENT_URL}/food/dietary`;
+    else if (tab === "etiquette") url = `${CONTENT_URL}/food/etiquette`;
 
     fetch(url)
       .then((res) => res.json())

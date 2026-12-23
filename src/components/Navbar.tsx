@@ -161,7 +161,7 @@ export default function Navbar() {
             {user ? (
               <div className="relative ml-2 border-l border-white/30 pl-3">
                 <button onClick={() => setUserMenuOpen(!userMenuOpen)} className={`flex items-center gap-2 ${ornaments.hover} transition`}>
-                  <div className="w-8 h-8 bg-white rounded-full flex items-center justify-center">
+                  <div className="w-8 h-8 bg-[#ffffff] rounded-full flex items-center justify-center">
                     <span className="text-sm font-bold" style={{ color: navbarFrom }}>{initials}</span>
                   </div>
                 </button>

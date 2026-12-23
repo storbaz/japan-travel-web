@@ -1,7 +1,7 @@
 "use client";
 
 import { useState, useEffect } from "react";
-import { API_URL } from "@/lib/api";
+import { CONTENT_URL } from "@/lib/api";
 import SeoContent from "@/components/SeoContent";
 import RelatedTools from "@/components/RelatedTools";
 
@@ -25,10 +25,10 @@ export default function EmergencyPage() {
 
   useEffect(() => {
     Promise.all([
-      fetch(`${API_URL}/v1/emergency/contacts`).then((r) => r.json()),
-      fetch(`${API_URL}/v1/emergency/phrases`).then((r) => r.json()),
-      fetch(`${API_URL}/v1/emergency/hospitals`).then((r) => r.json()),
-      fetch(`${API_URL}/v1/emergency/tips`).then((r) => r.json()),
+      fetch(`${CONTENT_URL}/emergency/contacts`).then((r) => r.json()),
+      fetch(`${CONTENT_URL}/emergency/phrases`).then((r) => r.json()),
+      fetch(`${CONTENT_URL}/emergency/hospitals`).then((r) => r.json()),
+      fetch(`${CONTENT_URL}/emergency/tips`).then((r) => r.json()),
     ]).then(([c, p, h, t]) => {
       setContacts(c);
       setPhrases(p.phrases || []);

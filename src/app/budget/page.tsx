@@ -1,7 +1,7 @@
 "use client";
 
 import { useState, useEffect } from "react";
-import { API_URL } from "@/lib/api";
+import { CONTENT_URL } from "@/lib/api";
 import { useExchangeRate, yenToEur } from "@/hooks/useExchangeRate";
 import SeoContent from "@/components/SeoContent";
 import RelatedTools from "@/components/RelatedTools";
@@ -24,7 +24,7 @@ export default function BudgetPage() {
   const { rate } = useExchangeRate();
 
   useEffect(() => {
-    fetch(`${API_URL}/v1/budget/cities`)
+    fetch(`${CONTENT_URL}/budget/cities`)
       .then((res) => res.json())
       .then((data) => {
         setCities(data.cities || []);
@@ -35,7 +35,7 @@ export default function BudgetPage() {
 
   useEffect(() => {
     if (selectedCity) {
-      fetch(`${API_URL}/v1/budget/estimate?city=${selectedCity}&style=${style}&days=${days}`)
+      fetch(`${CONTENT_URL}/budget/estimate?city=${selectedCity}&style=${style}&days=${days}`)
         .then((res) => res.json())
         .then((data) => setEstimate(data))
         .catch(() => {});

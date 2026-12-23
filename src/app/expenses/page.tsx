@@ -27,7 +27,7 @@ const categories = [
 ];
 
 export default function ExpensesPage() {
-  const { user, token } = useAuth();
+  const { user, token, loading: authLoading } = useAuth();
   const router = useRouter();
   const [expenses, setExpenses] = useState<Expense[]>([]);
   const [showForm, setShowForm] = useState(false);
@@ -41,12 +41,13 @@ export default function ExpensesPage() {
   const { rate } = useExchangeRate();
 
   useEffect(() => {
+    if (authLoading) return;
     if (!token) { router.push("/login"); return; }
     const saved = localStorage.getItem("expenses");
     if (saved) {
       try { setExpenses(JSON.parse(saved)); } catch { localStorage.removeItem("expenses"); }
     }
-  }, [token, router]);
+  }, [authLoading, token, router]);
 
   const saveExpenses = (newExpenses: Expense[]) => {
     setExpenses(newExpenses);

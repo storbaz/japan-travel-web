@@ -1,7 +1,7 @@
 "use client";
 
 import { useState, useEffect } from "react";
-import { API_URL } from "@/lib/api";
+import { CONTENT_URL } from "@/lib/api";
 import { SkeletonCards } from "@/components/Skeleton";
 import { useExchangeRate, yenToEur } from "@/hooks/useExchangeRate";
 
@@ -21,11 +21,11 @@ export default function TransportPage() {
   useEffect(() => {
     setLoading(true);
     let url = "";
-    if (tab === "jrpass") url = `${API_URL}/v1/transport/jrpass`;
-    else if (tab === "connections") url = `${API_URL}/v1/transport/connections`;
-    else if (tab === "airports") url = `${API_URL}/v1/transport/airports`;
-    else if (tab === "car-rental") url = `${API_URL}/v1/transport/car-rental`;
-    else if (tab === "tips") url = `${API_URL}/v1/transport/tips`;
+    if (tab === "jrpass") url = `${CONTENT_URL}/transport/jrpass`;
+    else if (tab === "connections") url = `${CONTENT_URL}/transport/connections`;
+    else if (tab === "airports") url = `${CONTENT_URL}/transport/airports`;
+    else if (tab === "car-rental") url = `${CONTENT_URL}/transport/car-rental`;
+    else if (tab === "tips") url = `${CONTENT_URL}/transport/tips`;
 
     fetch(url)
       .then((res) => res.json())

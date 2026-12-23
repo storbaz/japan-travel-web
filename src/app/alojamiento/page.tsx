@@ -1,7 +1,7 @@
 "use client";
 
 import { useState } from "react";
-import { API_URL } from "@/lib/api";
+import { CONTENT_URL } from "@/lib/api";
 
 interface Airport {
   name: string;
@@ -77,7 +77,7 @@ export default function AlojamientoPage() {
 
     if (airports.length === 0) {
       try {
-        const r = await fetch(`${API_URL}/v1/transport/airports`);
+        const r = await fetch(`${CONTENT_URL}/transport/airports`);
         const d = await r.json();
         setAirports(d.airports || []);
       } catch { /* will use hardcoded list */ }

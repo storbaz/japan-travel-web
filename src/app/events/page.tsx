@@ -1,7 +1,7 @@
 "use client";
 
 import { useState, useEffect, useCallback } from "react";
-import { API_URL } from "@/lib/api";
+import { CONTENT_URL } from "@/lib/api";
 import { SkeletonCards } from "@/components/Skeleton";
 
 interface Festival {
@@ -98,7 +98,7 @@ export default function EventsPage() {
   }, []);
 
   useEffect(() => {
-    const url = filter === "todos" ? `${API_URL}/v1/events/festivals` : `${API_URL}/v1/events/festivals?season=${filter}`;
+    const url = filter === "todos" ? `${CONTENT_URL}/events/festivals` : `${CONTENT_URL}/events/festivals?season=${filter}`;
     fetch(url)
       .then((res) => res.json())
       .then((data) => {

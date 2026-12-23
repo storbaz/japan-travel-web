@@ -1,4 +1,4 @@
-const CACHE_NAME = "japan-travel-v7";
+const CACHE_NAME = "japan-travel-v8";
 const API_CACHE = "japan-travel-api-v2";
 const MAPS_CACHE = "japan-travel-maps-v1";
 
@@ -118,7 +118,7 @@ self.addEventListener("fetch", (event) => {
   }
 
   // API requests — cache with network-first strategy
-  if (request.url.includes("/v1/")) {
+  if (url.pathname.startsWith("/v1/") || url.pathname.startsWith("/api/content/")) {
     event.respondWith(
       caches.open(API_CACHE).then((cache) =>
         fetch(request)
@@ -128,26 +128,42 @@ self.addEventListener("fetch", (event) => {
             }
             return response;
           })
-          .catch(() => cache.match(request))
-          .catch(() => new Response(JSON.stringify({ error: "Sin conexion" }), { headers: { "Content-Type": "application/json" } }))
+          .catch(async () =>
+            (await cache.match(request)) ||
+            new Response(JSON.stringify({ error: "Sin conexion" }), { status: 503, headers: { "Content-Type": "application/json" } })
+          )
       )
     );
     return;
   }
 
-  // Static pages — cache-first with network fallback
-  event.respondWith(
-    caches.match(request).then((cached) => {
-      if (cached) return cached;
-      return fetch(request).catch(() => {
-        // If it's a navigation request, show offline page
-        if (request.mode === "navigate") {
-          return caches.match("/offline").then((offlinePage) => {
-            return offlinePage || new Response("Sin conexion", { status: 503 });
-          });
+  if (url.origin !== self.location.origin) return;
+
+  if (url.pathname.startsWith("/_next/static/")) {
+    event.respondWith(
+      caches.match(request).then((cached) => cached || fetch(request).then((response) => {
+        if (response.ok) {
+          const copy = response.clone();
+          caches.open(CACHE_NAME).then((cache) => cache.put(request, copy));
         }
-        return new Response("", { status: 503 });
-      });
-    })
-  );
+        return response;
+      }))
+    );
+    return;
+  }
+
+  // Pages — network first, so visitors always get the latest version
+  if (request.mode === "navigate") {
+    event.respondWith(
+      fetch(request).then((response) => {
+        if (response.ok && PRECACHE_URLS.includes(url.pathname)) {
+          const copy = response.clone();
+          caches.open(CACHE_NAME).then((cache) => cache.put(url.pathname, copy));
+        }
+        return response;
+      }).catch(async () =>
+        (await caches.match(url.pathname)) || new Response("Sin conexion", { status: 503 })
+      )
+    );
+  }
 });

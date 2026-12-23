@@ -1,7 +1,7 @@
 "use client";
 
 import { useState, useEffect } from "react";
-import { API_URL } from "@/lib/api";
+import { CONTENT_URL } from "@/lib/api";
 
 function speakJapanese(text: string) {
   if (!("speechSynthesis" in window)) return;
@@ -34,7 +34,7 @@ export default function AllergyCardPage() {
   const [showCard, setShowCard] = useState(false);
 
   useEffect(() => {
-    fetch(`${API_URL}/v1/culture/allergies`)
+    fetch(`${CONTENT_URL}/culture/allergies`)
       .then((r) => r.json())
       .then((data) => {
         setAllergens(data.allergens || []);

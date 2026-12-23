@@ -1,7 +1,7 @@
 "use client";
 
 import { useState, useEffect, useRef } from "react";
-import { API_URL } from "@/lib/api";
+import { API_URL, CONTENT_URL } from "@/lib/api";
 import SeoContent from "@/components/SeoContent";
 import RelatedTools from "@/components/RelatedTools";
 
@@ -32,7 +32,7 @@ export default function PhrasesPage() {
 
   useEffect(() => {
     setLoading(true);
-    fetch(`${API_URL}/v1/culture/phrases?category=${activeCategory}`)
+    fetch(`${CONTENT_URL}/culture/phrases?category=${activeCategory}`)
       .then((res) => res.json())
       .then((data) => {
         setPhrases(data.phrases || []);

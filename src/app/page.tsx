@@ -3,7 +3,7 @@
 import { useState, useEffect } from "react";
 import Link from "next/link";
 import { useExchangeRate } from "@/hooks/useExchangeRate";
-import { API_URL } from "@/lib/api";
+import { CONTENT_URL } from "@/lib/api";
 import SeoContent from "@/components/SeoContent";
 
 interface SectionCard {
@@ -46,7 +46,7 @@ export default function Home() {
   const [blogPosts, setBlogPosts] = useState<BlogPost[]>([]);
 
   useEffect(() => {
-    fetch(`${API_URL}/v1/blog/posts`)
+    fetch(`${CONTENT_URL}/blog/posts`)
       .then((res) => res.ok ? res.json() : { posts: [] })
       .then((data) => setBlogPosts((data.posts || []).slice(0, 3)))
       .catch(() => {});

@@ -1,7 +1,7 @@
 "use client";
 
 import { useState, useEffect } from "react";
-import { API_URL } from "@/lib/api";
+import { CONTENT_URL } from "@/lib/api";
 import { useExchangeRate, yenToEur } from "@/hooks/useExchangeRate";
 import SeoContent from "@/components/SeoContent";
 import RelatedTools from "@/components/RelatedTools";
@@ -33,7 +33,7 @@ export default function RestaurantsPage() {
 
   useEffect(() => {
     setLoading(true);
-    const url = selectedCity ? `${API_URL}/v1/restaurants/guide/${selectedCity}` : `${API_URL}/v1/restaurants/guide`;
+    const url = selectedCity ? `${CONTENT_URL}/restaurants/guide/${selectedCity}` : `${CONTENT_URL}/restaurants/guide`;
     fetch(url)
       .then((res) => res.json())
       .then((d) => {
@@ -49,7 +49,7 @@ export default function RestaurantsPage() {
   }, [selectedCity]);
 
   useEffect(() => {
-    fetch(`${API_URL}/v1/restaurants/types`)
+    fetch(`${CONTENT_URL}/restaurants/types`)
       .then((res) => res.json())
       .then((d) => setTypes(d.types || []))
       .catch(() => {});

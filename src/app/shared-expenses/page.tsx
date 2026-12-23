@@ -34,7 +34,7 @@ interface GroupDetail extends ExpenseGroup {
 }
 
 export default function SharedExpensesPage() {
-  const { user, token } = useAuth();
+  const { user, token, loading: authLoading } = useAuth();
   const router = useRouter();
   const [groups, setGroups] = useState<ExpenseGroup[]>([]);
   const [loading, setLoading] = useState(true);
@@ -61,9 +61,10 @@ export default function SharedExpensesPage() {
   };
 
   useEffect(() => {
+    if (authLoading) return;
     if (!token) { router.push("/login"); return; }
     loadGroups();
-  }, [token, router]);
+  }, [authLoading, token, router]);
 
   const createGroup = async (e: React.FormEvent) => {
     e.preventDefault();

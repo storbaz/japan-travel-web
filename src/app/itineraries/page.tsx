@@ -26,7 +26,7 @@ interface Itinerary {
 }
 
 export default function ItinerariesPage() {
-  const { user, token } = useAuth();
+  const { user, token, loading: authLoading } = useAuth();
   const router = useRouter();
   const [itineraries, setItineraries] = useState<Itinerary[]>([]);
   const [loading, setLoading] = useState(true);
@@ -44,11 +44,12 @@ export default function ItinerariesPage() {
   const [newItemTime, setNewItemTime] = useState<Record<string, string>>({});
 
   useEffect(() => {
+    if (authLoading) return;
     if (!token) { router.push("/login"); return; }
     apiFetch("/v1/itineraries")
       .then((data) => { setItineraries(data.itineraries || []); setLoading(false); })
       .catch(() => setLoading(false));
-  }, [token, router]);
+  }, [authLoading, token, router]);
 
   const createItinerary = async (e: React.FormEvent) => {
     e.preventDefault();
@@ -192,7 +193,7 @@ export default function ItinerariesPage() {
               <div key={itin.id} className="bg-white rounded-xl shadow-sm border border-gray-100 p-6">
                 <div className="flex items-start justify-between">
                   <div className="flex-1 cursor-pointer" onClick={() => setExpandedId(isExpanded ? null : itin.id)}>
-                    <h2 className="text-xl font-bold">{itin.title}</h2>
+                    <h2 className="text-xl font-bold text-gray-900">{itin.title}</h2>
                     {itin.description && <p className="text-gray-600 mt-1">{itin.description}</p>}
                     <div className="text-sm text-gray-500 mt-2">
                       📅 {itin.start_date} → {itin.end_date} · {days} dias · {items.length} actividades

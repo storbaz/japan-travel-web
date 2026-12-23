@@ -1,7 +1,7 @@
 "use client";
 
 import { useState, useEffect } from "react";
-import { API_URL } from "@/lib/api";
+import { CONTENT_URL } from "@/lib/api";
 import { useExchangeRate, yenToEur } from "@/hooks/useExchangeRate";
 import SeoContent from "@/components/SeoContent";
 import RelatedTools from "@/components/RelatedTools";
@@ -24,7 +24,7 @@ export default function TipsPage() {
 
   useEffect(() => {
     setLoading(true);
-    const url = activeCategory ? `${API_URL}/v1/tips/savings?category=${activeCategory}` : `${API_URL}/v1/tips/savings`;
+    const url = activeCategory ? `${CONTENT_URL}/tips/savings?category=${activeCategory}` : `${CONTENT_URL}/tips/savings`;
     fetch(url)
       .then((res) => res.json())
       .then((d) => { setTips(d.tips || []); setCategories(d.categories || []); setLoading(false); })

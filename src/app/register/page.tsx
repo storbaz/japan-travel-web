@@ -1,9 +1,10 @@
 "use client";
 
-import { useState, useEffect, useRef } from "react";
+import { useState } from "react";
 import { useRouter } from "next/navigation";
 import Link from "next/link";
 import { useAuth } from "@/contexts/AuthContext";
+import GoogleButton from "@/components/GoogleButton";
 
 export default function RegisterPage() {
   const [name, setName] = useState("");
@@ -11,9 +12,8 @@ export default function RegisterPage() {
   const [password, setPassword] = useState("");
   const [error, setError] = useState("");
   const [loading, setLoading] = useState(false);
-  const { register, loginWithGoogle } = useAuth();
+  const { register } = useAuth();
   const router = useRouter();
-  const googleDivRef = useRef<HTMLDivElement>(null);
 
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
@@ -29,32 +29,6 @@ export default function RegisterPage() {
     }
   };
 
-  useEffect(() => {
-    const clientId = process.env.NEXT_PUBLIC_GOOGLE_CLIENT_ID;
-    if (!clientId || !window.google) return;
-
-    window.google.accounts.id.initialize({
-      client_id: clientId,
-      callback: async (response: any) => {
-        try {
-          await loginWithGoogle(response.credential);
-          router.push("/");
-        } catch (err: any) {
-          setError(err.message || "Error con Google");
-        }
-      },
-    });
-
-    if (googleDivRef.current) {
-      window.google.accounts.id.renderButton(googleDivRef.current, {
-        theme: "outline",
-        size: "large",
-        width: "100%",
-        text: "continue_with",
-      });
-    }
-  }, [loginWithGoogle, router]);
-
   return (
     <div className="max-w-md mx-auto px-4 py-16">
       <h1 className="text-4xl font-bold text-gray-900 mb-2 text-center">Registrarse</h1>
@@ -63,7 +37,7 @@ export default function RegisterPage() {
       <div className="bg-white rounded-xl shadow-sm border border-gray-100 p-6 space-y-4">
         {error && <div className="bg-red-50 text-red-700 rounded-lg p-3 text-sm">{error}</div>}
 
-        <div ref={googleDivRef} className="flex justify-center" />
+        <GoogleButton onError={setError} />
 
         <div className="relative">
           <div className="absolute inset-0 flex items-center">

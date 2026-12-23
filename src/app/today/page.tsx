@@ -1,7 +1,7 @@
 "use client";
 
 import { useState, useEffect, useMemo } from "react";
-import { API_URL } from "@/lib/api";
+import { API_URL, CONTENT_URL } from "@/lib/api";
 
 interface Festival {
   name: string;
@@ -187,7 +187,7 @@ export default function TodayPage() {
       setCity(localStorage.getItem("viajapp_city") || "Tu ubicación");
     }
 
-    fetch(`${API_URL}/v1/events/festivals`)
+    fetch(`${CONTENT_URL}/events/festivals`)
       .then((r) => r.json())
       .then((d) => setFestivals(d.festivals || []))
       .catch(() => {});

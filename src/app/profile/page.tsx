@@ -6,7 +6,7 @@ import { useAuth } from "@/contexts/AuthContext";
 import { apiFetch } from "@/lib/api";
 
 export default function ProfilePage() {
-  const { user, token, logout, updateUser } = useAuth();
+  const { user, token, logout, updateUser, loading: authLoading } = useAuth();
   const router = useRouter();
   const [name, setName] = useState("");
   const [editing, setEditing] = useState(false);
@@ -15,9 +15,10 @@ export default function ProfilePage() {
   const [loading, setLoading] = useState(false);
 
   useEffect(() => {
+    if (authLoading) return;
     if (!token) { router.push("/login"); return; }
     if (user) setName(user.name);
-  }, [token, user, router]);
+  }, [authLoading, token, user, router]);
 
   const [favoritesCount, setFavoritesCount] = useState(0);
   useEffect(() => {

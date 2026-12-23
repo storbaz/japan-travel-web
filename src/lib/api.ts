@@ -1,4 +1,5 @@
 export const API_URL = process.env.NEXT_PUBLIC_API_URL || "http://localhost:8002";
+export const CONTENT_URL = "/api/content";
 
 export async function apiFetch(path: string, options?: RequestInit) {
   const token = typeof window !== "undefined" ? localStorage.getItem("token") : null;
@@ -10,7 +11,7 @@ export async function apiFetch(path: string, options?: RequestInit) {
     headers["Authorization"] = `Bearer ${token}`;
   }
   const res = await fetch(`${API_URL}${path}`, { ...options, headers });
-  if (res.status === 401 && typeof window !== "undefined") {
+  if (res.status === 401 && token && typeof window !== "undefined") {
     localStorage.removeItem("token");
     localStorage.removeItem("user");
     window.location.href = "/login";

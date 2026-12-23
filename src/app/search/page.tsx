@@ -1,7 +1,7 @@
 "use client";
 
 import { useState, useEffect, useRef } from "react";
-import { API_URL } from "@/lib/api";
+import { API_URL, CONTENT_URL } from "@/lib/api";
 import AffiliateLinks from "@/components/AffiliateLinks";
 import SeoContent from "@/components/SeoContent";
 import RelatedTools from "@/components/RelatedTools";
@@ -32,7 +32,7 @@ export default function SearchPage() {
   const inputRef = useRef<HTMLInputElement>(null);
 
   useEffect(() => {
-    fetch(`${API_URL}/v1/places/cities`)
+    fetch(`${CONTENT_URL}/places/cities`)
       .then((res) => res.json())
       .then((d) => setCities(d.cities || []))
       .catch(() => {});

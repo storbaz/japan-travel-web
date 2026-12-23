@@ -2,7 +2,7 @@
 
 import { useState, useEffect, useMemo } from "react";
 import Link from "next/link";
-import { API_URL } from "@/lib/api";
+import { CONTENT_URL } from "@/lib/api";
 import { blogPosts as localPosts } from "@/lib/blog";
 import { generatedBlogPosts } from "@/lib/blog-generated";
 
@@ -85,7 +85,7 @@ export default function BlogPage() {
     const fetchPosts = async () => {
       const local = [...generatedBlogPosts, ...localPosts] as BlogPost[];
       try {
-        const res = await fetch(`${API_URL}/v1/blog/posts`);
+        const res = await fetch(`${CONTENT_URL}/blog/posts`);
         if (res.ok) {
           const data = await res.json();
           const apiPosts = (data.posts || []) as BlogPost[];

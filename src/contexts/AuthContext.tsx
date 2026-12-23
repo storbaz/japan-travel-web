@@ -38,7 +38,7 @@ export function AuthProvider({ children }: { children: ReactNode }) {
         setUser(parsed);
         setLoading(false);
         apiFetch("/v1/auth/me").catch((err) => {
-          if (err.message !== "Sesion expirada" && err.message !== "Error del servidor") {
+          if (err.message === "User not found") {
             localStorage.removeItem("token");
             localStorage.removeItem("user");
             setToken(null);
