@@ -96,9 +96,9 @@ export default function MeteorologoPage() {
     fetch(`${API_URL}/v1/weather/${city}`)
       .then((r) => r.json())
       .then((d) => {
-        if (d.city) setWeather(d);
+        setWeather(d.city ? d : null);
       })
-      .catch(() => {})
+      .catch(() => setWeather(null))
       .finally(() => setLoading(false));
   }, [city]);
 
@@ -141,6 +141,8 @@ export default function MeteorologoPage() {
       </div>
 
       {loading && <p className="text-gray-500">Cargando...</p>}
+
+      {!loading && !weather && <p className="text-center py-12 text-red-500">No se pudo obtener el clima. Prueba de nuevo en unos minutos.</p>}
 
       {weather && !loading && (
         <>

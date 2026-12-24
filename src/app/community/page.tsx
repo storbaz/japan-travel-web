@@ -58,7 +58,7 @@ export default function CommunityPage() {
 
   useEffect(() => {
     if (user && token) {
-      apiFetch("/v1/favorites").then((data) => {
+      apiFetch("/v1/favorites", undefined, false).then((data) => {
         const likes: Record<string, boolean> = {};
         (data.favorites || []).forEach((f: any) => {
           if (f.item_type === "tip_like") likes[f.item_id] = true;
