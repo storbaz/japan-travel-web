@@ -746,7 +746,7 @@ export default function FlightsPage() {
                   <span className="text-2xl">📱</span>
                   <div>
                     <div className="font-bold text-gray-900 group-hover:text-green-600 transition">eSIM Japan Wireless</div>
-                    <div className="text-sm text-gray-600">Datos ilimitados. Sin cambiar de SIM. ~15-20€/mes.</div>
+                    <div className="text-sm text-gray-600">Con datos fijos o ilimitados. Sin cambiar de SIM.</div>
                   </div>
                 </div>
               </a>

@@ -1023,4 +1023,92 @@ Cuando tengas el mes elegido, monta la ruta:
 Datos consultados el 24 de diciembre de 2026. Los enlaces a Amazon son de afiliado. En calidad de Afiliado de Amazon, obtengo ingresos por las compras adscritas que cumplen los requisitos aplicables.
     `,
   },
+  {
+    slug: "internet-en-japon-esim-o-wifi-portatil",
+    title: "Internet en Japón: qué eSIM comprar y cuándo conviene el wifi portátil",
+    description: "Comparamos precios de cuatro eSIM para Japón: 10 GB para 15 días salen por unos 13 euros. Cuándo pagar datos ilimitados y cuándo alquilar un wifi portátil.",
+    category: "Guias",
+    readTime: "5 min",
+    date: "2026-12-24",
+    tags: ["esim japon", "mejor esim para viajar a japon", "internet en japon", "wifi portatil japon", "pocket wifi japon", "esim japon 15 dias", "esim japon datos ilimitados"],
+    content: `
+Para la mayoría de viajes de dos semanas basta con **una eSIM de 10 GB, que cuesta unos 13 euros**. Los datos ilimitados cuestan casi el triple y solo compensan si ves mucho vídeo o trabajas con el móvil. El wifi portátil interesa sobre todo a grupos y a quien tiene un móvil sin eSIM.
+
+He comparado los precios que publican cuatro vendedores el 24 de diciembre de 2026. No he probado sus redes, así que aquí no encontrarás opiniones sobre la velocidad.
+
+## eSIM con datos fijos
+
+Precio de 10 GB, de más barata a más cara:
+
+- **Japan Wireless:** unos 13 euros, 15 días (14,04 dólares)
+- **Airalo:** 14,50 euros, 15 días
+- **Ubigi:** unos 15,50 euros, 30 días (16,50 dólares)
+
+Si te llegan 5 GB, las tres rondan los 10 euros por 15 días. Holafly solo anuncia planes ilimitados para Japón.
+
+Puedes ver los planes en [Japan Wireless](https://www.japan-wireless.com/esim/es/choosePlan?via=antonio), [Airalo](https://www.airalo.com/es/japan-esim) y [Ubigi](https://cellulardata.ubigi.com/esim-japan/).
+
+## eSIM con datos ilimitados
+
+Para una semana:
+
+- **Airalo:** 19,50 euros
+- **Ubigi:** unos 23,50 euros, 8 días
+- **Holafly:** 25,50 euros
+- **Japan Wireless:** unos 26,50 euros
+
+Para 15 días:
+
+- **Ubigi:** unos 36,50 euros
+- **Airalo:** 37 euros
+- **Holafly:** 46,90 euros
+- **Japan Wireless:** unos 49 euros
+
+**Ilimitado no significa sin condiciones.** Japan Wireless y [Holafly](https://esim.holafly.com/es/esim-japon/) avisan de que pueden bajar la velocidad si haces un uso muy intensivo. Las dos incluyen 1 GB por cada día contratado para compartir internet con otros dispositivos. Si vas a conectar un portátil, míralo antes de pagar.
+
+## Cuántos gigas necesitas
+
+Míralo en tu móvil: en los ajustes de datos móviles aparece lo que gastas en un mes normal. En el viaje usarás más los mapas y el traductor, pero también tendrás el wifi del hotel.
+
+Tres trucos para gastar menos:
+
+- Descarga el mapa de cada ciudad y el japonés del traductor antes de salir
+- Haz la copia de seguridad de las fotos solo con wifi
+- Quita la reproducción automática de vídeos en las redes sociales
+
+## Cuándo conviene el wifi portátil
+
+Es un aparato pequeño que da internet a varios móviles a la vez. Tiene sentido en tres casos:
+
+- **Tu móvil no admite eSIM**, o está bloqueado por tu operador
+- **Viajáis tres o más**, siempre juntos y con mucho gasto de datos
+- **Llevas tableta y portátil** y no quieres depender del móvil
+
+A cambio hay que recogerlo, cargarlo cada noche y devolverlo. Y si el grupo se separa, solo uno se queda con internet. En [Japan Wireless](https://www.japan-wireless.com/es/pocket-wifi?via=antonio) admite hasta 8 dispositivos y se devuelve en un buzón de correos.
+
+## Antes de comprar una eSIM
+
+1. **Comprueba que tu móvil la admite.** Busca en los ajustes la opción de añadir una eSIM. También tiene que estar libre.
+2. **Instálala en casa, con wifi.** Necesitas conexión para escanear el código.
+3. **Mira cuándo empieza a contar.** Unas se activan al llegar a Japón y otras tienen un plazo máximo desde la compra.
+4. **Al aterrizar, usa la eSIM para los datos** y activa su itinerancia. En tu línea de siempre, déjala desactivada para evitar cargos.
+
+Estas eSIM son solo de datos: no traen número japonés. Tu WhatsApp seguirá con tu número de siempre, y puedes dejar tu línea encendida para recibir los SMS del banco. Pregunta a tu operador qué cobra por las llamadas en Japón.
+
+## Qué elegiría en cada caso
+
+- **Dos semanas con un uso normal:** 10 GB, en Japan Wireless o Airalo
+- **Una semana con mucho vídeo:** ilimitada de Airalo
+- **Dos semanas con mucho vídeo:** ilimitada de Ubigi o Airalo
+- **Familia que va siempre junta:** compara un wifi portátil con la suma de las eSIM
+
+Cuando lo tengas decidido, apúntalo con el resto de gastos:
+
+[cta:presupuesto]
+
+Precios consultados el 24 de diciembre de 2026. Los que están en dólares los he pasado a euros con el cambio del [Banco Central Europeo](https://www.ecb.europa.eu/stats/policy_and_exchange_rates/euro_reference_exchange_rates/html/index.en.html) del día anterior. Cambian a menudo y suele haber promociones.
+
+Los enlaces de Japan Wireless son de afiliado: si compras desde ellos, ViajApp recibe una comisión y tú pagas lo mismo. Los de Airalo, Ubigi y Holafly no lo son.
+    `,
+  },
 ];

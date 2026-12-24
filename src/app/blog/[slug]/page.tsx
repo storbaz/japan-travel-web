@@ -103,6 +103,9 @@ const sourceHosts = [
   "www.mofa.go.jp",
   "www.data.jma.go.jp",
   "www.thestar.com.my",
+  "www.airalo.com",
+  "cellulardata.ubigi.com",
+  "esim.holafly.com",
 ];
 
 function renderInline(text: string): ReactNode[] {
