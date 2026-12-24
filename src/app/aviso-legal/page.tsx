@@ -65,7 +65,9 @@ export default function AvisoLegalPage() {
             Algunos enlaces a reservas, entradas, transporte o productos son enlaces de afiliado. Si
             compras a través de ellos, ViajApp puede recibir una comisión sin que el precio que pagas
             aumente. Esto ayuda a mantener el sitio y sus herramientas gratuitas. Los enlaces se
-            identifican en las páginas correspondientes y no condicionan nuestras recomendaciones.
+            identifican en las páginas correspondientes y no condicionan nuestras recomendaciones. En calidad
+            de Afiliado de Amazon, obtengo ingresos por las compras adscritas que cumplen los requisitos
+            aplicables.
           </p>
         </section>
 

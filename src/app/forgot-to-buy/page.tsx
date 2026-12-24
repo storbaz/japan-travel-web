@@ -27,89 +27,89 @@ const categories = [
 
 const products: Product[] = [
   // Tech
-  { name: "Cascos Sony WH-1000XM5", description: "Los mejores canceladores de ruido del mercado. En Japon suelen ser mas baratos.", price: "~¥45,000", category: "tech", store: "Amazon JP", url: "https://www.amazon.co.jp/s?k=sony+wh-1000xm5&tag=viajapp-21", emoji: "🎧" },
-  { name: "Cargador Anker Japones", description: "Cargadores rapidos con enchufe tipo J (dos patas planas).", price: "~¥3,000", category: "tech", store: "Amazon JP", url: "https://www.amazon.co.jp/s?k=anker+charger+japan&tag=viajapp-21", emoji: "🔌" },
-  { name: "Power Bank Anker", description: "Bateria portatil para cargar movil mientras exploras.", price: "~¥3,500", category: "tech", store: "Amazon JP", url: "https://www.amazon.co.jp/s?k=anker+power+bank&tag=viajapp-21", emoji: "🔋" },
+  { name: "Cascos Sony WH-1000XM5", description: "Los mejores canceladores de ruido del mercado. En Japon suelen ser mas baratos.", price: "~¥45,000", category: "tech", store: "Amazon.es", url: "https://www.amazon.es/s?k=sony+wh-1000xm5&tag=viajapp-21", emoji: "🎧" },
+  { name: "Cargador Anker Japones", description: "Cargadores rapidos con enchufe tipo J (dos patas planas).", price: "~¥3,000", category: "tech", store: "Amazon JP", url: "https://www.amazon.co.jp/s?k=anker+charger+japan", emoji: "🔌" },
+  { name: "Power Bank Anker", description: "Bateria portatil para cargar movil mientras exploras.", price: "~¥3,500", category: "tech", store: "Amazon.es", url: "https://www.amazon.es/s?k=power+bank+anker&tag=viajapp-21", emoji: "🔋" },
 
   // Food
-  { name: "Matcha Uji Premium", description: "Matcha autentico de Uji, Kioto. Ideal para preparar en casa.", price: "~¥3,000", category: "food", store: "Amazon JP", url: "https://www.amazon.co.jp/s?k=matcha+uji+premium&tag=viajapp-21", emoji: "🍵" },
-  { name: "Ramen Instantaneo Shin Black", description: "El ramen instantaneo mas vendido de Japon. Sabor autentico.", price: "~¥600", category: "food", store: "Amazon JP", url: "https://www.amazon.co.jp/s?k=nissin+shin+black&tag=viajapp-21", emoji: "🍜" },
-  { name: "KitKat Japones (edicion limitada)", description: "Sabores unicos solo disponibles en Japon: sake, matcha, fresa, etc.", price: "~¥1,500", category: "food", store: "Amazon JP", url: "https://www.amazon.co.jp/s?k=kitkat+japan+limited&tag=viajapp-21", emoji: "🍫" },
-  { name: "Salsa Tonkatsu", description: "La salsa para tonkatsu que no encuentras fuera de Japon.", price: "~¥400", category: "food", store: "Amazon JP", url: "https://www.amazon.co.jp/s?k=tonkatsu+sauce&tag=viajapp-21", emoji: "🍶" },
-  { name: "Cafe Blue Bottle Japones", description: "Cafe tostado en Japon. Ediciones limitadas.", price: "~¥2,000", category: "food", store: "Amazon JP", url: "https://www.amazon.co.jp/s?k=blue+bottle+coffee+japan&tag=viajapp-21", emoji: "☕" },
-  { name: "Teh Iyemon Kagaya", description: "El te verde embotellado mas popular de Japon.", price: "~¥200", category: "food", store: "Amazon JP", url: "https://www.amazon.co.jp/s?k=iyemon+kagaya&tag=viajapp-21", emoji: "🫖" },
+  { name: "Matcha Uji Premium", description: "Matcha autentico de Uji, Kioto. Ideal para preparar en casa.", price: "~¥3,000", category: "food", store: "Amazon.es", url: "https://www.amazon.es/s?k=matcha+uji&tag=viajapp-21", emoji: "🍵" },
+  { name: "Ramen Instantaneo Shin Black", description: "El ramen instantaneo mas vendido de Japon. Sabor autentico.", price: "~¥600", category: "food", store: "Amazon.es", url: "https://www.amazon.es/s?k=shin+ramyun+black&tag=viajapp-21", emoji: "🍜" },
+  { name: "KitKat Japones (edicion limitada)", description: "Sabores unicos solo disponibles en Japon: sake, matcha, fresa, etc.", price: "~¥1,500", category: "food", store: "Amazon.es", url: "https://www.amazon.es/s?k=kitkat+japones&tag=viajapp-21", emoji: "🍫" },
+  { name: "Salsa Tonkatsu", description: "La salsa para tonkatsu que no encuentras fuera de Japon.", price: "~¥400", category: "food", store: "Amazon.es", url: "https://www.amazon.es/s?k=salsa+tonkatsu&tag=viajapp-21", emoji: "🍶" },
+  { name: "Cafe Blue Bottle Japones", description: "Cafe tostado en Japon. Ediciones limitadas.", price: "~¥2,000", category: "food", store: "Amazon JP", url: "https://www.amazon.co.jp/s?k=blue+bottle+coffee+japan", emoji: "☕" },
+  { name: "Teh Iyemon Kagaya", description: "El te verde embotellado mas popular de Japon.", price: "~¥200", category: "food", store: "Amazon JP", url: "https://www.amazon.co.jp/s?k=iyemon+kagaya", emoji: "🫖" },
 
   // Beauty
-  { name: "Crema de Manos Shiasedo", description: "Crema de manos japonesa ultrahidratante.", price: "~¥1,500", category: "beauty", store: "Amazon JP", url: "https://www.amazon.co.jp/s?k=shiseido+hand+cream&tag=viajapp-21", emoji: "🧴" },
-  { name: "Mascarilla Lululun", description: "Mascarillas faciales japonesas. Paquetes de 7 u 36.", price: "~¥1,200", category: "beauty", store: "Amazon JP", url: "https://www.amazon.co.jp/s?k=lululun+face+mask&tag=viajapp-21", emoji: "🧖" },
-  { name: "Protector Solar Anessa", description: "El protector solar #1 en Japon. Perfecto para turismo.", price: "~¥2,500", category: "beauty", store: "Amazon JP", url: "https://www.amazon.co.jp/s?k=anessa+sunscreen&tag=viajapp-21", emoji: "☀️" },
+  { name: "Crema de Manos Shiasedo", description: "Crema de manos japonesa ultrahidratante.", price: "~¥1,500", category: "beauty", store: "Amazon.es", url: "https://www.amazon.es/s?k=shiseido+crema+de+manos&tag=viajapp-21", emoji: "🧴" },
+  { name: "Mascarilla Lululun", description: "Mascarillas faciales japonesas. Paquetes de 7 u 36.", price: "~¥1,200", category: "beauty", store: "Amazon.es", url: "https://www.amazon.es/s?k=lululun+mascarilla&tag=viajapp-21", emoji: "🧖" },
+  { name: "Protector Solar Anessa", description: "El protector solar #1 en Japon. Perfecto para turismo.", price: "~¥2,500", category: "beauty", store: "Amazon.es", url: "https://www.amazon.es/s?k=anessa+protector+solar&tag=viajapp-21", emoji: "☀️" },
 
   // Anime & Manga
-  { name: "Figura Gundam", description: "Modelos Gunpla de Bandai. Coleccionables unicos.", price: "~¥3,000", category: "anime", store: "Amazon JP", url: "https://www.amazon.co.jp/s?k=bandai+gundam+model&tag=viajapp-21", emoji: "🤖" },
-  { name: "Manga Shonen Jump", description: "Manga original en japones. Ediciones de coleccion.", price: "~¥500", category: "anime", store: "Amazon JP", url: "https://www.amazon.co.jp/s?k=shonen+jump+manga&tag=viajapp-21", emoji: "📚" },
-  { name: "Pelicula Ghibli Blu-ray", description: "Ediciones japonesas con arte exclusivo.", price: "~¥5,000", category: "anime", store: "Amazon JP", url: "https://www.amazon.co.jp/s?k=studio+ghibli+blu-ray&tag=viajapp-21", emoji: "🎬" },
-  { name: "Pokemon Center exclusivos", description: "Productos exclusivos de Pokemon Center.", price: "~¥2,000", category: "anime", store: "Amazon JP", url: "https://www.amazon.co.jp/s?k=pokemon+center+exclusive&tag=viajapp-21", emoji: "⚡" },
+  { name: "Figura Gundam", description: "Modelos Gunpla de Bandai. Coleccionables unicos.", price: "~¥3,000", category: "anime", store: "Amazon.es", url: "https://www.amazon.es/s?k=gunpla+bandai&tag=viajapp-21", emoji: "🤖" },
+  { name: "Manga Shonen Jump", description: "Manga original en japones. Ediciones de coleccion.", price: "~¥500", category: "anime", store: "Amazon JP", url: "https://www.amazon.co.jp/s?k=shonen+jump+manga", emoji: "📚" },
+  { name: "Pelicula Ghibli Blu-ray", description: "Ediciones japonesas con arte exclusivo.", price: "~¥5,000", category: "anime", store: "Amazon JP", url: "https://www.amazon.co.jp/s?k=studio+ghibli+blu-ray", emoji: "🎬" },
+  { name: "Pokemon Center exclusivos", description: "Productos exclusivos de Pokemon Center.", price: "~¥2,000", category: "anime", store: "Amazon JP", url: "https://www.amazon.co.jp/s?k=pokemon+center+exclusive", emoji: "⚡" },
 
   // Fashion
-  { name: "Calcetines Tabi", description: "Calcetines tradicionales japoneses para zapatillas.", price: "~¥800", category: "fashion", store: "Amazon JP", url: "https://www.amazon.co.jp/s?k=tabi+socks+japan&tag=viajapp-21", emoji: "🧦" },
-  { name: "Banda de Cabello Japonesa", description: "Accesorios para el cabello estilo japones.", price: "~¥1,500", category: "fashion", store: "Amazon JP", url: "https://www.amazon.co.jp/s?k=japanese+hair+accessories&tag=viajapp-21", emoji: "🎀" },
+  { name: "Calcetines Tabi", description: "Calcetines tradicionales japoneses para zapatillas.", price: "~¥800", category: "fashion", store: "Amazon.es", url: "https://www.amazon.es/s?k=calcetines+tabi+japoneses&tag=viajapp-21", emoji: "🧦" },
+  { name: "Banda de Cabello Japonesa", description: "Accesorios para el cabello estilo japones.", price: "~¥1,500", category: "fashion", store: "Amazon.es", url: "https://www.amazon.es/s?k=accesorios+pelo+japoneses+kanzashi&tag=viajapp-21", emoji: "🎀" },
   { name: "Zapatillas Uniqlo", description: "Moda japonesa accesible. Envios a Japon.", price: "~¥3,000", category: "fashion", store: "Uniqlo JP", url: "https://www.uniqlo.com/jp/ja/", emoji: "👟" },
 
   // Home
-  { name: "Cuchillo Santoku Japones", description: "Cuchillo de chef japonés tradicional.", price: "~¥8,000", category: "home", store: "Amazon JP", url: "https://www.amazon.co.jp/s?k=santoku+kitchen+knife&tag=viajapp-21", emoji: "🔪" },
-  { name: "Tetera Kyusu", description: "Tetera japonesa de barro para te verde.", price: "~¥4,000", category: "home", store: "Amazon JP", url: "https://www.amazon.co.jp/s?k=kyusu+teapot&tag=viajapp-21", emoji: "🫖" },
-  { name: "Set de Banos Onsen", description: "Sales de baño japonesas para recrear el onsen en casa.", price: "~¥1,500", category: "home", store: "Amazon JP", url: "https://www.amazon.co.jp/s?k=onsen+bath+salts&tag=viajapp-21", emoji: "🛁" },
+  { name: "Cuchillo Santoku Japones", description: "Cuchillo de chef japonés tradicional.", price: "~¥8,000", category: "home", store: "Amazon.es", url: "https://www.amazon.es/s?k=cuchillo+santoku+japones&tag=viajapp-21", emoji: "🔪" },
+  { name: "Tetera Kyusu", description: "Tetera japonesa de barro para te verde.", price: "~¥4,000", category: "home", store: "Amazon.es", url: "https://www.amazon.es/s?k=tetera+kyusu&tag=viajapp-21", emoji: "🫖" },
+  { name: "Set de Banos Onsen", description: "Sales de baño japonesas para recrear el onsen en casa.", price: "~¥1,500", category: "home", store: "Amazon.es", url: "https://www.amazon.es/s?k=sales+de+ba%C3%B1o+onsen+japonesas&tag=viajapp-21", emoji: "🛁" },
 
   // Traditional
-  { name: "Tinta Sumi para Caligrafia", description: "Tinta tradicional para shodo (caligrafia japonesa).", price: "~¥2,000", category: "traditional", store: "Amazon JP", url: "https://www.amazon.co.jp/s?k=sumi+ink+calligraphy&tag=viajapp-21", emoji: "✒️" },
-  { name: "Abanico Sensu", description: "Abanico plegable tradicional japonés.", price: "~¥1,500", category: "traditional", store: "Amazon JP", url: "https://www.amazon.co.jp/s?k=sensu+folding+fan&tag=viajapp-21", emoji: "🪭" },
-  { name: "Sello Hanko Personalizado", description: "Sello personalizado en japones. Recuerdo unico.", price: "~¥3,000", category: "traditional", store: "Amazon JP", url: "https://www.amazon.co.jp/s?k=hanko+stamp+personalized&tag=viajapp-21", emoji: "🔴" },
+  { name: "Tinta Sumi para Caligrafia", description: "Tinta tradicional para shodo (caligrafia japonesa).", price: "~¥2,000", category: "traditional", store: "Amazon.es", url: "https://www.amazon.es/s?k=tinta+sumi+caligrafia+japonesa&tag=viajapp-21", emoji: "✒️" },
+  { name: "Abanico Sensu", description: "Abanico plegable tradicional japonés.", price: "~¥1,500", category: "traditional", store: "Amazon.es", url: "https://www.amazon.es/s?k=abanico+plegable+japones&tag=viajapp-21", emoji: "🪭" },
+  { name: "Sello Hanko Personalizado", description: "Sello personalizado en japones. Recuerdo unico.", price: "~¥3,000", category: "traditional", store: "Amazon JP", url: "https://www.amazon.co.jp/s?k=hanko+stamp+personalized", emoji: "🔴" },
 
   // ── Nuevos productos ──
 
   // Tech (3 nuevos)
-  { name: "Adaptador Universal Japan", description: "Enchufe tipo J (dos patas planas). Imprescindible si vienes de Europa.", price: "~¥1,200", category: "tech", store: "Amazon JP", url: "https://www.amazon.co.jp/s?k=universal+adapter+japan&tag=viajapp-21", emoji: "🔌" },
-  { name: "Cable USB-C Japan Edition", description: "Cable corto tipo L para usar movil en el tren. Edicion japonesa.", price: "~¥800", category: "tech", store: "Amazon JP", url: "https://www.amazon.co.jp/s?k=anker+cable+usb-c+short&tag=viajapp-21", emoji: "📱" },
-  { name: "Cargador Solar Portatil", description: "Panel solar plegable para cargar en parques y montanas.", price: "~¥4,500", category: "tech", store: "Amazon JP", url: "https://www.amazon.co.jp/s?k=solar+charger+portable&tag=viajapp-21", emoji: "☀️" },
+  { name: "Adaptador Universal Japan", description: "Enchufe tipo J (dos patas planas). Imprescindible si vienes de Europa.", price: "~¥1,200", category: "tech", store: "Amazon.es", url: "https://www.amazon.es/s?k=adaptador+enchufe+japon&tag=viajapp-21", emoji: "🔌" },
+  { name: "Cable USB-C Japan Edition", description: "Cable corto tipo L para usar movil en el tren. Edicion japonesa.", price: "~¥800", category: "tech", store: "Amazon JP", url: "https://www.amazon.co.jp/s?k=anker+cable+usb-c+short", emoji: "📱" },
+  { name: "Cargador Solar Portatil", description: "Panel solar plegable para cargar en parques y montanas.", price: "~¥4,500", category: "tech", store: "Amazon.es", url: "https://www.amazon.es/s?k=cargador+solar+portatil&tag=viajapp-21", emoji: "☀️" },
 
   // Food (6 nuevos)
-  { name: "Curry Golden Japones", description: "Bloques de curry japones. Sabor autentico que no encuentras fuera.", price: "~¥200", category: "food", store: "Amazon JP", url: "https://www.amazon.co.jp/s?k=golden+curry+japan&tag=viajapp-21", emoji: "🍛" },
-  { name: "Snacks Calbee Box", description: "Caja surtida de Calbee: Jagabee, Kata-age, Potetos.", price: "~¥1,500", category: "food", store: "Amazon JP", url: "https://www.amazon.co.jp/s?k=calbee+box+snack&tag=viajapp-21", emoji: "🥔" },
-  { name: "Salsa Yakisoba Otafuku", description: "La salsa de yakisoba mas vendida de Japon. Sabor umami.", price: "~¥300", category: "food", store: "Amazon JP", url: "https://www.amazon.co.jp/s?k=otafuku+yakisoba+sauce&tag=viajapp-21", emoji: "🍜" },
-  { name: "Cafe Boss en Lata", description: "Cafe negro embotellado. Lo venden en cada konbini.", price: "~¥150", category: "food", store: "Amazon JP", url: "https://www.amazon.co.jp/s?k=boss+coffee+can&tag=viajapp-21", emoji: "☕" },
-  { name: "Mentaiko Fukuoka", description: "Menta picante de Fukuoka. Recuerdo gastronomico tipico.", price: "~¥800", category: "food", store: "Amazon JP", url: "https://www.amazon.co.jp/s?k=fukuoka+mentaiko&tag=viajapp-21", emoji: "🐟" },
-  { name: "Matcha Latte en Polvo", description: "Matcha para preparar latte en casa. Marca Ito En.", price: "~¥600", category: "food", store: "Amazon JP", url: "https://www.amazon.co.jp/s?k=ito+en+matcha+latte&tag=viajapp-21", emoji: "🍵" },
+  { name: "Curry Golden Japones", description: "Bloques de curry japones. Sabor autentico que no encuentras fuera.", price: "~¥200", category: "food", store: "Amazon.es", url: "https://www.amazon.es/s?k=golden+curry&tag=viajapp-21", emoji: "🍛" },
+  { name: "Snacks Calbee Box", description: "Caja surtida de Calbee: Jagabee, Kata-age, Potetos.", price: "~¥1,500", category: "food", store: "Amazon JP", url: "https://www.amazon.co.jp/s?k=calbee+box+snack", emoji: "🥔" },
+  { name: "Salsa Yakisoba Otafuku", description: "La salsa de yakisoba mas vendida de Japon. Sabor umami.", price: "~¥300", category: "food", store: "Amazon.es", url: "https://www.amazon.es/s?k=salsa+yakisoba+otafuku&tag=viajapp-21", emoji: "🍜" },
+  { name: "Cafe Boss en Lata", description: "Cafe negro embotellado. Lo venden en cada konbini.", price: "~¥150", category: "food", store: "Amazon.es", url: "https://www.amazon.es/s?k=boss+coffee+suntory&tag=viajapp-21", emoji: "☕" },
+  { name: "Mentaiko Fukuoka", description: "Menta picante de Fukuoka. Recuerdo gastronomico tipico.", price: "~¥800", category: "food", store: "Amazon JP", url: "https://www.amazon.co.jp/s?k=fukuoka+mentaiko", emoji: "🐟" },
+  { name: "Matcha Latte en Polvo", description: "Matcha para preparar latte en casa. Marca Ito En.", price: "~¥600", category: "food", store: "Amazon.es", url: "https://www.amazon.es/s?k=ito+en+matcha+polvo&tag=viajapp-21", emoji: "🍵" },
 
   // Beauty (4 nuevos)
-  { name: "Bálsamo Labial Mentholatum", description: "El balsamo labial #1 en Japon. Hidratacion intensa.", price: "~¥300", category: "beauty", store: "Amazon JP", url: "https://www.amazon.co.jp/s?k=mentholatum+lip+balm&tag=viajapp-21", emoji: "💋" },
-  { name: "Somin Care Crema Pies", description: "Crema para pies agrietados. Producto japonés top.", price: "~¥800", category: "beauty", store: "Amazon JP", url: "https://www.amazon.co.jp/s?k=somin+care+cream&tag=viajapp-21", emoji: "🦶" },
-  { name: "Tinte Cejas Kiss Me", description: "Tinte para cejas japonés. Dura todo el dia.", price: "~¥1,200", category: "beauty", store: "Amazon JP", url: "https://www.amazon.co.jp/s?k=kiss+me+brow+tint&tag=viajapp-21", emoji: "👁️" },
-  { name: "Mascarilla Bento Box", description: "Set de mascarillas variadas. 10 tipos diferentes.", price: "~¥1,800", category: "beauty", store: "Amazon JP", url: "https://www.amazon.co.jp/s?k=face+mask+bento+box&tag=viajapp-21", emoji: "🧖" },
+  { name: "Bálsamo Labial Mentholatum", description: "El balsamo labial #1 en Japon. Hidratacion intensa.", price: "~¥300", category: "beauty", store: "Amazon.es", url: "https://www.amazon.es/s?k=mentholatum+balsamo+labial&tag=viajapp-21", emoji: "💋" },
+  { name: "Somin Care Crema Pies", description: "Crema para pies agrietados. Producto japonés top.", price: "~¥800", category: "beauty", store: "Amazon JP", url: "https://www.amazon.co.jp/s?k=somin+care+cream", emoji: "🦶" },
+  { name: "Tinte Cejas Kiss Me", description: "Tinte para cejas japonés. Dura todo el dia.", price: "~¥1,200", category: "beauty", store: "Amazon.es", url: "https://www.amazon.es/s?k=kiss+me+heavy+rotation+cejas&tag=viajapp-21", emoji: "👁️" },
+  { name: "Mascarilla Bento Box", description: "Set de mascarillas variadas. 10 tipos diferentes.", price: "~¥1,800", category: "beauty", store: "Amazon JP", url: "https://www.amazon.co.jp/s?k=face+mask+bento+box", emoji: "🧖" },
 
   // Anime (4 nuevos)
-  { name: "Llavero Gachapon", description: "Llaveros de figuras pequenas. Coleccionables al azar.", price: "~¥500", category: "anime", store: "Amazon JP", url: "https://www.amazon.co.jp/s?k=gachapon+keychain&tag=viajapp-21", emoji: "🔑" },
-  { name: "Tape Washi San-X", description: "Cinta decorativa japonesa. Rilakkuma, Sumikko Gurashi.", price: "~¥400", category: "anime", store: "Amazon JP", url: "https://www.amazon.co.jp/s?k=san-x+washi+tape&tag=viajapp-21", emoji: "🎀" },
-  { name: "Figurita Pop Up Parade", description: "Figuras de escala accesibles. Genshin, Demon Slayer, etc.", price: "~¥4,000", category: "anime", store: "Amazon JP", url: "https://www.amazon.co.jp/s?k=pop+up+parade+figure&tag=viajapp-21", emoji: "🗿" },
-  { name: "Stickers Anime Pack", description: "Paquete de pegatinas anime. 50 piezas variadas.", price: "~¥500", category: "anime", store: "Amazon JP", url: "https://www.amazon.co.jp/s?k=anime+stickers+pack&tag=viajapp-21", emoji: "🏷️" },
+  { name: "Llavero Gachapon", description: "Llaveros de figuras pequenas. Coleccionables al azar.", price: "~¥500", category: "anime", store: "Amazon JP", url: "https://www.amazon.co.jp/s?k=gachapon+keychain", emoji: "🔑" },
+  { name: "Tape Washi San-X", description: "Cinta decorativa japonesa. Rilakkuma, Sumikko Gurashi.", price: "~¥400", category: "anime", store: "Amazon JP", url: "https://www.amazon.co.jp/s?k=san-x+washi+tape", emoji: "🎀" },
+  { name: "Figurita Pop Up Parade", description: "Figuras de escala accesibles. Genshin, Demon Slayer, etc.", price: "~¥4,000", category: "anime", store: "Amazon.es", url: "https://www.amazon.es/s?k=pop+up+parade+figura&tag=viajapp-21", emoji: "🗿" },
+  { name: "Stickers Anime Pack", description: "Paquete de pegatinas anime. 50 piezas variadas.", price: "~¥500", category: "anime", store: "Amazon.es", url: "https://www.amazon.es/s?k=pegatinas+anime&tag=viajapp-21", emoji: "🏷️" },
 
   // Fashion (2 nuevos)
   { name: "Gorra Uniqlo Airism", description: "Gorra con proteccion UV. Tecnologia Airism fresca.", price: "~¥1,500", category: "fashion", store: "Uniqlo JP", url: "https://www.uniqlo.com/jp/ja/", emoji: "🧢" },
-  { name: "Pañuelo Tenugui", description: "Pañuelo tradicional japones. Multiples diseños artisticos.", price: "~¥800", category: "fashion", store: "Amazon JP", url: "https://www.amazon.co.jp/s?k=tenugui+traditional&tag=viajapp-21", emoji: "🧣" },
+  { name: "Pañuelo Tenugui", description: "Pañuelo tradicional japones. Multiples diseños artisticos.", price: "~¥800", category: "fashion", store: "Amazon.es", url: "https://www.amazon.es/s?k=tenugui+japones&tag=viajapp-21", emoji: "🧣" },
 
   // Home (3 nuevos)
-  { name: "Cuchara de Arroz Japonesa", description: "Cuchara de madera para arroz. Forma tipica japonesa.", price: "~¥300", category: "home", store: "Amazon JP", url: "https://www.amazon.co.jp/s?k=japanese+rice+spoon&tag=viajapp-21", emoji: "🥄" },
-  { name: "Taza Cerámica Kioto", description: "Taza de cerámica artesanal de Kioto.", price: "~¥2,500", category: "home", store: "Amazon JP", url: "https://www.amazon.co.jp/s?k=kyoto+ceramic+cup&tag=viajapp-21", emoji: "☕" },
-  { name: "Toalla Konbini Premium", description: "Toalla fina y absorbente. Tipo las que venden en konbini.", price: "~¥500", category: "home", store: "Amazon JP", url: "https://www.amazon.co.jp/s?k=japanese+thin+towel&tag=viajapp-21", emoji: "🏖️" },
+  { name: "Cuchara de Arroz Japonesa", description: "Cuchara de madera para arroz. Forma tipica japonesa.", price: "~¥300", category: "home", store: "Amazon.es", url: "https://www.amazon.es/s?k=shamoji+pala+arroz&tag=viajapp-21", emoji: "🥄" },
+  { name: "Taza Cerámica Kioto", description: "Taza de cerámica artesanal de Kioto.", price: "~¥2,500", category: "home", store: "Amazon JP", url: "https://www.amazon.co.jp/s?k=kyoto+ceramic+cup", emoji: "☕" },
+  { name: "Toalla Konbini Premium", description: "Toalla fina y absorbente. Tipo las que venden en konbini.", price: "~¥500", category: "home", store: "Amazon JP", url: "https://www.amazon.co.jp/s?k=japanese+thin+towel", emoji: "🏖️" },
 
   // Traditional (3 nuevos)
-  { name: "Papel Washi Artesanal", description: "Papel tradicional japonés para manualidades y envolver.", price: "~¥1,000", category: "traditional", store: "Amazon JP", url: "https://www.amazon.co.jp/s?k=washi+paper+craft&tag=viajapp-21", emoji: "📜" },
-  { name: "Seda Kimono Miniatura", description: "Trozo de seda con estampado de kimono. Ideal para marco.", price: "~¥2,000", category: "traditional", store: "Amazon JP", url: "https://www.amazon.co.jp/s?k=kimono+silk+fabric&tag=viajapp-21", emoji: "👘" },
-  { name: "Cerámica Arita", description: "Plato decorativo de cerámica de Arita. Arte tradicional.", price: "~¥5,000", category: "traditional", store: "Amazon JP", url: "https://www.amazon.co.jp/s?k=arita+yaki+plate&tag=viajapp-21", emoji: "🍽️" },
+  { name: "Papel Washi Artesanal", description: "Papel tradicional japonés para manualidades y envolver.", price: "~¥1,000", category: "traditional", store: "Amazon.es", url: "https://www.amazon.es/s?k=papel+washi+japones&tag=viajapp-21", emoji: "📜" },
+  { name: "Seda Kimono Miniatura", description: "Trozo de seda con estampado de kimono. Ideal para marco.", price: "~¥2,000", category: "traditional", store: "Amazon JP", url: "https://www.amazon.co.jp/s?k=kimono+silk+fabric", emoji: "👘" },
+  { name: "Cerámica Arita", description: "Plato decorativo de cerámica de Arita. Arte tradicional.", price: "~¥5,000", category: "traditional", store: "Amazon JP", url: "https://www.amazon.co.jp/s?k=arita+yaki+plate", emoji: "🍽️" },
 
   // Salud (3 nuevos)
-  { name: "Loxonin (dolor de cabeza)", description: "El analgesico #1 en Japon. Recomendado por farmaceuticos.", price: "~¥700", category: "health", store: "Amazon JP", url: "https://www.amazon.co.jp/s?k=loxonin+s&tag=viajapp-21", emoji: "💊" },
-  { name: "Enpitsu (dolor muscular)", description: "Parche analgesico japonés. Alivio rapido para viajeros.", price: "~¥500", category: "health", store: "Amazon JP", url: "https://www.amazon.co.jp/s?k=enpitsu+pain+patch&tag=viajapp-21", emoji: "🩹" },
-  { name: "Vitamina C DHC", description: "Suplemento de vitamina C japones. Packs de 60 dias.", price: "~¥400", category: "health", store: "Amazon JP", url: "https://www.amazon.co.jp/s?k=dhc+vitamin+c&tag=viajapp-21", emoji: "🍊" },
+  { name: "Loxonin (dolor de cabeza)", description: "El analgesico #1 en Japon. Recomendado por farmaceuticos.", price: "~¥700", category: "health", store: "Amazon JP", url: "https://www.amazon.co.jp/s?k=loxonin+s", emoji: "💊" },
+  { name: "Enpitsu (dolor muscular)", description: "Parche analgesico japonés. Alivio rapido para viajeros.", price: "~¥500", category: "health", store: "Amazon JP", url: "https://www.amazon.co.jp/s?k=enpitsu+pain+patch", emoji: "🩹" },
+  { name: "Vitamina C DHC", description: "Suplemento de vitamina C japones. Packs de 60 dias.", price: "~¥400", category: "health", store: "Amazon JP", url: "https://www.amazon.co.jp/s?k=dhc+vitamin+c", emoji: "🍊" },
 
   // ── Tiendas japonesas exclusivas (envio internacional) ──
 
@@ -151,7 +151,7 @@ export default function ForgotToBuyPage() {
       <div className="text-center mb-12">
         <h1 className="text-4xl font-bold text-gray-900 mb-3">🛍️ Olvide Comprar</h1>
         <p className="text-gray-600 max-w-2xl mx-auto">
-          Productos japoneses que no consigues fuera de Japon. Compra online en tiendas japonesas y recibelos en tu pais.
+          Productos japoneses que puedes comprar desde casa, en Amazon.es o en tiendas japonesas con envio internacional.
         </p>
         <Link href="/shopping" className="inline-block mt-4 bg-red-600 text-white px-6 py-3 rounded-xl font-bold hover:bg-red-700 transition shadow-md">
           📋 Crea tu Lista de Compras
@@ -183,7 +183,7 @@ export default function ForgotToBuyPage() {
             key={i}
             href={product.url}
             target="_blank"
-            rel="noopener noreferrer"
+            rel={product.store === "Amazon.es" ? "noopener noreferrer sponsored" : "noopener noreferrer"}
             className="bg-white rounded-xl border border-gray-100 p-5 hover:shadow-lg hover:border-red-200 transition-all group"
           >
             <div className="flex items-start gap-3">
@@ -280,7 +280,7 @@ export default function ForgotToBuyPage() {
 
       <div className="mt-8 text-center">
         <p className="text-sm text-gray-500">
-          Precios orientativos en yenes. Los precios reales pueden variar. Algunos envios pueden tardar 2-4 semanas.
+          Precios orientativos en Japon, en yenes; en Amazon.es pueden ser distintos. Algunos envios desde Japon pueden tardar 2-4 semanas. En calidad de Afiliado de Amazon, obtengo ingresos por las compras adscritas que cumplen los requisitos aplicables.
         </p>
       </div>
     </div>

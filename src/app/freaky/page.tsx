@@ -44,7 +44,7 @@ const freakyItems: FreakyItem[] = [
     location: "Akihabara, Tokio",
     price: "500-1,000 yenes",
     affiliateLinks: [
-      { name: "Amazon JP", url: "https://www.amazon.co.jp/s?k=edible+insects&tag=viajapp-21" },
+      { name: "Amazon.es", url: "https://www.amazon.es/s?k=insectos+comestibles&tag=viajapp-21" },
       { name: "eBay", url: "https://www.ebay.com/sch/i.html?_nkw=japan+edible+insects" },
     ],
   },
@@ -56,7 +56,7 @@ const freakyItems: FreakyItem[] = [
     location: "Akihabara, Tokio",
     price: "1,000-5,000 yenes",
     affiliateLinks: [
-      { name: "Amazon JP", url: "https://www.amazon.co.jp/s?k=akihabara&tag=viajapp-21" },
+      { name: "Amazon JP", url: "https://www.amazon.co.jp/s?k=akihabara" },
     ],
   },
   {
@@ -67,7 +67,7 @@ const freakyItems: FreakyItem[] = [
     location: "Toda Japón",
     price: "300-800 yenes",
     affiliateLinks: [
-      { name: "Amazon JP", url: "https://www.amazon.co.jp/s?k=hot+food+vending+machine&tag=viajapp-21" },
+      { name: "Amazon JP", url: "https://www.amazon.co.jp/s?k=hot+food+vending+machine" },
     ],
   },
   {
@@ -78,7 +78,7 @@ const freakyItems: FreakyItem[] = [
     location: "Aeropuerto de Narita",
     price: "3,000-5,000 yenes",
     affiliateLinks: [
-      { name: "Amazon JP", url: "https://www.amazon.co.jp/s?k=live+crab+vending&tag=viajapp-21" },
+      { name: "Amazon JP", url: "https://www.amazon.co.jp/s?k=live+crab+vending" },
     ],
   },
   {
@@ -160,7 +160,7 @@ const freakyItems: FreakyItem[] = [
     affiliateLinks: [
       { name: "AmiAmi", url: "https://www.amiami.com/eng/" },
       { name: "CDJapan", url: "https://www.cdjapan.co.jp/" },
-      { name: "Amazon JP", url: "https://www.amazon.co.jp/s?k=anime+figure&tag=viajapp-21" },
+      { name: "Amazon.es", url: "https://www.amazon.es/s?k=figuras+anime&tag=viajapp-21" },
     ],
   },
   {
@@ -172,7 +172,7 @@ const freakyItems: FreakyItem[] = [
     price: "500-50,000 yenes",
     affiliateLinks: [
       { name: "eBay", url: "https://www.ebay.com/sch/i.html?_nkw=japan+retro+games" },
-      { name: "Amazon JP", url: "https://www.amazon.co.jp/s?k=retro+game+console&tag=viajapp-21" },
+      { name: "Amazon.es", url: "https://www.amazon.es/s?k=consola+retro+japonesa&tag=viajapp-21" },
     ],
   },
   {
@@ -206,7 +206,7 @@ const freakyItems: FreakyItem[] = [
     location: "Harajuku, Tokio",
     price: "Variable",
     affiliateLinks: [
-      { name: "Amazon JP", url: "https://www.amazon.co.jp/s?k=kawaii+accessories&tag=viajapp-21" },
+      { name: "Amazon.es", url: "https://www.amazon.es/s?k=accesorios+kawaii&tag=viajapp-21" },
       { name: "eBay", url: "https://www.ebay.com/sch/i.html?_nkw=japan+kawaii+accessories" },
     ],
   },
@@ -240,7 +240,7 @@ const freakyItems: FreakyItem[] = [
     location: "Harajuku, Tokio",
     price: "Variable",
     affiliateLinks: [
-      { name: "Amazon JP", url: "https://www.amazon.co.jp/s?k=harajuku+fashion&tag=viajapp-21" },
+      { name: "Amazon.es", url: "https://www.amazon.es/s?k=ropa+harajuku&tag=viajapp-21" },
       { name: "eBay", url: "https://www.ebay.com/sch/i.html?_nkw=japan+harajuku+fashion" },
     ],
   },
@@ -275,7 +275,7 @@ const freakyItems: FreakyItem[] = [
     location: "7-Eleven, Lawson, FamilyMart",
     price: "100-500 yenes",
     affiliateLinks: [
-      { name: "Amazon JP", url: "https://www.amazon.co.jp/s?k=japan+snacks+variety&tag=viajapp-21" },
+      { name: "Amazon.es", url: "https://www.amazon.es/s?k=snacks+japoneses&tag=viajapp-21" },
       { name: "eBay", url: "https://www.ebay.com/sch/i.html?_nkw=japan+snacks+box" },
     ],
   },
@@ -289,7 +289,7 @@ const freakyItems: FreakyItem[] = [
     location: "Estaciones de tren, Tokio",
     price: "500-2,000 yenes",
     affiliateLinks: [
-      { name: "Amazon JP", url: "https://www.amazon.co.jp/s?k=fresh+flowers+vending&tag=viajapp-21" },
+      { name: "Amazon JP", url: "https://www.amazon.co.jp/s?k=fresh+flowers+vending" },
     ],
   },
   {
@@ -300,7 +300,7 @@ const freakyItems: FreakyItem[] = [
     location: "Toda Japón",
     price: "100-300 yenes",
     affiliateLinks: [
-      { name: "Amazon JP", url: "https://www.amazon.co.jp/s?k=japan+vending+machine+drinks&tag=viajapp-21" },
+      { name: "Amazon.es", url: "https://www.amazon.es/s?k=bebidas+japonesas&tag=viajapp-21" },
     ],
   },
   {
@@ -311,7 +311,7 @@ const freakyItems: FreakyItem[] = [
     location: "Toda Japón",
     price: "Gratis (emergencias)",
     affiliateLinks: [
-      { name: "Amazon JP", url: "https://www.amazon.co.jp/s?k=emergency+supplies+japan&tag=viajapp-21" },
+      { name: "Amazon JP", url: "https://www.amazon.co.jp/s?k=emergency+supplies+japan" },
     ],
   },
   // Maid Cafés extra
@@ -403,7 +403,7 @@ const freakyItems: FreakyItem[] = [
     location: "Akihabara, Tokio",
     price: "500-5,000 yenes",
     affiliateLinks: [
-      { name: "Amazon JP", url: "https://www.amazon.co.jp/s?k=doujinshi+manga&tag=viajapp-21" },
+      { name: "Amazon JP", url: "https://www.amazon.co.jp/s?k=doujinshi+manga" },
     ],
   },
   {
@@ -414,7 +414,7 @@ const freakyItems: FreakyItem[] = [
     location: "Akihabara, Nakano",
     price: "100-500 yenes/cápsula",
     affiliateLinks: [
-      { name: "Amazon JP", url: "https://www.amazon.co.jp/s?k=gachapon+capsule+toy&tag=viajapp-21" },
+      { name: "Amazon.es", url: "https://www.amazon.es/s?k=gashapon&tag=viajapp-21" },
       { name: "eBay", url: "https://www.ebay.com/sch/i.html?_nkw=japan+gachapon+capsule" },
     ],
   },
@@ -451,7 +451,7 @@ const freakyItems: FreakyItem[] = [
     price: "500-1,500 yenes",
     affiliateLinks: [
       { name: "GetYourGuide", url: "https://www.getyourguide.com/tokyo-l193/?partner_id=NRWCY1R" },
-      { name: "Amazon JP", url: "https://www.amazon.co.jp/s?k=kawaii+sweets+making&tag=viajapp-21" },
+      { name: "Amazon.es", url: "https://www.amazon.es/s?k=popin+cookin&tag=viajapp-21" },
     ],
   },
   {
@@ -474,7 +474,7 @@ const freakyItems: FreakyItem[] = [
     location: "Akihabara, Shinjuku, Shibuya",
     price: "100-200 yenes/intento",
     affiliateLinks: [
-      { name: "Amazon JP", url: "https://www.amazon.co.jp/s?k=crane+game+prize&tag=viajapp-21" },
+      { name: "Amazon JP", url: "https://www.amazon.co.jp/s?k=crane+game+prize" },
     ],
   },
   {
@@ -496,7 +496,7 @@ const freakyItems: FreakyItem[] = [
     location: "Akihabara, Ikebukuro",
     price: "100-200 yenes/juego",
     affiliateLinks: [
-      { name: "Amazon JP", url: "https://www.amazon.co.jp/s?k=retro+arcade+game&tag=viajapp-21" },
+      { name: "Amazon.es", url: "https://www.amazon.es/s?k=consola+arcade+retro&tag=viajapp-21" },
     ],
   },
   // Fashion extra
@@ -508,7 +508,7 @@ const freakyItems: FreakyItem[] = [
     location: "Harajuku, Laforet Musem",
     price: "10,000-100,000+ yenes (outfit completo)",
     affiliateLinks: [
-      { name: "Amazon JP", url: "https://www.amazon.co.jp/s?k=lolita+fashion+japan&tag=viajapp-21" },
+      { name: "Amazon.es", url: "https://www.amazon.es/s?k=vestido+lolita&tag=viajapp-21" },
       { name: "eBay", url: "https://www.ebay.com/sch/i.html?_nkw=japan+lolita+fashion" },
     ],
   },
@@ -520,7 +520,7 @@ const freakyItems: FreakyItem[] = [
     location: "Harajuku, Shinjuku",
     price: "Variable",
     affiliateLinks: [
-      { name: "Amazon JP", url: "https://www.amazon.co.jp/s?k=visual+kei+fashion&tag=viajapp-21" },
+      { name: "Amazon JP", url: "https://www.amazon.co.jp/s?k=visual+kei+fashion" },
     ],
   },
   // Temples extra
@@ -533,7 +533,7 @@ const freakyItems: FreakyItem[] = [
     price: "Entrada gratuita (500 yenes para exposición)",
     affiliateLinks: [
       { name: "GetYourGuide", url: "https://www.getyourguide.com/tokyo-l193/?partner_id=NRWCY1R" },
-      { name: "Amazon JP", url: "https://www.amazon.co.jp/s?k=japanese+katana+replica&tag=viajapp-21" },
+      { name: "Amazon.es", url: "https://www.amazon.es/s?k=katana+decorativa&tag=viajapp-21" },
     ],
   },
   {
@@ -578,7 +578,7 @@ const freakyItems: FreakyItem[] = [
     location: "Toda Japón",
     price: "100-300 yenes",
     affiliateLinks: [
-      { name: "Amazon JP", url: "https://www.amazon.co.jp/s?k=natto+fermented+soy&tag=viajapp-21" },
+      { name: "Amazon JP", url: "https://www.amazon.co.jp/s?k=natto+fermented+soy" },
     ],
   },
   {
@@ -601,7 +601,7 @@ const freakyItems: FreakyItem[] = [
     location: "Toda Japón",
     price: "Gratis (en konbini y restaurants)",
     affiliateLinks: [
-      { name: "Amazon JP", url: "https://www.amazon.co.jp/s?k=toto+washlet+smart+toilet&tag=viajapp-21" },
+      { name: "Amazon.es", url: "https://www.amazon.es/s?k=asiento+wc+japones+bidet&tag=viajapp-21" },
       { name: "eBay", url: "https://www.ebay.com/sch/i.html?_nkw=toto+washlet+japan" },
     ],
   },
@@ -613,7 +613,7 @@ const freakyItems: FreakyItem[] = [
     location: "Toda Japón",
     price: "Gratis",
     affiliateLinks: [
-      { name: "Amazon JP", url: "https://www.amazon.co.jp/s?k=otohime+sound+masking&tag=viajapp-21" },
+      { name: "Amazon JP", url: "https://www.amazon.co.jp/s?k=otohime+sound+masking" },
     ],
   },
   {
@@ -660,7 +660,7 @@ const freakyItems: FreakyItem[] = [
     price: "500 yenes (entrada + 1 cup noodle)",
     affiliateLinks: [
       { name: "GetYourGuide", url: "https://www.getyourguide.com/tokyo-l193/?partner_id=NRWCY1R" },
-      { name: "Amazon JP", url: "https://www.amazon.co.jp/s?k=cup+noodles+custom&tag=viajapp-21" },
+      { name: "Amazon.es", url: "https://www.amazon.es/s?k=cup+noodles+nissin&tag=viajapp-21" },
     ],
   },
   {
@@ -786,7 +786,7 @@ export default function FreakyPage() {
                       key={link.name}
                       href={link.url}
                       target="_blank"
-                      rel="noopener noreferrer"
+                      rel={/[?&](tag|partner_id|aid)=/.test(link.url) ? "noopener noreferrer sponsored" : "noopener noreferrer"}
                       className="text-xs font-medium px-3 py-1 rounded-full bg-red-50 text-red-600 hover:bg-red-100 transition"
                     >
                       {link.name} →
@@ -798,6 +798,10 @@ export default function FreakyPage() {
           </div>
         ))}
       </div>
+
+      <p className="text-xs text-gray-400 text-center mb-6">
+        Algunos enlaces son de afiliado. En calidad de Afiliado de Amazon, obtengo ingresos por las compras adscritas que cumplen los requisitos aplicables.
+      </p>
 
       {filteredItems.length > 9 && !showAll && (
         <div className="text-center">
