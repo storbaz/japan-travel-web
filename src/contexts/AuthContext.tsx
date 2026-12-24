@@ -96,6 +96,12 @@ export function AuthProvider({ children }: { children: ReactNode }) {
   const logout = () => {
     localStorage.removeItem("token");
     localStorage.removeItem("user");
+    if ("caches" in window) {
+      caches.open("japan-travel-api-v2").then(async (cache) => {
+        const saved = await cache.keys();
+        await Promise.all(saved.filter((request) => new URL(request.url).pathname.startsWith("/v1/")).map((request) => cache.delete(request)));
+      }).catch(() => {});
+    }
     setToken(null);
     setUser(null);
   };

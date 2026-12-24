@@ -249,6 +249,11 @@ export default function EmergencyPage() {
                 <a href={`tel:${val.phone.replace(/[^0-9+#]/g, "")}`} className="flex items-center gap-2 text-gray-700 hover:text-red-600 transition">
                   📞 <span className="font-mono">{val.phone}</span>
                 </a>
+                {val.emergency_phone && (
+                  <a href={`tel:${val.emergency_phone.replace(/[^0-9+#]/g, "")}`} className="flex items-center gap-2 font-medium text-red-700 hover:text-red-800 transition">
+                    🚨 <span><span className="font-mono">{val.emergency_phone}</span> (emergencias consulares)</span>
+                  </a>
+                )}
                 <div className="flex items-start gap-2 text-gray-600">
                   📍 <span>{val.address}</span>
                 </div>

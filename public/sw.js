@@ -1,4 +1,4 @@
-const CACHE_NAME = "japan-travel-v8";
+const CACHE_NAME = "japan-travel-v9";
 const API_CACHE = "japan-travel-api-v2";
 const MAPS_CACHE = "japan-travel-maps-v1";
 
@@ -49,12 +49,34 @@ const PRECACHE_URLS = [
   "/forgot-to-buy",
   "/shared-expenses",
   "/blog",
+  "/offline",
+  "/logo-nav.png",
 ];
 
+const OFFLINE_PAGES = ["/", "/offline", "/phrases", "/emergency", "/allergy-card", "/itineraries"];
+const OFFLINE_DATA = [
+  ...["basico", "restaurante", "compras", "transporte", "hotel", "emergencia"].map((c) => `/api/content/culture/phrases?category=${c}`),
+  ...["contacts", "phrases", "hospitals", "tips"].map((name) => `/api/content/emergency/${name}`),
+  "/api/content/culture/allergies",
+];
+
+async function saveAssets(cache, path) {
+  const page = await cache.match(path);
+  if (!page) return;
+  const assets = new Set((await page.text()).match(/\/_next\/static\/[^"'\\\s)]+\.(?:js|css|woff2)/g));
+  await Promise.allSettled([...assets].map(async (url) => (await cache.match(url)) || cache.add(url)));
+}
+
+async function saveForOffline() {
+  const cache = await caches.open(CACHE_NAME);
+  await Promise.allSettled(PRECACHE_URLS.map((url) => cache.add(url)));
+  await Promise.allSettled(OFFLINE_PAGES.map((path) => saveAssets(cache, path)));
+  const data = await caches.open(API_CACHE);
+  await Promise.allSettled(OFFLINE_DATA.map((url) => data.add(url)));
+}
+
 self.addEventListener("install", (event) => {
-  event.waitUntil(
-    caches.open(CACHE_NAME).then((cache) => cache.addAll(PRECACHE_URLS)).catch(() => {})
-  );
+  event.waitUntil(saveForOffline());
   self.skipWaiting();
 });
 
@@ -139,7 +161,7 @@ self.addEventListener("fetch", (event) => {
 
   if (url.origin !== self.location.origin) return;
 
-  if (url.pathname.startsWith("/_next/static/")) {
+  if (url.pathname.startsWith("/_next/static/") || url.pathname === "/logo-nav.png") {
     event.respondWith(
       caches.match(request).then((cached) => cached || fetch(request).then((response) => {
         if (response.ok) {
@@ -162,7 +184,7 @@ self.addEventListener("fetch", (event) => {
         }
         return response;
       }).catch(async () =>
-        (await caches.match(url.pathname)) || new Response("Sin conexion", { status: 503 })
+        (await caches.match(url.pathname)) || (await caches.match("/offline")) || new Response("Sin conexion", { status: 503 })
       )
     );
   }

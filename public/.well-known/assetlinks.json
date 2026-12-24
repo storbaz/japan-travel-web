@@ -4,7 +4,9 @@
     "namespace": "android_app",
     "package_name": "app.viajapp",
     "sha256_cert_fingerprints": [
-      "35:48:70:AA:71:59:B1:AC:2B:E6:65:CB:8C:3C:CC:C3:A4:70:72:E1:CD:F7:BD:18:52:AC:B6:4F:3D:36:DF:AE"
+      "7D:7D:6E:16:F3:3C:10:A2:81:35:A2:28:C6:9E:D6:40:08:41:D4:63:06:44:E0:77:67:AC:6B:F3:4F:9E:1C:D0",
+      "6D:F6:39:11:9F:21:5B:8E:8B:61:63:FE:5E:CD:9F:73:12:1F:CA:52:5C:DA:14:2F:2E:95:70:E1:4B:91:05:D9",
+      "A4:E2:E8:11:8D:AC:67:A5:F8:8D:21:93:88:5D:BA:D6:F7:2E:86:31:AD:0A:4B:66:CF:45:79:BE:0D:56:E0:83"
     ]
   }
 }]

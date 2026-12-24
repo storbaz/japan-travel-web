@@ -121,7 +121,7 @@ export default function Navbar() {
       <div className="relative max-w-7xl mx-auto px-3 lg:px-4">
         <div className="flex items-center justify-between h-14 lg:h-16">
           <Link href="/" className="flex items-center gap-1.5 lg:gap-2 tap-target">
-            <img src="/logo.png" alt="ViajApp" className="h-8 lg:h-9 w-auto" />
+            <img src="/logo-nav.png" alt="ViajApp" className="h-8 lg:h-9 w-auto" />
             <span className="font-bold text-lg lg:text-xl text-gray-900">ViajApp</span>
             <span className="text-base lg:text-lg hidden sm:inline">{ornaments.right}</span>
           </Link>
