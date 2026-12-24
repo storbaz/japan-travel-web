@@ -29,6 +29,7 @@ const CATEGORY_JP: Record<string, string> = {
   Consejos: "Consejos",
   Curiosidades: "Curiosidades",
   Cultura: "Cultura",
+  Clima: "Clima",
 };
 
 const CATEGORY_JP_ACCENT: Record<string, string> = {
@@ -41,6 +42,7 @@ const CATEGORY_JP_ACCENT: Record<string, string> = {
   Consejos: "知恵",
   Curiosidades: "雑学",
   Cultura: "文化",
+  Clima: "天気",
 };
 
 function ChevronLeft() {

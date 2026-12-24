@@ -101,6 +101,8 @@ const sourceHosts = [
   "www.himejicastle.jp",
   "arigatojapan.com",
   "www.mofa.go.jp",
+  "www.data.jma.go.jp",
+  "www.thestar.com.my",
 ];
 
 function renderInline(text: string): ReactNode[] {

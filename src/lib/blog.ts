@@ -912,4 +912,115 @@ Cuando tengas claro lo que gastas en un día, multiplícalo por los días de via
 Precios y cambio consultados el 23 de diciembre de 2026.
     `,
   },
+  {
+    slug: "clima-japon-mes-a-mes-que-ropa-llevar",
+    title: "Clima en Japón mes a mes: temperaturas y qué ropa llevar",
+    description: "En enero Tokio va de 1 a 10 °C y en agosto pasa de 31. Temperaturas medias de cada mes en Tokio, Kioto, Sapporo y Okinawa, y qué ropa meter en la maleta.",
+    category: "Clima",
+    readTime: "5 min",
+    date: "2026-12-24",
+    tags: ["clima en japon", "clima de japon", "temperatura japon", "tiempo en japon por meses", "que ropa llevar a japon", "mejor epoca para viajar a japon"],
+    content: `
+Japón tiene cuatro estaciones muy marcadas. En Tokio, Kioto y Osaka el invierno es frío y seco, y el verano, muy caluroso y húmedo. **Los meses más cómodos para pasear son abril, mayo, finales de octubre y noviembre.** Sapporo, en el norte, pasa el invierno bajo la nieve, y en Okinawa las máximas rondan los 20 °C incluso en enero.
+
+¿Viajas ya? Mira la previsión de los próximos días en [el tiempo por ciudades](https://www.viajapp.app/weather).
+
+## Temperaturas de cada mes
+
+La primera cifra es la mínima media y la segunda, la máxima media:
+
+- **Enero:** Tokio 1 a 10 °C, Kioto 2 a 9, Sapporo -6 a 0, Okinawa 15 a 20
+- **Febrero:** Tokio 2 a 11 °C, Kioto 2 a 10, Sapporo -6 a 0, Okinawa 15 a 20
+- **Marzo:** Tokio 5 a 14 °C, Kioto 4 a 14, Sapporo -2 a 5, Okinawa 17 a 22
+- **Abril:** Tokio 10 a 19 °C, Kioto 9 a 20, Sapporo 3 a 12, Okinawa 19 a 24
+- **Mayo:** Tokio 15 a 24 °C, Kioto 15 a 25, Sapporo 9 a 18, Okinawa 22 a 27
+- **Junio:** Tokio 19 a 26 °C, Kioto 19 a 28, Sapporo 13 a 22, Okinawa 25 a 30
+- **Julio:** Tokio 22 a 30 °C, Kioto 24 a 32, Sapporo 18 a 25, Okinawa 27 a 32
+- **Agosto:** Tokio 24 a 31 °C, Kioto 25 a 34, Sapporo 19 a 26, Okinawa 27 a 32
+- **Septiembre:** Tokio 20 a 28 °C, Kioto 21 a 29, Sapporo 15 a 23, Okinawa 26 a 31
+- **Octubre:** Tokio 15 a 22 °C, Kioto 14 a 23, Sapporo 8 a 16, Okinawa 24 a 28
+- **Noviembre:** Tokio 9 a 17 °C, Kioto 8 a 17, Sapporo 2 a 9, Okinawa 20 a 25
+- **Diciembre:** Tokio 4 a 12 °C, Kioto 4 a 12, Sapporo -4 a 2, Okinawa 17 a 22
+
+Osaka se parece mucho a Kioto, con noches entre 1 y 2 grados más suaves. Son medias de 30 años (1991-2020) de la Agencia Meteorológica de Japón para [Tokio](https://www.data.jma.go.jp/stats/etrn/view/nml_sfc_ym.php?prec_no=44&block_no=47662), [Kioto](https://www.data.jma.go.jp/stats/etrn/view/nml_sfc_ym.php?prec_no=61&block_no=47759), [Osaka](https://www.data.jma.go.jp/stats/etrn/view/nml_sfc_ym.php?prec_no=62&block_no=47772), [Sapporo](https://www.data.jma.go.jp/stats/etrn/view/nml_sfc_ym.php?prec_no=14&block_no=47412) y [Okinawa](https://www.data.jma.go.jp/stats/etrn/view/nml_sfc_ym.php?prec_no=91&block_no=47936), medidas en Naha. Un día concreto puede salirse bastante de ahí.
+
+## Cuándo llueve más
+
+Se suele hablar de junio, pero en Tokio los meses con más lluvia son septiembre y octubre:
+
+- **Enero:** 60 mm
+- **Junio:** 168 mm
+- **Septiembre:** 225 mm
+- **Octubre:** 235 mm
+
+- **Temporada de lluvias:** en Tokio, Kioto y Osaka suele ir de principios de junio a mediados de julio. En Okinawa se adelanta y ocupa de mediados de mayo a finales de junio.
+- **Tifones:** la [media oficial](https://www.data.jma.go.jp/typhoon/statistics/average/average.html) es de tres al año que tocan tierra en las islas principales, la mayoría entre julio y septiembre. Si viajas en esos meses, deja algo de margen en los traslados.
+
+En invierno pasa lo contrario: Tokio tiene muchos días secos y soleados.
+
+## Qué ropa llevar en invierno (diciembre a febrero)
+
+Hace frío de verdad al anochecer, así que viste por capas. En trenes, tiendas y restaurantes suele haber calefacción y agradecerás poder quitarte alguna.
+
+- Abrigo que corte el viento y jersey
+- [Camiseta térmica](https://www.amazon.es/s?k=camiseta+termica&tag=viajapp-21) fina, que abulta menos que otro jersey
+- Gorro, guantes y bufanda para las noches
+- Calcetines gordos y sin agujeros: te descalzarás en templos, ryokan y algunos restaurantes
+
+**Si vas a Sapporo o a la nieve,** en enero la máxima media está por debajo de cero. Necesitas botas impermeables con buen agarre, y unos [crampones para el calzado](https://www.amazon.es/s?k=crampones+zapatos+nieve+ciudad&tag=viajapp-21) ayudan en las aceras heladas.
+
+## Qué ropa llevar en primavera (marzo a mayo)
+
+Marzo todavía es fresco: en Kioto las noches rondan los 4 °C. En mayo ya vas en manga corta durante el día.
+
+- Chaqueta ligera y una sudadera o jersey fino
+- Camisetas de manga corta y larga para combinar
+- Pañuelo o bufanda fina para ver los cerezos de noche
+
+**Cerezos de 2027:** la [primera previsión](https://www.thestar.com.my/aseanplus/aseanplus-news/2026/12/17/cherry-blossoms-expected-to-bloom-earlier-across-japan-in-2027-tokyo-to-kick-off-season-on-march-19), del 17 de diciembre, espera las primeras flores en Tokio el 19 de marzo y la plena floración el 27, unos días antes de lo normal. Irá cambiando durante el invierno, así que vuelve a mirarla antes de cerrar fechas.
+
+## Qué ropa llevar en verano (junio a septiembre)
+
+El problema no es solo el calor, sino la humedad. En agosto la máxima media es de 34 °C en Kioto y las noches rondan los 25.
+
+- Ropa muy ligera, de lino, algodón fino o tejido que seque rápido
+- Gorra o sombrero, crema solar y una toalla pequeña para el sudor
+- [Ventilador de cuello o de mano](https://www.amazon.es/s?k=ventilador+portatil+mano&tag=viajapp-21) para las colas y los templos
+- [Paraguas plegable](https://www.amazon.es/s?k=paraguas+plegable+viaje&tag=viajapp-21) que resista el viento
+- Una capa fina para el aire acondicionado, que suele estar fuerte
+
+Planifica lo de aire libre a primera hora y deja museos y tiendas para el mediodía.
+
+## Qué ropa llevar en otoño (octubre y noviembre)
+
+Octubre empieza templado y todavía con lluvia. Noviembre es más seco y fresco, con las hojas rojas en Kioto hacia el final del mes.
+
+- Chaqueta de entretiempo, y abrigo si viajas a finales de noviembre
+- Pantalón largo y calzado cómodo que aguante la lluvia
+- Paraguas plegable en octubre
+
+## Lo que sirve en cualquier mes
+
+- **Zapatos fáciles de quitar.** Caminarás mucho y te los quitarás a menudo.
+- **Maleta con hueco.** Es fácil lavar ropa durante el viaje, porque muchos hoteles tienen lavadoras de monedas. Con ropa para una semana suele bastar.
+- **Nada de paraguas grande.** Si te pilla la lluvia, en cualquier tienda de barrio venden paraguas baratos.
+
+Para no olvidarte nada, usa la lista según tu época y tus ciudades:
+
+[cta:equipaje]
+
+## Entonces, ¿cuándo es mejor ir?
+
+1. **Mayo, después del día 6:** buen tiempo y ya ha pasado la Golden Week, cuando viaja medio país.
+2. **Noviembre:** poca lluvia, temperaturas suaves y hojas rojas.
+3. **Finales de marzo y principios de abril:** cerezos, a cambio de más gente y hoteles más caros.
+4. **Enero y febrero:** frío, pero con cielos despejados en Tokio y nieve en Hokkaido.
+
+Cuando tengas el mes elegido, monta la ruta:
+
+[cta:itinerario]
+
+Datos consultados el 24 de diciembre de 2026. Los enlaces a Amazon son de afiliado. En calidad de Afiliado de Amazon, obtengo ingresos por las compras adscritas que cumplen los requisitos aplicables.
+    `,
+  },
 ];

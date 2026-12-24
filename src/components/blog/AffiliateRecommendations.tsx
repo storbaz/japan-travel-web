@@ -51,6 +51,11 @@ const CATEGORY_PRODUCTS: CategoryProducts = {
     { name: "Tarjetas de vocabulario", desc: "Kanji y hiragana básico para empezar desde cero.", price: "~10-20€", emoji: "🀄", query: "tarjetas vocabulario japones" },
     { name: "Aplicación de aprendizaje offline", desc: "Practica japonés básico durante el vuelo.", price: "~10-30€", emoji: "📱", query: "aprender japones curso libro" },
   ],
+  Clima: [
+    { name: "Camiseta térmica", desc: "Capa fina para el invierno: abriga sin abultar en la maleta.", price: "~10-25€", emoji: "🧥", query: "camiseta termica" },
+    { name: "Paraguas plegable", desc: "Para la temporada de lluvias y el principio del otoño.", price: "~12-30€", emoji: "☂️", query: "paraguas plegable viaje" },
+    { name: "Ventilador portátil", desc: "Alivia las colas y los templos en julio y agosto.", price: "~12-30€", emoji: "🌀", query: "ventilador portatil mano" },
+  ],
   Transporte: [
     { name: "Guía de transporte en Japón", desc: "JR Pass, Suica y shinkansen explicados.", price: "~15-25€", emoji: "🚄", query: "guia transporte japon" },
     { name: "Tarjeta IC Suica con saldo", desc: "Prepárala antes de llegar y muévete al instante.", price: "~25-40€", emoji: "💳", query: "suica card japón" },
