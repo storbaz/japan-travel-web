@@ -20,7 +20,7 @@ const natureSpots = [
     ],
     affiliate: [
       { name: "GetYourGuide", url: "https://www.getyourguide.com/tokyo-l193/mt-fuji-day-tour-with-kawaguchiko-lake-and-gotemba-outlets-t173031/?partner_id=NRWCY1R" },
-      { name: "Klook", url: "https://www.klook.com/en-US/activity/2675-mount-fuji-classic-route-day-tour-tokyo/?aid=128948" },
+      { name: "Klook", url: "https://www.klook.com/es/activity/2675-mount-fuji-classic-route-day-tour-tokyo/?aid=128948" },
     ],
   },
   {
@@ -39,7 +39,7 @@ const natureSpots = [
     ],
     affiliate: [
       { name: "GetYourGuide", url: "https://www.getyourguide.com/kyoto-l96826/kyoto-arashiyama-and-bamboo-forest-tour-t904583/?partner_id=NRWCY1R" },
-      { name: "Klook", url: "https://www.klook.com/en-US/activity/92976-arashiyama-bamboo-forest-tenryu-ji-temple-okochi-sanso-garden-join-half-day-walking-tour/?aid=128948" },
+      { name: "Klook", url: "https://www.klook.com/es/activity/92976-arashiyama-bamboo-forest-tenryu-ji-temple-okochi-sanso-garden-join-half-day-walking-tour/?aid=128948" },
     ],
   },
   {
@@ -94,7 +94,7 @@ const natureSpots = [
     ],
     affiliate: [
       { name: "GetYourGuide", url: "https://www.getyourguide.com/tokyo-l193/from-tokyo-nikko-world-heritage-day-tour-with-guide-t1278661/?partner_id=NRWCY1R" },
-      { name: "Klook", url: "https://www.klook.com/en-US/activity/74672-nikko-day-bus-tour/?aid=128948" },
+      { name: "Klook", url: "https://www.klook.com/es/activity/74672-nikko-day-bus-tour/?aid=128948" },
     ],
   },
   {
@@ -149,7 +149,7 @@ const natureSpots = [
     ],
     affiliate: [
       { name: "GetYourGuide", url: "https://www.getyourguide.com/okinawa-l9564/?partner_id=NRWCY1R" },
-      { name: "Klook", url: "https://www.klook.com/en-US/activity/30585-blue-cave-snorkeling-diving-experience-okinawa/?aid=128948" },
+      { name: "Klook", url: "https://www.klook.com/es/activity/30585-blue-cave-snorkeling-diving-experience-okinawa/?aid=128948" },
     ],
   },
   {

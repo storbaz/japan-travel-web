@@ -95,8 +95,8 @@ export default function EquipajePage() {
           <li>• <strong>Takkyubin:</strong> envía tu maleta grande de hotel a hotel por ~2000¥. Recogida un día antes</li>
           <li>• <strong>En los aeropuertos:</strong> hay mostradores de takkyubin justo después de recoger maletas</li>
         </ul>
-        <a href="https://www.klook.com/en-US/activity/141959-same-day-luggage-delivery-between-kanto-and-kansai-hotels-by-luggagent/?aid=128948" target="_blank" rel="noopener noreferrer" className="mt-3 inline-block bg-white rounded-lg px-4 py-2 text-xs font-bold text-blue-700 hover:shadow transition">
-          📦 Reservar envío de maletas entre Tokio y Osaka o Kioto en Klook →
+        <a href="https://www.klook.com/es/activity/27664-hotel-luggage-delivery-service-tokyo-hotels-airport/?aid=128948" target="_blank" rel="noopener noreferrer" className="mt-3 inline-block bg-white rounded-lg px-4 py-2 text-xs font-bold text-blue-700 hover:shadow transition">
+          📦 Reservar envío de maletas entre hoteles de Tokio y el aeropuerto en Klook →
         </a>
       </div>
     </div>

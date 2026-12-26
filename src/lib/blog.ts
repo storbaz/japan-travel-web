@@ -9,6 +9,10 @@ export interface BlogPost {
   tags: string[];
 }
 
+// Klook pide que k_site sea el último parámetro; las etiquetas separan los clics de cada artículo en su panel.
+const klook = (producto: string, articulo: string) =>
+  `https://affiliate.klook.com/redirect?aid=128948&aff_label1=blog&aff_label2=${articulo}&k_site=${encodeURIComponent(`https://www.klook.com/es/activity/${producto}/`)}`;
+
 export const blogPosts: BlogPost[] = [
   {
     slug: "guia-completa-viajar-japon",
@@ -96,10 +100,10 @@ Reserva asiento en los trenes Nozomi y Mizuho con el JR Pass solo si pagas suple
 ## Itinerario de 14 dias para viajar a Japon (ideal para primera vez)
 
 ### Dias 1-4: Tokio
-El gigante futurista. Imprescindibles: Shibuya Crossing, Shinjuku, templo Sensoji en Asakusa, Akihabara, Harajuku, y el mercado de Toyosu. Dedica un dia a Nikko o Kamakura si tienes tiempo.
+El gigante futurista. Imprescindibles: Shibuya Crossing, Shinjuku, templo Sensoji en Asakusa, Akihabara, Harajuku, y el mercado de Toyosu, al lado de [teamLab Planets](${klook("25300-teamlab-planets-toyosu-tokyo-ticket", "guia")}). Dedica un dia a Nikko o Kamakura si tienes tiempo.
 
 ### Dias 5-6: Hakone o Fuji
-El monte Fuji y sus onsen. Un ryokan (posada tradicional) con baños termales es una experiencia imprescindible. Ver el lago Ashi y el cablecar.
+El monte Fuji y sus onsen. Un ryokan (posada tradicional) con baños termales es una experiencia imprescindible. Ver el lago Ashi y el cablecar. Si no quieres dormir allí, hay [excursiones de un día al Fuji desde Tokio](${klook("2675-mount-fuji-classic-route-day-tour-tokyo", "guia")}).
 
 ### Dias 7-9: Kioto
 La capital cultural de Japon. El santuario Fushimi Inari con sus miles de torii rojos, el bosque de bambu de Arashiyama, el barrio de Gion, y el templo dorado Kinkaku-ji.
@@ -193,6 +197,8 @@ Si, el agua del grifo en Japon es potable y de excelente calidad. Lleva una bote
 Viajar a Japon no es un viaje mas: es una experiencia que cambia tu forma de ver el mundo. Con esta guia estas preparado para disfrutarlo al maximo. Si quieres planificar tu ruta con mapa, presupuesto y frases utiles, prueba la guia de viaje gratuita de [ViajApp](https://viajapp.app) y conviertelo en el viaje de tu vida.
 
 [cta:presupuesto]
+
+Los enlaces a Klook son de afiliado: si reservas desde ellos, ViajApp recibe una comisión y tú pagas lo mismo.
     `,
   },
   {
@@ -346,13 +352,13 @@ Nuestra app tiene conversor de moneda, guias de restaurantes y mapa interactivo.
 ## Los barrios imprescindibles
 
 ### Shibuya
-El cruce mas famoso del mundo. Visita el Hachiko statue y el Shibuya Sky para vistas panoramicas.
+El cruce mas famoso del mundo. Visita el Hachiko statue y el Shibuya Sky para vistas panoramicas. Al mirador se entra con hora reservada: puedes comprar la [entrada de Shibuya Sky en Klook](${klook("70672-shibuya-sky-tokyo", "tokio")}).
 
 ### Shinjuku
 Estacion mas grande del mundo. Kabukicho para vida nocturna, Golden Gai para bares pequeños, Omoide Yokocho para ramen.
 
 ### Asakusa
-El templo Sensoji es imprescindible. La calle Nakamise tiene souvenirs tradicionales.
+El templo Sensoji es imprescindible. La calle Nakamise tiene souvenirs tradicionales. Al otro lado del río está la Tokyo Skytree, con [entradas en Klook](${klook("41352-tokyo-skytree", "tokio")}).
 
 ### Akihabara
 El barrio de los animes, manga y electronica. Tiendas de pisos y maid cafes.
@@ -363,6 +369,8 @@ Takeshita Street para moda juvenil, Meiji Jingu para un santuario tranquilo.
 ## Transporte en Tokio
 
 Compra una tarjeta Suica o Pasmo en la estacion. Sirve para metro, trenes y hasta konbini. El metro es limpio, puntual y seguro.
+
+Si vas a hacer muchos viajes en metro, el [Tokyo Subway Ticket](${klook("1552-subway-ticket-tokyo", "tokio")}) te deja usarlo sin límite durante 24, 48 o 72 horas. Vale en las líneas de Tokyo Metro y Toei, pero no en los trenes JR.
 
 ## Comida que debes probar
 
@@ -378,6 +386,8 @@ Compra una tarjeta Suica o Pasmo en la estacion. Sirve para metro, trenes y hast
 - Los cajeros 7-Eleven aceptan tarjetas extranjeras.
 
 [cta:itinerario]
+
+Los enlaces a Klook son de afiliado: si reservas desde ellos, ViajApp recibe una comisión y tú pagas lo mismo.
     `,
   },
   {
@@ -807,8 +817,8 @@ Si llegas a Tokio y te vas desde Osaka, te quitas el tren de vuelta. La ruta 1 b
 ## Lo que el pase no incluye
 
 - **Nozomi y Mizuho**, los trenes más rápidos. Puedes subir pagando un [suplemento](https://japanrailpass.net/en/use/special-ticket/): 4.960 yenes entre Tokio y Kioto y 6.500 entre Tokio e Hiroshima, por trayecto. El Nozomi tarda unas 2 horas y 15 minutos hasta Kioto y el Hikari unos 25 minutos más.
-- **El metro** de Tokio, Kioto y Osaka.
-- **Los trenes privados.** Para Hakone, por ejemplo, el pase solo te lleva hasta Odawara.
+- **El metro** de Tokio, Kioto y Osaka. En Tokio puedes usar el [Tokyo Subway Ticket](${klook("1552-subway-ticket-tokyo", "jrpass")}), con viajes ilimitados durante 24, 48 o 72 horas.
+- **Los trenes privados.** Para Hakone, por ejemplo, el pase solo te lleva hasta Odawara. Desde allí puedes moverte con el [Hakone Freepass](${klook("821-hakone-transport-day-pass-tokyo", "jrpass")}), que incluye el tren, los autobuses, el teleférico y el barco de la zona.
 
 Sí incluye el monorraíl del aeropuerto de Haneda y el ferri de JR a Miyajima, salvo la tasa de visitante de 100 yenes.
 
@@ -827,7 +837,7 @@ Cuando sepas cuánto se va en trenes, añádelo al resto del viaje:
 
 [cta:presupuesto]
 
-Precios consultados el 23 de diciembre de 2026. Los trenes cambian de tarifa según la temporada.
+Precios consultados el 23 de diciembre de 2026. Los trenes cambian de tarifa según la temporada. Los enlaces a Klook son de afiliado: si reservas desde ellos, ViajApp recibe una comisión y tú pagas lo mismo.
     `,
   },
   {

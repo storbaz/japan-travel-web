@@ -12,14 +12,14 @@ const sports = [
     price: "6,000-10,000 yenes/día (skipass)",
     level: "Todos los niveles",
     tips: [
-      "Niseko: la mejor nieve del mundo,国际化 ski resort",
-      "Hakuba: usó los JJuegos Olímpicos 1998",
+      "Niseko: la mejor nieve del mundo, con estaciones de esquí internacionales",
+      "Hakuba: sede de los Juegos Olímpicos de Nagano 1998",
       "Nozawa Onsen: ski + onsen gratis al final del día",
       "Alquila equipado allí (no traigas de casa)",
     ],
     affiliate: [
       { name: "GetYourGuide", url: "https://www.getyourguide.com/sapporo-l1252/?q=ski+hokkaido&partner_id=NRWCY1R" },
-      { name: "Klook", url: "https://www.klook.com/en-US/destination/p50340243-niseko/?aid=128948" },
+      { name: "Klook", url: "https://www.klook.com/es/activity/98450-6-hour-niseko-hirafu-lift-pass-bus-package-hokkaido/?aid=128948" },
     ],
   },
   {
@@ -38,7 +38,7 @@ const sports = [
     ],
     affiliate: [
       { name: "GetYourGuide", url: "https://www.getyourguide.com/okinawa-l9564/?q=surf&partner_id=NRWCY1R" },
-      { name: "Klook", url: "https://www.klook.com/en-US/destination/c6484-okinawa/1-things-to-do/?aid=128948" },
+      { name: "Klook", url: "https://www.klook.com/es/city/6484-okinawa-prefecture-things-to-do/?aid=128948" },
     ],
   },
   {
@@ -57,7 +57,7 @@ const sports = [
     ],
     affiliate: [
       { name: "GetYourGuide", url: "https://www.getyourguide.com/osaka-l204/?q=kumano+kodo&partner_id=NRWCY1R" },
-      { name: "Klook", url: "https://www.klook.com/en-US/destination/c29-osaka/1-things-to-do/?aid=128948" },
+      { name: "Klook", url: "https://www.klook.com/es/city/29-osaka-things-to-do/?aid=128948" },
     ],
   },
   {
@@ -93,7 +93,7 @@ const sports = [
     ],
     affiliate: [
       { name: "GetYourGuide", url: "https://www.getyourguide.com/okinawa-l9564/?q=diving&partner_id=NRWCY1R" },
-      { name: "Klook", url: "https://www.klook.com/en-US/destination/c6484-okinawa/1-things-to-do/?aid=128948" },
+      { name: "Klook", url: "https://www.klook.com/es/city/6484-okinawa-prefecture-things-to-do/?aid=128948" },
     ],
   },
   {
@@ -112,7 +112,7 @@ const sports = [
     ],
     affiliate: [
       { name: "GetYourGuide", url: "https://www.getyourguide.com/kyoto-l96826/?partner_id=NRWCY1R" },
-      { name: "Klook", url: "https://www.klook.com/en-US/destination/c30-kyoto/1-things-to-do/?aid=128948" },
+      { name: "Klook", url: "https://www.klook.com/es/city/30-kyoto-things-to-do/?aid=128948" },
     ],
   },
   {
@@ -149,7 +149,7 @@ const sports = [
     ],
     affiliate: [
       { name: "GetYourGuide", url: "https://www.getyourguide.com/tokyo-l193/?partner_id=NRWCY1R" },
-      { name: "Klook", url: "https://www.klook.com/en-US/destination/c28-tokyo/1-things-to-do/?aid=128948" },
+      { name: "Klook", url: "https://www.klook.com/es/city/28-tokyo-things-to-do/?aid=128948" },
     ],
   },
   {

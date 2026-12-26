@@ -23,7 +23,7 @@ const reservations: Reservation[] = [
     mandatory: true,
     howFarAhead: "1-2 meses",
     difficulty: "Muy difícil",
-    platform: "官方网站",
+    platform: "Web oficial",
     platformUrl: "https://www.ghibli-museum.jp/ticket/",
     tips: [
       "Se venden el día 10 de cada mes a las 10:00 JST",
@@ -41,8 +41,8 @@ const reservations: Reservation[] = [
     mandatory: true,
     howFarAhead: "2-4 semanas",
     difficulty: "Media",
-    platform: "官方网站 / Klook",
-    platformUrl: "https://www.klook.com/en-US/activity/25300-teamlab-planets-toyosu-tokyo-ticket/?aid=128948",
+    platform: "Web oficial / Klook",
+    platformUrl: "https://www.klook.com/es/activity/25300-teamlab-planets-toyosu-tokyo-ticket/?aid=128948",
     tips: [
       "Reserva online con fecha y hora exacta",
       "Fines de semana se agotan antes",
@@ -95,7 +95,7 @@ const reservations: Reservation[] = [
     howFarAhead: "1-2 días",
     difficulty: "Fácil",
     platform: "Klook / Walk-in",
-    platformUrl: "https://www.klook.com/en-US/activity/84720-kimono-rental-kyoto/?aid=128948",
+    platformUrl: "https://www.klook.com/es/activity/84720-kimono-rental-kyoto/?aid=128948",
     tips: [
       "Puedes reservar online el día anterior",
       "Walk-in funciona fuera de temporada alta",
@@ -129,7 +129,7 @@ const reservations: Reservation[] = [
     mandatory: true,
     howFarAhead: "1-2 meses",
     difficulty: "Difícil",
-    platform: "Ticket Pia /官方网站",
+    platform: "Ticket Pia / Web oficial",
     platformUrl: "https://sumo.pia.jp/en/",
     tips: [
       "Los torneos son enero, mayo, septiembre (Tokio), marzo (Osaka)",
@@ -147,7 +147,7 @@ const reservations: Reservation[] = [
     mandatory: false,
     howFarAhead: "1-2 semanas",
     difficulty: "Fácil",
-    platform: "官方网站 / Agencias",
+    platform: "Web oficial / Agencias",
     platformUrl: "https://www.japan-bullettrain.com/?via=antonio-perez-cortes",
     tips: [
       "Cómpralo antes del viaje: la web oficial es más barata que las agencias",
@@ -157,7 +157,7 @@ const reservations: Reservation[] = [
       "Nozomi y Mizuho llevan suplemento",
     ],
     price: "50,000-140,000 yenes (~290-810€)",
-    altBooking: ["JR官方网站", "Agencias de viaje"],
+    altBooking: ["Web oficial de JR", "Agencias de viaje"],
   },
   {
     name: "Universal Studios Japan",
@@ -165,7 +165,7 @@ const reservations: Reservation[] = [
     mandatory: true,
     howFarAhead: "1-2 semanas",
     difficulty: "Media",
-    platform: "官方网站",
+    platform: "Web oficial",
     platformUrl: "https://www.usj.co.jp/web/en/us/tickets",
     tips: [
       "Compra entrada + Express Pass por separado",
@@ -183,7 +183,7 @@ const reservations: Reservation[] = [
     mandatory: true,
     howFarAhead: "1-2 meses",
     difficulty: "Difícil",
-    platform: "官方网站",
+    platform: "Web oficial",
     platformUrl: "https://www.tokyodisneyresort.jp/en/ticket/purchase.html",
     tips: [
       "DisneySea es el más exclusivo del mundo",
@@ -201,7 +201,7 @@ const reservations: Reservation[] = [
     mandatory: false,
     howFarAhead: "1-4 semanas",
     difficulty: "Media",
-    platform: "Booking.com /官方网站",
+    platform: "Booking.com / Web oficial",
     platformUrl: "https://www.booking.com/searchresults.html?ss=Ryokan+Japon&aid=3049503",
     tips: [
       "Los ryokan más famosos se llenan meses antes",
@@ -238,7 +238,7 @@ const reservations: Reservation[] = [
     mandatory: false,
     howFarAhead: "1-2 meses (alojamiento)",
     difficulty: "Media",
-    platform: "Booking.com /官方网站",
+    platform: "Booking.com / Web oficial",
     platformUrl: "https://www.booking.com/searchresults.html?ss=Kumano+Kodo&checkin=2026-01-01&checkout=2026-01-02&aid=3049503",
     tips: [
       "Los albergues se llenan en temporada (primavera/otoño)",
@@ -274,7 +274,7 @@ const reservations: Reservation[] = [
     howFarAhead: "1-3 días",
     difficulty: "Fácil",
     platform: "Klook / Walk-in",
-    platformUrl: "https://www.klook.com/en-US/destination/c30-kyoto/1-things-to-do/?aid=128948",
+    platformUrl: "https://www.klook.com/es/city/30-kyoto-things-to-do/?aid=128948",
     tips: [
       "En Kioto es la mejor forma de moverse",
       "Reserva online para mejor precio",

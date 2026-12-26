@@ -6,7 +6,7 @@ const cultureItems = [
   {
     name: "Ceremonia del Té (Chado)",
     icon: "🍵",
-    desc: "Un ritual de siglos donde cada movimiento tiene significado. Preparar y beber matcha es meditación en行动.",
+    desc: "Un ritual de siglos donde cada movimiento tiene significado. Preparar y beber matcha es meditación en acción.",
     where: "Kioto, Tokio",
     price: "2,000-5,000 yenes/clase",
     duration: "1-2 horas",
@@ -23,7 +23,7 @@ const cultureItems = [
     ],
     affiliate: [
       { name: "GetYourGuide", url: "https://www.getyourguide.com/kyoto-l96826/kyoto-tea-ceremony-experience-t362099/?partner_id=NRWCY1R" },
-      { name: "Klook", url: "https://www.klook.com/en-US/activity/7609-kyoto-tea-ceremony-experience/?aid=128948" },
+      { name: "Klook", url: "https://www.klook.com/es/activity/45193-traditional-tea-ceremony-experience-kyoto/?aid=128948" },
     ],
   },
   {
@@ -46,7 +46,7 @@ const cultureItems = [
     ],
     affiliate: [
       { name: "GetYourGuide", url: "https://www.getyourguide.com/kyoto-l96826/kyoto-ikebana-japanese-flower-arrangement-t805083/?partner_id=NRWCY1R" },
-      { name: "Klook", url: "https://www.klook.com/en-US/activity/189387-kyoto-traditional-japanese-ikebana-flower-art-experience/?aid=128948" },
+      { name: "Klook", url: "https://www.klook.com/es/activity/189387-kyoto-traditional-japanese-ikebana-flower-art-experience/?aid=128948" },
     ],
   },
   {
@@ -70,7 +70,7 @@ const cultureItems = [
     ],
     affiliate: [
       { name: "GetYourGuide", url: "https://www.getyourguide.com/kyoto-l96826/kyoto-traditional-japanese-pottery-painting-workshop-t1071910/?partner_id=NRWCY1R" },
-      { name: "Klook", url: "https://www.klook.com/en-US/activity/170335-kyoto-traditional-japanese-pottery-painting-workshop/?aid=128948" },
+      { name: "Klook", url: "https://www.klook.com/es/activity/170335-kyoto-traditional-japanese-pottery-painting-workshop/?aid=128948" },
     ],
   },
   {
@@ -94,7 +94,7 @@ const cultureItems = [
     ],
     affiliate: [
       { name: "GetYourGuide", url: "https://www.getyourguide.com/kyoto-l96826/kyoto-1-day-kimono-rental-all-inclusive-no-hidden-fees-t513466/?partner_id=NRWCY1R" },
-      { name: "Klook", url: "https://www.klook.com/en-US/activity/84720-kimono-rental-kyoto/?aid=128948" },
+      { name: "Klook", url: "https://www.klook.com/es/activity/84720-kimono-rental-kyoto/?aid=128948" },
     ],
   },
   {
@@ -118,7 +118,7 @@ const cultureItems = [
     ],
     affiliate: [
       { name: "GetYourGuide", url: "https://www.getyourguide.com/tokyo-l193/practice-kendo-a-genuine-samurai-experience-in-tokyo-t82113/?partner_id=NRWCY1R" },
-      { name: "Klook", url: "https://www.klook.com/en-US/activity/35297-kendo-experience-tokyo/?aid=128948" },
+      { name: "Klook", url: "https://www.klook.com/es/activity/35297-kendo-experience-tokyo/?aid=128948" },
     ],
   },
   {
@@ -141,7 +141,7 @@ const cultureItems = [
     ],
     affiliate: [
       { name: "GetYourGuide", url: "https://www.getyourguide.com/kyoto-l96826/okada-kyoto-japanese-calligraphy-experience-shodo-t910367/?partner_id=NRWCY1R" },
-      { name: "Klook", url: "https://www.klook.com/en-US/activity/165664-kyoto-calligraphy-experience/?aid=128948" },
+      { name: "Klook", url: "https://www.klook.com/es/activity/223510-kyoto-japanese-calligraphy-experience-in-a-traditional-studio/?aid=128948" },
     ],
   },
   {
@@ -165,7 +165,7 @@ const cultureItems = [
     ],
     affiliate: [
       { name: "GetYourGuide", url: "https://www.getyourguide.com/tokyo-l193/tokyo-authentic-samurai-experience-and-lesson-at-a-dojo-t433901/?partner_id=NRWCY1R" },
-      { name: "Klook", url: "https://www.klook.com/en-US/activity/137376-samurai-experience-in-tokyo/?aid=128948" },
+      { name: "Klook", url: "https://www.klook.com/es/activity/91697-1-hour-join-tokyo-samurai-experience/?aid=128948" },
     ],
   },
   {
@@ -189,7 +189,7 @@ const cultureItems = [
     ],
     affiliate: [
       { name: "GetYourGuide", url: "https://www.getyourguide.com/tokyo-l193/tokyo-sumo-show-and-dining-experience-t948841/?partner_id=NRWCY1R" },
-      { name: "Klook", url: "https://www.klook.com/en-US/activity/167593-tokyo-sumo-morning-practice-exclusive-behind-the-scenes-access/?aid=128948" },
+      { name: "Klook", url: "https://www.klook.com/es/activity/202608-premium-morning-sumo-practice-viewing-at-a-stable-in-asakusa-tokyo/?aid=128948" },
     ],
   },
   {
@@ -213,7 +213,7 @@ const cultureItems = [
     ],
     affiliate: [
       { name: "GetYourGuide", url: "https://www.getyourguide.com/nakano-l156585/tokyo-manga-anime-drawing-workshop-with-a-pro-manga-artist-t1115344/?partner_id=NRWCY1R" },
-      { name: "Klook", url: "https://www.klook.com/en-US/activity/145710-manga-experience-in-a-traditional-tokyo-house/?aid=128948" },
+      { name: "Klook", url: "https://www.klook.com/es/activity/145710-manga-experience-in-a-traditional-tokyo-house/?aid=128948" },
     ],
   },
 ];
