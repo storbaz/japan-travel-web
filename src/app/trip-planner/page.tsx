@@ -236,7 +236,7 @@ const kyotoDays: DayBlock[] = [
     tag: "culture", city: "Kioto",
     activities: [
       { name: "Ceremonia del té (Chado)", cost: "mid", link: `${GYG}/kyoto-l96826/?q=tea+ceremony&partner_id=NRWCY1R`, linkLabel: "Reservar en GYG", provider: "gyg", gygCity: "kyoto", gygQuery: "tea ceremony kyoto traditional" },
-      { name: "Kimono Rental", cost: "mid", link: `https://www.klook.com/en-US/activity/kyoto-kimono-rental/?aid=128948`, linkLabel: "Reservar en Klook", provider: "klook" },
+      { name: "Kimono Rental", cost: "mid", link: `https://www.klook.com/en-US/activity/84720-kimono-rental-kyoto/?aid=128948`, linkLabel: "Reservar en Klook", provider: "klook" },
       { name: "Caligrafía (Shodo)", cost: "low", link: `${GYG}/kyoto-l96826/?q=calligraphy+workshop&partner_id=NRWCY1R`, linkLabel: "Reservar en GYG", provider: "gyg", gygCity: "kyoto", gygQuery: "calligraphy shodo workshop kyoto" },
     ],
     food: "Matcha parfait en Ninenzaka",

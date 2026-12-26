@@ -149,7 +149,7 @@ const natureSpots = [
     ],
     affiliate: [
       { name: "GetYourGuide", url: "https://www.getyourguide.com/okinawa-l9564/?partner_id=NRWCY1R" },
-      { name: "Klook", url: "https://www.klook.com/en-US/activity/280-island-snorkeling-okinawa/?aid=128948" },
+      { name: "Klook", url: "https://www.klook.com/en-US/activity/30585-blue-cave-snorkeling-diving-experience-okinawa/?aid=128948" },
     ],
   },
   {

@@ -19,7 +19,7 @@ const sports = [
     ],
     affiliate: [
       { name: "GetYourGuide", url: "https://www.getyourguide.com/sapporo-l1252/?q=ski+hokkaido&partner_id=NRWCY1R" },
-      { name: "Klook", url: "https://www.klook.com/en-US/activity/city/niseko/?aid=128948" },
+      { name: "Klook", url: "https://www.klook.com/en-US/destination/p50340243-niseko/?aid=128948" },
     ],
   },
   {
@@ -38,7 +38,7 @@ const sports = [
     ],
     affiliate: [
       { name: "GetYourGuide", url: "https://www.getyourguide.com/okinawa-l9564/?q=surf&partner_id=NRWCY1R" },
-      { name: "Klook", url: "https://www.klook.com/en-US/activity/city/okinawa/?aid=128948" },
+      { name: "Klook", url: "https://www.klook.com/en-US/destination/c6484-okinawa/1-things-to-do/?aid=128948" },
     ],
   },
   {
@@ -57,7 +57,7 @@ const sports = [
     ],
     affiliate: [
       { name: "GetYourGuide", url: "https://www.getyourguide.com/osaka-l204/?q=kumano+kodo&partner_id=NRWCY1R" },
-      { name: "Klook", url: "https://www.klook.com/en-US/activity/city/osaka/?aid=128948" },
+      { name: "Klook", url: "https://www.klook.com/en-US/destination/c29-osaka/1-things-to-do/?aid=128948" },
     ],
   },
   {
@@ -93,7 +93,7 @@ const sports = [
     ],
     affiliate: [
       { name: "GetYourGuide", url: "https://www.getyourguide.com/okinawa-l9564/?q=diving&partner_id=NRWCY1R" },
-      { name: "Klook", url: "https://www.klook.com/en-US/activity/city/okinawa/?aid=128948" },
+      { name: "Klook", url: "https://www.klook.com/en-US/destination/c6484-okinawa/1-things-to-do/?aid=128948" },
     ],
   },
   {
@@ -112,7 +112,7 @@ const sports = [
     ],
     affiliate: [
       { name: "GetYourGuide", url: "https://www.getyourguide.com/kyoto-l96826/?partner_id=NRWCY1R" },
-      { name: "Klook", url: "https://www.klook.com/en-US/activity/city/kyoto/?aid=128948" },
+      { name: "Klook", url: "https://www.klook.com/en-US/destination/c30-kyoto/1-things-to-do/?aid=128948" },
     ],
   },
   {
@@ -149,7 +149,7 @@ const sports = [
     ],
     affiliate: [
       { name: "GetYourGuide", url: "https://www.getyourguide.com/tokyo-l193/?partner_id=NRWCY1R" },
-      { name: "Klook", url: "https://www.klook.com/en-US/activity/city/tokyo/?aid=128948" },
+      { name: "Klook", url: "https://www.klook.com/en-US/destination/c28-tokyo/1-things-to-do/?aid=128948" },
     ],
   },
   {

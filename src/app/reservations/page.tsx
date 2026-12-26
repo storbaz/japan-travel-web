@@ -42,7 +42,7 @@ const reservations: Reservation[] = [
     howFarAhead: "2-4 semanas",
     difficulty: "Media",
     platform: "官方网站 / Klook",
-    platformUrl: "https://www.klook.com/en-US/activity/1496-teamlab-planets-ticket/?aid=128948",
+    platformUrl: "https://www.klook.com/en-US/activity/25300-teamlab-planets-toyosu-tokyo-ticket/?aid=128948",
     tips: [
       "Reserva online con fecha y hora exacta",
       "Fines de semana se agotan antes",
@@ -274,7 +274,7 @@ const reservations: Reservation[] = [
     howFarAhead: "1-3 días",
     difficulty: "Fácil",
     platform: "Klook / Walk-in",
-    platformUrl: "https://www.klook.com/en-US/destination/c30-kyoto/things-to-do/?aid=128948",
+    platformUrl: "https://www.klook.com/en-US/destination/c30-kyoto/1-things-to-do/?aid=128948",
     tips: [
       "En Kioto es la mejor forma de moverse",
       "Reserva online para mejor precio",

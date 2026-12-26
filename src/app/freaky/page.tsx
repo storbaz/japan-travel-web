@@ -90,7 +90,7 @@ const freakyItems: FreakyItem[] = [
     price: "1,500-3,000 yenes (entrada + 1 bebida)",
     affiliateLinks: [
       { name: "GetYourGuide", url: "https://www.getyourguide.com/tokyo-l193/?partner_id=NRWCY1R" },
-      { name: "Klook", url: "https://www.klook.com/en-US/activity/city/tokyo/?aid=128948" },
+      { name: "Klook", url: "https://www.klook.com/en-US/destination/c28-tokyo/1-things-to-do/?aid=128948" },
     ],
   },
   {
@@ -113,7 +113,7 @@ const freakyItems: FreakyItem[] = [
     price: "1,000-2,000 yenes/hora",
     affiliateLinks: [
       { name: "GetYourGuide", url: "https://www.getyourguide.com/tokyo-l193/?partner_id=NRWCY1R" },
-      { name: "Klook", url: "https://www.klook.com/en-US/activity/city/tokyo/?aid=128948" },
+      { name: "Klook", url: "https://www.klook.com/en-US/destination/c28-tokyo/1-things-to-do/?aid=128948" },
     ],
   },
   {
@@ -136,7 +136,7 @@ const freakyItems: FreakyItem[] = [
     price: "2,000-4,000 yenes",
     affiliateLinks: [
       { name: "GetYourGuide", url: "https://www.getyourguide.com/tokyo-l193/?partner_id=NRWCY1R" },
-      { name: "Klook", url: "https://www.klook.com/en-US/activity/city/tokyo/?aid=128948" },
+      { name: "Klook", url: "https://www.klook.com/en-US/destination/c28-tokyo/1-things-to-do/?aid=128948" },
     ],
   },
   {
@@ -264,7 +264,7 @@ const freakyItems: FreakyItem[] = [
     price: "5,000-20,000 yenes",
     affiliateLinks: [
       { name: "GetYourGuide", url: "https://www.getyourguide.com/osaka-l1204/?partner_id=NRWCY1R" },
-      { name: "Klook", url: "https://www.klook.com/en-US/activity/city/osaka/?aid=128948" },
+      { name: "Klook", url: "https://www.klook.com/en-US/destination/c29-osaka/1-things-to-do/?aid=128948" },
     ],
   },
   {
@@ -335,7 +335,7 @@ const freakyItems: FreakyItem[] = [
     price: "2,000-4,000 yenes",
     affiliateLinks: [
       { name: "GetYourGuide", url: "https://www.getyourguide.com/tokyo-l193/?partner_id=NRWCY1R" },
-      { name: "Klook", url: "https://www.klook.com/en-US/activity/city/tokyo/?aid=128948" },
+      { name: "Klook", url: "https://www.klook.com/en-US/destination/c28-tokyo/1-things-to-do/?aid=128948" },
     ],
   },
   // Themed Cafés extra
@@ -636,7 +636,7 @@ const freakyItems: FreakyItem[] = [
     price: "Precio de billete normal",
     affiliateLinks: [
       { name: "GetYourGuide", url: "https://www.getyourguide.com/tokyo-l193/?partner_id=NRWCY1R" },
-      { name: "Klook", url: "https://www.klook.com/en-US/activity/city/tokyo/?aid=128948" },
+      { name: "Klook", url: "https://www.klook.com/en-US/destination/c28-tokyo/1-things-to-do/?aid=128948" },
     ],
   },
   {
@@ -648,7 +648,7 @@ const freakyItems: FreakyItem[] = [
     price: "12,000-30,000 yenes",
     affiliateLinks: [
       { name: "GetYourGuide", url: "https://www.getyourguide.com/tokyo-l193/?partner_id=NRWCY1R" },
-      { name: "Klook", url: "https://www.klook.com/en-US/activity/city/tokyo/?aid=128948" },
+      { name: "Klook", url: "https://www.klook.com/en-US/destination/c28-tokyo/1-things-to-do/?aid=128948" },
     ],
   },
   {
@@ -683,7 +683,7 @@ const freakyItems: FreakyItem[] = [
     price: "1,000 yenes (solo con reserva)",
     affiliateLinks: [
       { name: "GetYourGuide", url: "https://www.getyourguide.com/tokyo-l193/?partner_id=NRWCY1R" },
-      { name: "Klook", url: "https://www.klook.com/en-US/activity/city/tokyo/?aid=128948" },
+      { name: "Klook", url: "https://www.klook.com/en-US/destination/c28-tokyo/1-things-to-do/?aid=128948" },
     ],
   },
   {
