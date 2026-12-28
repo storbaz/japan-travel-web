@@ -1121,4 +1121,81 @@ Precios consultados el 24 de diciembre de 2026. Los que están en dólares los h
 Los enlaces de Japan Wireless son de afiliado: si compras desde ellos, ViajApp recibe una comisión y tú pagas lo mismo. Los de Airalo, Ubigi y Holafly no lo son.
     `,
   },
+  {
+    slug: "tax-free-japon-como-funciona",
+    title: "Tax free en Japón en 2027: pagas el impuesto y lo recuperas al salir",
+    description: "Desde noviembre de 2026 las tiendas de Japón ya no descuentan el impuesto en caja. Cómo pedir la devolución en el aeropuerto y los errores que te dejan sin ella.",
+    category: "Ahorro",
+    readTime: "5 min",
+    date: "2026-12-28",
+    tags: ["tax free japón", "devolución de impuestos japón", "compras en japón", "aeropuerto", "ahorrar en japón"],
+    content: `
+Si has leído que en Japón te descuentan el impuesto en la propia tienda, esa información ya no vale. **Desde el 1 de noviembre de 2026 pagas el precio completo y te devuelven el impuesto después de pasar por la aduana del aeropuerto**, al irte del país.
+
+El cambio tiene una consecuencia práctica: si facturas la maleta antes de hacer el trámite, pierdes la devolución.
+
+## Cuánto dinero recuperas
+
+El impuesto al consumo es del 10 %, y del 8 % en la mayoría de alimentos y bebidas sin alcohol. Para tener derecho a la devolución hay que gastar **5.000 yenes o más sin impuestos, en la misma tienda y el mismo día**.
+
+- **Ropa, cosmética o electrónica:** 5.500 yenes con el impuesto incluido. Recuperas 500.
+- **Dulces, té y otros alimentos:** 5.400 yenes con el impuesto incluido. Recuperas 400.
+- **Una compra de 22.000 yenes al 10 %:** recuperas 2.000 yenes, unos 11,60 euros.
+
+La empresa que gestiona la devolución puede descontar una comisión, así que quizá recibas algo menos.
+
+[cta:moneda]
+
+## Qué hacer en la tienda
+
+1. Busca el cartel de **Tax-free**. No todas las tiendas lo ofrecen, ni siquiera dentro de la misma cadena.
+2. Dilo antes de pagar y enseña el **pasaporte original**. Una foto no sirve.
+3. Pagas el precio con impuesto.
+4. Registra cómo quieres cobrar, por ejemplo en tu tarjeta. Suele hacerse con un código QR que te da la tienda.
+5. Guarda el recibo hasta que te llegue el dinero.
+
+Cada persona necesita su propia compra mínima y su pasaporte: no puedes sumar lo que gasta tu pareja.
+
+## Qué hacer en el aeropuerto
+
+**Haz el trámite antes de entregar la maleta**, con todo lo que compraste a mano:
+
+1. Busca las máquinas de devolución de impuestos en la zona de salidas internacionales.
+2. Escanea el pasaporte.
+3. Si sale **verde**, has terminado. Si sale **rojo**, tienes que enseñar las compras en el mostrador de aduanas.
+4. Ahora sí, factura la maleta o llévate las compras contigo.
+
+En Narita, Haneda, Kansai, Chubu, Fukuoka, New Chitose y Naha también puedes hacerlo con el móvil. Necesitas tener preparado Visit Japan Web y conectarte al wifi del aeropuerto destinado a ese trámite, antes del control de seguridad.
+
+El dinero no te lo da la aduana. Te lo envía después la tienda, o la empresa que trabaja con ella, por el método que registraste.
+
+## Cinco errores que te dejan sin devolución
+
+- **Facturar antes de tiempo.** La aerolínea no te devolverá la maleta para hacer el trámite.
+- **Hacer escala dentro de Japón con las compras facturadas.** Si vuelas de Sapporo a Tokio y de ahí a España, el trámite se hace en Tokio. Lleva las compras en la cabina, o recoge la maleta en Tokio antes de seguir.
+- **Comerte parte de la compra.** Los dulces, las bebidas y los cosméticos no se pueden empezar en Japón. Si falta un solo producto, pierdes la devolución de todo lo que había en ese recibo.
+- **Enviar las compras por correo.** Tienen que salir contigo.
+- **Dejar pasar más de 90 días.** Es el plazo desde la compra para hacer el trámite.
+
+Si te apetece probar algo durante el viaje, págalo en un recibo aparte.
+
+## Lo que ha mejorado
+
+- Ya no meten los cosméticos y la comida en una bolsa precintada
+- Puedes sumar ropa y alimentos para llegar a los 5.000 yenes
+- Ha desaparecido el tope de 500.000 yenes que tenían los productos de consumo
+
+## Al volver a España
+
+La devolución japonesa no te libra de la aduana española. Si llegas en avión, puedes traer compras por un valor de **hasta 430 euros por persona**, o 150 euros si tiene menos de 15 años. Si te pasas, hay que declararlo. Si vuelves a otro país, consulta su límite.
+
+## ¿Merece la pena?
+
+Para una compra de 5.500 yenes recuperas menos de 3 euros, y a cambio tienes que llegar antes al aeropuerto. Para una cámara, un reloj o varias compras grandes, sí compensa. Intenta juntarlas en una sola tienda y un mismo día.
+
+Reserva margen el día de la vuelta: la propia aduana avisa de que puede haber colas.
+
+Información comprobada el 28 de diciembre de 2026 en la [aduana de Japón](https://www.customs.go.jp/kaigairyoko/taxrefund.htm), la [Agencia de Turismo de Japón](https://www.mlit.go.jp/kankocho/tax-free/faq.html), la [guía de taxfree.jp](https://taxfree.jp/en/faq/) y la [Agencia Tributaria](https://sede.agenciatributaria.gob.es/Sede/viajeros-trabajadores-desplazados-fronterizos/viajeros/franquicias-tabaco-alcohol-otras-mercancias.html). Los euros están calculados con el cambio del 23 de diciembre.
+    `,
+  },
 ];

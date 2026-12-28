@@ -124,7 +124,7 @@ export default function HechoEnJaponPage() {
 
       <div className="bg-blue-50 rounded-xl p-5 border border-blue-100 mt-6">
         <h3 className="font-bold text-blue-900 mb-2">💡 Tax Free</h3>
-        <p className="text-sm text-blue-800">En Japón puedes comprar libre de impuestos (8-10%) si gastas más de 5000¥ en una tienda con cartel "Tax Free". Lleva el pasaporte y te devuelven el IVA en el mismo establecimiento.</p>
+        <p className="text-sm text-blue-800">Si gastas 5.000 ¥ o más sin impuestos en una tienda con el cartel "Tax-free", puedes recuperar el impuesto (8-10 %). Desde noviembre de 2026 lo pagas en la tienda y te lo devuelven al salir de Japón, después de pasar por la aduana del aeropuerto. <a href="/blog/tax-free-japon-como-funciona" className="underline font-medium">Cómo pedirlo paso a paso</a>.</p>
       </div>
     </div>
   );

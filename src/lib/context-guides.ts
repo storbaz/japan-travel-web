@@ -68,7 +68,7 @@ export const CONTEXT_GUIDES: ContextGuide[] = [
     rules: [
       { title: "Tipos de farmacia", content: "Matsumoto Kiyoshi y Tsuruha Drug son las mas grandes. Suelen tener productos importados.", important: false },
       { title: "Medicinas sin receta", content: "Puedes comprar analgesicos (Loxonin), antidiarreicos, vitaminas, y remedios para el resfriado sin receta.", important: true },
-      { title: "Tax-free", content: "Si gastas mas de 5,000 yen en una farmacia, puedes pedir tax-free mostrando tu pasaporte.", important: false },
+      { title: "Tax-free", content: "Si gastas 5.000 yenes o más sin impuestos, enseña el pasaporte y pide tax-free. Pagas el impuesto y te lo devuelven al salir de Japón. No empieces a usar los productos hasta entonces.", important: false },
       { title: "Idioma", content: "Pocos empleados hablan ingles. Usa la tarjeta de alergias si necesitas medicina.", important: true },
       { title: "Horario", content: "La mayoria cierra a las 22:00. Algunas estan abiertas 24h.", important: false },
     ],

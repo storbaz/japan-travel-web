@@ -106,6 +106,10 @@ const sourceHosts = [
   "www.airalo.com",
   "cellulardata.ubigi.com",
   "esim.holafly.com",
+  "www.customs.go.jp",
+  "www.mlit.go.jp",
+  "taxfree.jp",
+  "sede.agenciatributaria.gob.es",
 ];
 
 function renderInline(text: string): ReactNode[] {
