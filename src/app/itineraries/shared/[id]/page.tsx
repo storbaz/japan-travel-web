@@ -12,7 +12,7 @@ interface Itinerary {
   description: string;
   start_date: string;
   end_date: string;
-  user?: { name: string };
+  users?: { name: string };
   items?: ItineraryItem[];
 }
 
@@ -124,7 +124,7 @@ export default function SharedItineraryPage() {
         <div className="flex flex-wrap items-center gap-4 text-sm text-gray-500">
           <span>📅 {itinerary.start_date} → {itinerary.end_date}</span>
           <span>🕐 {days} dias</span>
-          {itinerary.user && <span>👤 {itinerary.user.name}</span>}
+          {itinerary.users && <span>👤 {itinerary.users.name}</span>}
           {avgRating > 0 && <span>⭐ {avgRating} ({reviewCount})</span>}
         </div>
       </div>

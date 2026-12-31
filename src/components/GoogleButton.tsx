@@ -11,7 +11,13 @@ declare global {
   }
 }
 
-export default function GoogleButton({ onError }: { onError: (message: string) => void }) {
+interface GoogleButtonProps {
+  onError: (message: string) => void;
+  /** Replaces the login, e.g. to confirm the identity before deleting the account. */
+  onCredential?: (credential: string) => Promise<void>;
+}
+
+export default function GoogleButton({ onError, onCredential }: GoogleButtonProps) {
   const { loginWithGoogle } = useAuth();
   const router = useRouter();
   const containerRef = useRef<HTMLDivElement>(null);
@@ -23,8 +29,12 @@ export default function GoogleButton({ onError }: { onError: (message: string) =
       onError("");
       setConnecting(true);
       try {
-        await loginWithGoogle(credential);
-        router.push("/");
+        if (onCredential) {
+          await onCredential(credential);
+        } else {
+          await loginWithGoogle(credential);
+          router.push("/");
+        }
       } catch (err) {
         onError(err instanceof Error ? err.message : "Error con Google");
       } finally {

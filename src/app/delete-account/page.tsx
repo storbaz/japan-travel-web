@@ -1,19 +1,19 @@
 "use client";
 
 import { useState } from "react";
+import Link from "next/link";
 import { useAuth } from "@/contexts/AuthContext";
 import { API_URL } from "@/lib/api";
+import GoogleButton from "@/components/GoogleButton";
 
 export default function DeleteAccountPage() {
-  const { user, token, logout } = useAuth();
-  const [email, setEmail] = useState("");
+  const { user, token, loading: authLoading, logout } = useAuth();
   const [password, setPassword] = useState("");
   const [loading, setLoading] = useState(false);
   const [done, setDone] = useState(false);
   const [error, setError] = useState("");
 
-  const handleDelete = async (e: React.FormEvent) => {
-    e.preventDefault();
+  const deleteAccount = async (proof: { password: string } | { google_id_token: string }) => {
     setLoading(true);
     setError("");
 
@@ -22,14 +22,14 @@ export default function DeleteAccountPage() {
         method: "DELETE",
         headers: {
           "Content-Type": "application/json",
-          ...(token ? { Authorization: `Bearer ${token}` } : {}),
+          Authorization: `Bearer ${token}`,
         },
-        body: JSON.stringify({ email, password }),
+        body: JSON.stringify({ email: user?.email, ...proof }),
       });
 
       if (!res.ok) {
         const data = await res.json().catch(() => ({}));
-        setError(data.detail || "Error al eliminar la cuenta");
+        setError(data.detail === "Invalid password" ? "La contrasena no es correcta" : data.detail || "Error al eliminar la cuenta");
         return;
       }
 
@@ -96,48 +96,58 @@ export default function DeleteAccountPage() {
             </p>
           </div>
 
-          <form onSubmit={handleDelete} className="space-y-4">
-            <div>
-              <label className="block text-sm font-medium text-gray-700 mb-1">
-                Email de tu cuenta
-              </label>
-              <input
-                type="email"
-                required
-                value={email}
-                onChange={(e) => setEmail(e.target.value)}
-                className="w-full px-4 py-2.5 rounded-lg border border-gray-200 focus:border-red-400 focus:ring-2 focus:ring-red-100 outline-none"
-                placeholder="tu@email.com"
-              />
+          {!authLoading && !user && (
+            <div className="bg-amber-50 border border-amber-200 rounded-xl p-5 text-sm text-gray-700">
+              Para eliminar tu cuenta tienes que entrar primero.{" "}
+              <Link href="/login" className="text-red-600 underline">Iniciar sesion</Link>
             </div>
-            <div>
-              <label className="block text-sm font-medium text-gray-700 mb-1">
-                Contrasena
-              </label>
-              <input
-                type="password"
-                required
-                value={password}
-                onChange={(e) => setPassword(e.target.value)}
-                className="w-full px-4 py-2.5 rounded-lg border border-gray-200 focus:border-red-400 focus:ring-2 focus:ring-red-100 outline-none"
-                placeholder="Tu contrasena"
-              />
-            </div>
+          )}
 
-            {error && (
-              <div className="bg-red-50 border border-red-200 rounded-lg p-3 text-sm text-red-700">
-                {error}
+          {user && (
+            <div className="space-y-6">
+              <p className="text-sm text-gray-700">
+                Vas a eliminar la cuenta <strong>{user.email}</strong>.
+              </p>
+
+              {error && (
+                <div role="alert" className="bg-red-50 border border-red-200 rounded-lg p-3 text-sm text-red-700">
+                  {error}
+                </div>
+              )}
+
+              <form onSubmit={(e) => { e.preventDefault(); deleteAccount({ password }); }} className="space-y-4">
+                <div>
+                  <label htmlFor="password" className="block text-sm font-medium text-gray-700 mb-1">
+                    Si entras con contrasena, escribela
+                  </label>
+                  <input
+                    id="password"
+                    type="password"
+                    required
+                    autoComplete="current-password"
+                    value={password}
+                    onChange={(e) => setPassword(e.target.value)}
+                    className="w-full px-4 py-2.5 rounded-lg border border-gray-200 focus:border-red-400 focus:ring-2 focus:ring-red-100 outline-none"
+                    placeholder="Tu contrasena"
+                  />
+                </div>
+                <button
+                  type="submit"
+                  disabled={loading}
+                  className="w-full py-3 bg-red-600 text-white font-bold rounded-lg hover:bg-red-700 transition disabled:opacity-50"
+                >
+                  {loading ? "Eliminando..." : "Eliminar mi cuenta y todos mis datos"}
+                </button>
+              </form>
+
+              <div>
+                <p className="text-sm font-medium text-gray-700 mb-2">
+                  Si entras con Google, elige tu cuenta y se eliminara al momento
+                </p>
+                <GoogleButton onError={setError} onCredential={(credential) => deleteAccount({ google_id_token: credential })} />
               </div>
-            )}
-
-            <button
-              type="submit"
-              disabled={loading}
-              className="w-full py-3 bg-red-600 text-white font-bold rounded-lg hover:bg-red-700 transition disabled:opacity-50"
-            >
-              {loading ? "Eliminando..." : "Eliminar mi cuenta y todos mis datos"}
-            </button>
-          </form>
+            </div>
+          )}
 
           <div className="mt-8 border-t border-gray-100 pt-6">
             <h3 className="font-bold text-gray-900 mb-2">Otros metodos</h3>

@@ -91,7 +91,9 @@ export default function ItinerariesPage() {
       const updated = await apiFetch(`/v1/itineraries/${itin.id}/generate`, { method: "POST" });
       setItineraries(itineraries.map((i) => i.id === itin.id ? { ...i, items: updated.items } : i));
       setExpandedId(itin.id);
-    } catch {}
+    } catch (err) {
+      window.alert(err instanceof Error ? err.message : "No se han podido generar los dias");
+    }
     setGeneratingId(null);
   };
 

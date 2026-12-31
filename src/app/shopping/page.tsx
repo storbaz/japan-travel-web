@@ -52,7 +52,7 @@ interface ShoppingList {
 }
 
 export default function ShoppingPage() {
-  const { user, token } = useAuth();
+  const { user, token, loading: authLoading } = useAuth();
   const [lists, setLists] = useState<ShoppingList[]>([]);
   const [loading, setLoading] = useState(true);
   const [selectedId, setSelectedId] = useState<string | null>(null);
@@ -66,6 +66,7 @@ export default function ShoppingPage() {
   const [error, setError] = useState("");
 
   useEffect(() => {
+    if (authLoading) return;
     if (!token) { window.location.href = "/login"; return; }
     apiFetch("/v1/shopping").then((data) => {
       setLists(data.lists || []);
@@ -74,7 +75,7 @@ export default function ShoppingPage() {
       setError("El servidor está iniciando. Espera 30 segundos e intenta de nuevo.");
       setLoading(false);
     });
-  }, [token]);
+  }, [authLoading, token]);
 
   useEffect(() => {
     if (!selectedId) return;

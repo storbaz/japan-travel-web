@@ -29,6 +29,7 @@ export default function SearchPage() {
   const [results, setResults] = useState<Place[]>([]);
   const [loading, setLoading] = useState(false);
   const [searched, setSearched] = useState(false);
+  const [error, setError] = useState("");
   const inputRef = useRef<HTMLInputElement>(null);
 
   useEffect(() => {
@@ -42,12 +43,16 @@ export default function SearchPage() {
     if (!query.trim()) return;
     setLoading(true);
     setSearched(true);
+    setError("");
     try {
       const res = await fetch(`${API_URL}/v1/places/search?q=${encodeURIComponent(query)}&city=${city}&limit=20`);
       const data = await res.json();
       setResults(data.results || []);
+      if (res.status === 429) setError(data.detail);
+      else if (!res.ok) setError("La busqueda no esta disponible ahora. Prueba mas tarde.");
     } catch {
       setResults([]);
+      setError("Error de conexion. Intentalo de nuevo.");
     } finally {
       setLoading(false);
     }
@@ -185,6 +190,8 @@ export default function SearchPage() {
             </div>
           ))}
         </div>
+      ) : error ? (
+        <div role="alert" className="bg-amber-50 border border-amber-200 rounded-xl p-5 text-center text-gray-700">{error}</div>
       ) : searched ? (
         <div className="text-center py-12 text-gray-500">
           <div className="text-4xl mb-4">🔍</div>
