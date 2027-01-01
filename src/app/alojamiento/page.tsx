@@ -1,25 +1,8 @@
 "use client";
 
 import { useState } from "react";
-import { CONTENT_URL } from "@/lib/api";
-
-interface Airport {
-  name: string;
-  city: string;
-  code: string;
-  distance_to_city: string;
-  transport_to_city: { name: string; duration: string; price: number; covered_by_jrpass: boolean }[];
-  tips: string;
-}
-
-const AIRPORT_COORDS: Record<string, { lat: number; lng: number }> = {
-  NRT: { lat: 35.7647, lng: 140.3864 },
-  HND: { lat: 35.5494, lng: 139.7798 },
-  KIX: { lat: 34.4320, lng: 135.2304 },
-  CTS: { lat: 42.7752, lng: 141.6923 },
-  OKA: { lat: 26.1958, lng: 127.6457 },
-  FUK: { lat: 33.5857, lng: 130.4506 },
-};
+import { airports, type Airport } from "@/lib/airports";
+import { bookingUrl } from "@/lib/booking";
 
 interface HotelResult {
   name: string;
@@ -67,21 +50,12 @@ export default function AlojamientoPage() {
   const [loading, setLoading] = useState(false);
   const [result, setResult] = useState<HotelResult | null>(null);
   const [error, setError] = useState<string | null>(null);
-  const [airports, setAirports] = useState<Airport[]>([]);
 
   const handleSearch = async () => {
     if (!query.trim()) return;
     setLoading(true);
     setError(null);
     setResult(null);
-
-    if (airports.length === 0) {
-      try {
-        const r = await fetch(`${CONTENT_URL}/transport/airports`);
-        const d = await r.json();
-        setAirports(d.airports || []);
-      } catch { /* will use hardcoded list */ }
-    }
 
     const geo = await geocode(query);
     if (!geo) {
@@ -90,18 +64,15 @@ export default function AlojamientoPage() {
       return;
     }
 
-    const airportList = airports.length > 0 ? airports : [];
     const results = await Promise.all(
-      airportList.map(async (apt) => {
-        const coords = AIRPORT_COORDS[apt.code];
-        if (!coords) return null;
-        const route = await osrmDistance(coords.lng, coords.lat, geo.lng, geo.lat);
+      airports.map(async (apt) => {
+        const route = await osrmDistance(apt.lng, apt.lat, geo.lng, geo.lat);
         if (!route) return null;
         return { airport: apt, drivingDistance: route.distance, drivingDuration: route.duration, taxiCost: estimateTaxi(route.distance) };
       })
     );
 
-    const validResults = results.filter((r): r is NonNullable<typeof r> => r !== null).sort((a, b) => a.drivingDistance - b.drivingDistance);
+    const validResults = results.filter((r): r is NonNullable<typeof r> => r !== null).sort((a, b) => a.drivingDistance - b.drivingDistance).slice(0, 2);
 
     if (validResults.length === 0) {
       setError("No pude calcular rutas desde los aeropuertos. Intenta de nuevo.");
@@ -162,12 +133,18 @@ export default function AlojamientoPage() {
 
           <div className="flex items-center gap-2 mb-3">
             <span className="text-2xl">🚕</span>
-            <span className="text-sm text-gray-600">Taxi: <strong className="text-red-600">~{item.taxiCost.toLocaleString()} ¥</strong></span>
-            <span className="text-xs text-gray-400">({(item.drivingDistance / 1000).toFixed(1)} km)</span>
+            {item.drivingDistance > 150000 ? (
+              <span className="text-sm text-gray-600">Queda lejos para un taxi ({Math.round(item.drivingDistance / 1000)} km). Mejor en tren o con un vuelo interior.</span>
+            ) : (
+              <>
+                <span className="text-sm text-gray-600">Taxi: <strong className="text-red-600">unos {item.taxiCost.toLocaleString("es-ES")} ¥</strong></span>
+                <span className="text-xs text-gray-400">({(item.drivingDistance / 1000).toFixed(1)} km, sin recargo nocturno)</span>
+              </>
+            )}
           </div>
 
           <div className="space-y-2">
-            <p className="text-xs font-bold text-gray-700 uppercase">🚃 Transporte público</p>
+            <p className="text-xs font-bold text-gray-700 uppercase">🚃 Transporte público hasta la ciudad</p>
             {item.airport.transport_to_city.map((t, j) => (
               <div key={j} className="flex items-center justify-between bg-gray-50 rounded-lg px-3 py-2">
                 <div className="flex items-center gap-2">
@@ -179,7 +156,7 @@ export default function AlojamientoPage() {
                 </div>
                 <div className="text-right">
                   <span className="text-sm font-bold text-gray-900">{t.duration}</span>
-                  <span className="text-sm text-gray-500 ml-2">{t.price.toLocaleString()}¥</span>
+                  <span className="text-sm text-gray-500 ml-2">{t.price.toLocaleString("es-ES")} ¥</span>
                 </div>
               </div>
             ))}
@@ -191,34 +168,23 @@ export default function AlojamientoPage() {
 
       {result && (
         <div className="bg-gradient-to-r from-blue-50 to-cyan-50 rounded-2xl p-5 border border-blue-100">
-          <h3 className="font-bold text-blue-900 mb-2">📌 Enlaces útiles</h3>
+          <h2 className="font-bold text-blue-900 mb-2">📌 Enlaces útiles</h2>
           <div className="grid grid-cols-1 sm:grid-cols-2 gap-2">
             <a href={`https://www.google.com/maps/dir/?api=1&destination=${result.lat},${result.lng}`} target="_blank" rel="noopener noreferrer" className="bg-white rounded-lg p-3 text-sm text-blue-700 hover:shadow transition block">
               🗺️ Abrir en Google Maps
             </a>
-            <a href={`https://www.booking.com/searchresults.html?ss=${encodeURIComponent(result.name)}&aid=3049503`} target="_blank" rel="noopener noreferrer" className="bg-white rounded-lg p-3 text-sm text-blue-700 hover:shadow transition block">
+            <a href={bookingUrl(result.name)} target="_blank" rel="noopener noreferrer sponsored" className="bg-white rounded-lg p-3 text-sm text-blue-700 hover:shadow transition block">
               🏨 Buscar en Booking.com
             </a>
             <a href="https://www.japan-experience.com/plan-your-trip/airport-transfers" target="_blank" rel="noopener noreferrer" className="bg-white rounded-lg p-3 text-sm text-blue-700 hover:shadow transition block">
               🚌 Reservar airport transfer
             </a>
-            <a href="https://www.japan-wireless.com/?via=antonio" target="_blank" rel="noopener noreferrer" className="bg-white rounded-lg p-3 text-sm text-blue-700 hover:shadow transition block">
+            <a href="https://www.japan-wireless.com/?via=antonio" target="_blank" rel="noopener noreferrer sponsored" className="bg-white rounded-lg p-3 text-sm text-blue-700 hover:shadow transition block">
               📱 eSIM con Japan Wireless
             </a>
           </div>
         </div>
       )}
-
-      <div className="bg-gray-50 rounded-2xl p-5 border border-gray-100 mt-6">
-        <h3 className="font-bold text-gray-900 mb-2">💡 Tips de llegada</h3>
-        <div className="text-xs text-gray-600 space-y-1">
-          <p>🛄 El trámite de inmigración puede tardar 30-90 min en Narita/Haneda</p>
-          <p>📱 Saca el eSIM antes de volar para tener datos al llegar</p>
-          <p>💴 Cambia dinero o saca de cajero 7-Bank en el aeropuerto (mejor tipo de cambio)</p>
-          <p>🚃 Si llegas a Narita con JR Pass, activa el pass y usa Narita Express</p>
-          <p>🌙 Si llegas de noche (22:00-5:00), el tren puede no estar disponible — considera taxi o bus nocturno</p>
-        </div>
-      </div>
     </div>
   );
 }

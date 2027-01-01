@@ -3,8 +3,8 @@ import { API_URL } from "@/lib/api";
 
 export const maxDuration = 60;
 
-const ALLOWED_PATH = /^(events\/festivals|tips\/savings|transport\/(jrpass|connections|airports|car-rental|tips)|budget\/(cities|estimate)|culture\/(phrases|allergies)|restaurants\/(types|guide(\/[a-z-]{1,30})?)|places\/cities|blog\/posts)$/;
-const ALLOWED_PARAMS = ["category", "city", "days", "season", "style"];
+const ALLOWED_PATH = /^(tips\/savings|budget\/(cities|estimate)|culture\/(phrases|allergies)|restaurants\/(types|guide(\/[a-z-]{1,30})?)|places\/cities|blog\/posts)$/;
+const ALLOWED_PARAMS = ["category", "city", "days", "style"];
 const DAY = 86400;
 
 function unavailable(status: number) {

@@ -2,6 +2,7 @@
 
 import { useState } from "react";
 import TiqetsWidget from "@/components/TiqetsWidget";
+import { bookingUrl } from "@/lib/booking";
 
 interface Reservation {
   name: string;
@@ -202,7 +203,7 @@ const reservations: Reservation[] = [
     howFarAhead: "1-4 semanas",
     difficulty: "Media",
     platform: "Booking.com / Web oficial",
-    platformUrl: "https://www.booking.com/searchresults.html?ss=Ryokan+Japon&aid=3049503",
+    platformUrl: bookingUrl("Ryokan Japon"),
     tips: [
       "Los ryokan más famosos se llenan meses antes",
       "Temporada alta (sakura, otoño): reserva 2+ meses antes",
@@ -239,7 +240,7 @@ const reservations: Reservation[] = [
     howFarAhead: "1-2 meses (alojamiento)",
     difficulty: "Media",
     platform: "Booking.com / Web oficial",
-    platformUrl: "https://www.booking.com/searchresults.html?ss=Kumano+Kodo&checkin=2026-01-01&checkout=2026-01-02&aid=3049503",
+    platformUrl: bookingUrl("Kumano Kodo"),
     tips: [
       "Los albergues se llenan en temporada (primavera/otoño)",
       "Reserva alojamiento por tramos",

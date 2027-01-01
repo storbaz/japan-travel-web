@@ -1,5 +1,7 @@
 "use client";
 
+import { bookingUrl } from "@/lib/booking";
+
 interface AffiliateLinksProps {
   query: string;
   city: string;
@@ -96,9 +98,8 @@ function detectCategory(query: string): string {
   return "general";
 }
 
-function getBookingUrl(query: string, city: string): string {
-  const dest = CITY_SLUGS[city] || "Japan";
-  return `https://www.booking.com/searchresults.html?ssne=${encodeURIComponent(dest)}&ssne_untouched=${encodeURIComponent(dest)}&dest_type=city&group_adults=2&no_rooms=1&group_children=0&aid=3049503`;
+function getBookingUrl(city: string): string {
+  return bookingUrl(CITY_SLUGS[city] || "Japan");
 }
 
 function getAmazonUrl(cityName: string): string {
@@ -125,7 +126,7 @@ export default function AffiliateLinks({ query, city, cityName }: AffiliateLinks
 
   const links = {
     hotel: [
-      { ...AFFILIATE.booking, url: getBookingUrl(query, city) },
+      { ...AFFILIATE.booking, url: getBookingUrl(city) },
       { ...AFFILIATE.amazon, url: getAmazonUrl(cityName) },
       { ...AFFILIATE.klook, url: getKlookUrl(query, city) },
     ],
@@ -152,7 +153,7 @@ export default function AffiliateLinks({ query, city, cityName }: AffiliateLinks
     general: [
       { ...AFFILIATE.amazon, url: getAmazonUrl(cityName) },
       { ...AFFILIATE.getyourguide, url: getGetYourGuideUrl(query, city) },
-      { ...AFFILIATE.booking, url: getBookingUrl(query, city) },
+      { ...AFFILIATE.booking, url: getBookingUrl(city) },
     ],
   };
 

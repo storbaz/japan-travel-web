@@ -1,9 +1,9 @@
 import type { Metadata } from "next";
-import ToolExplainer from "@/components/ToolExplainer";
+import ToolGuide from "@/components/ToolGuide";
 
 export const metadata: Metadata = {
-  title: "Gastos compartidos",
-  description: "Calcula y reparte los gastos de tu viaje a Japón con quien viaja contigo, sin discusiones.",
+  title: "Repartir gastos de un viaje en grupo",
+  description: "Apunta quién paga cada cosa durante el viaje a Japón y mira el saldo de cada persona. Con consejos para llevar las cuentas en yenes sin discusiones.",
   alternates: { canonical: "/shared-expenses" },
 };
 
@@ -11,15 +11,61 @@ export default function Layout({ children }: { children: React.ReactNode }) {
   return (
     <>
       {children}
-      <ToolExplainer
-        title="Cómo repartir los gastos del viaje"
-        paragraphs={[
-          "Crea un grupo por viaje e invita a quienes van contigo. Cada vez que alguien pague algo —el hotel, una cena, el JR Pass o un taxi— añade el gasto, indica quién lo pagó y entre quiénes se reparte. La herramienta calcula el saldo de cada persona y propone quién debe pagar a quién para quedar en paz.",
-          "No hace falta dividir todo a partes iguales: puedes asignar un gasto solo a las personas que participaron en esa actividad. Para los gastos en yenes, introducid el importe en yenes y usad el mismo tipo de cambio para todos, así los saldos no se descuadran por redondeos.",
-          "Los grupos se guardan en la nube para que los vean todos los miembros con su cuenta. No se conecta a bancos ni mueve dinero: los pagos se hacen aparte, por Bizum, transferencia o en efectivo. Al terminar el viaje, exportad el resumen y archivad el grupo.",
+      <ToolGuide
+        sections={[
+          {
+            title: "Cómo funciona",
+            list: [
+              "Crea un grupo para el viaje y añade a cada persona por su nombre. No hace falta que tengan cuenta.",
+              "Cuando alguien pague algo, apunta el importe en yenes, quién lo pagó y entre quiénes se reparte.",
+              "Verás el saldo de cada persona: en positivo si le deben dinero y en negativo si debe.",
+            ]
+          },
+          {
+            title: "Un ejemplo con tres personas",
+            paragraphs: ["Ana paga 30.000 yenes de hotel, Luis paga 9.000 de la cena y Marta, 3.000 de taxi. En total son 42.000 yenes, 14.000 por persona."],
+            table: {
+              head: ["Persona", "Ha pagado", "Le toca", "Saldo"],
+              rows: [
+                ["Ana", "30.000 ¥", "14.000 ¥", "+16.000 ¥"],
+                ["Luis", "9.000 ¥", "14.000 ¥", "-5.000 ¥"],
+                ["Marta", "3.000 ¥", "14.000 ¥", "-11.000 ¥"],
+              ]
+            },
+          },
+          {
+            title: "Cómo se arregla el ejemplo",
+            paragraphs: ["Luis da 5.000 yenes a Ana y Marta le da 11.000. Con dos pagos queda todo saldado, en vez de ir devolviendo cada gasto por separado."],
+          },
+          {
+            title: "Lo que conviene hablar antes de salir",
+            list: [
+              "Qué va a medias y qué no: hotel y taxis suelen compartirse; compras y caprichos, no.",
+              "Si alguien no bebe o come mucho menos, apunta ese gasto solo entre quienes corresponda.",
+              "Apunta los gastos en yenes y haced el cambio a vuestra moneda una sola vez, al final y con el mismo tipo para todo el grupo.",
+              "Los hoteles reservados meses antes también cuentan: apúntalos el primer día.",
+            ]
+          },
+          {
+            title: "Dividir la cuenta en Japón",
+            paragraphs: ["En muchos restaurantes se paga en la caja de la salida, no en la mesa, y los locales pequeños prefieren una sola cuenta. Para pedir pagar por separado se dice «betsu betsu de onegai shimasu». Si no es posible, que pague una persona y apuntadlo aquí."],
+          }
+        ]}
+        faqs={[
+          {
+            q: "¿La herramienta mueve dinero?",
+            a: "No. Solo lleva las cuentas. Los pagos los hacéis aparte, como queráis.",
+          },
+          {
+            q: "¿Por qué hace falta una cuenta?",
+            a: "Para guardar el grupo y que lo encuentres igual si cambias de móvil o de ordenador.",
+          },
+          {
+            q: "¿Puedo borrar un gasto mal apuntado?",
+            a: "Sí. Ábrelo en el grupo, bórralo y vuelve a apuntarlo; el saldo se recalcula.",
+          }
         ]}
       />
     </>
   );
 }
-

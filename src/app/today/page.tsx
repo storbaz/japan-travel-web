@@ -1,18 +1,8 @@
 "use client";
 
 import { useState, useEffect, useMemo } from "react";
-import { API_URL, CONTENT_URL } from "@/lib/api";
-
-interface Festival {
-  name: string;
-  name_jp: string;
-  season: string;
-  months: string[];
-  description: string;
-  best_cities: string | string[];
-  dates_2026: string;
-  tips: string[];
-}
+import { API_URL } from "@/lib/api";
+import { festivals } from "@/lib/festivals";
 
 interface WalletItem {
   id: string;
@@ -138,7 +128,6 @@ const WEATHER_SUGGESTIONS: Record<string, { icon: string; title: string; descrip
 };
 
 export default function TodayPage() {
-  const [festivals, setFestivals] = useState<Festival[]>([]);
   const [wallet, setWallet] = useState<WalletItem[]>([]);
   const [city, setCity] = useState("Tu ubicación");
   const [mounted, setMounted] = useState(false);
@@ -187,11 +176,6 @@ export default function TodayPage() {
       setCity(localStorage.getItem("viajapp_city") || "Tu ubicación");
     }
 
-    fetch(`${CONTENT_URL}/events/festivals`)
-      .then((r) => r.json())
-      .then((d) => setFestivals(d.festivals || []))
-      .catch(() => {});
-
     const timer = setInterval(() => setNow(new Date()), 60000);
     return () => clearInterval(timer);
   }, []);
@@ -207,7 +191,7 @@ export default function TodayPage() {
   const activeFestivals = useMemo(() => {
     const month = now.toLocaleString("es-ES", { month: "long" }).toLowerCase();
     return festivals.filter((f) => f.months.some((m) => m.toLowerCase().includes(month)));
-  }, [festivals]);
+  }, [now]);
 
   const upcomingWallet = useMemo(() => {
     return wallet
@@ -224,18 +208,19 @@ export default function TodayPage() {
   };
 
   const getWeatherTip = () => {
-    const h = currentHour;
-    if (h >= 6 && h < 10) return WEATHER_TIPS.ideal;
-    if (h >= 10 && h < 16) return WEATHER_TIPS.caluroso;
-    if (h >= 16 && h < 20) return WEATHER_TIPS.ideal;
-    return WEATHER_TIPS.frio;
+    const month = now.getMonth();
+    if (weather?.main === "Snow") return WEATHER_TIPS.nieve;
+    if (weather?.main === "Rain" || weather?.main === "Drizzle") return WEATHER_TIPS.lluvia;
+    if (weather ? weather.temp >= 27 : month >= 5 && month <= 8) return WEATHER_TIPS.caluroso;
+    if (weather ? weather.temp <= 10 : month === 11 || month <= 1) return WEATHER_TIPS.frio;
+    return WEATHER_TIPS.ideal;
   };
 
   if (!mounted) {
     return (
       <div className="max-w-5xl mx-auto px-4 py-12">
         <h1 className="text-4xl font-bold text-gray-900 mb-4">📱 Hoy en Japón</h1>
-        <p className="text-gray-500">Cargando...</p>
+        <p className="text-gray-500">Una frase útil, ideas según la hora y el tiempo, y los festivales de este mes.</p>
       </div>
     );
   }
@@ -346,12 +331,12 @@ export default function TodayPage() {
         {/* Active festivals */}
         {activeFestivals.length > 0 && (
           <div className="bg-gradient-to-r from-pink-50 to-orange-50 rounded-2xl p-5 border border-pink-100">
-            <h2 className="font-bold text-gray-900 mb-3">⛩️ Festivales activos</h2>
+            <h2 className="font-bold text-gray-900 mb-3">⛩️ Festivales de este mes</h2>
             <div className="space-y-2">
               {activeFestivals.slice(0, 3).map((f, i) => (
                 <div key={i} className="bg-white rounded-lg p-3">
                   <div className="font-medium text-gray-900 text-sm">{f.name}</div>
-                  <div className="text-xs text-gray-500">{f.dates_2026}</div>
+                  <div className="text-xs text-gray-500">{f.dates}</div>
                 </div>
               ))}
             </div>

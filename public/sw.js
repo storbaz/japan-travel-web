@@ -1,4 +1,4 @@
-const CACHE_NAME = "japan-travel-v10";
+const CACHE_NAME = "japan-travel-v11";
 const API_CACHE = "japan-travel-api-v2";
 const MAPS_CACHE = "japan-travel-maps-v1";
 

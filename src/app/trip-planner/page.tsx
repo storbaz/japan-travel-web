@@ -4,6 +4,7 @@ import { useState, useRef, useMemo, useEffect, useCallback } from "react";
 import dynamic from "next/dynamic";
 import { API_URL } from "@/lib/api";
 import { POICategory } from "@/lib/survival-kit-types";
+import { bookingUrl } from "@/lib/booking";
 
 const TripMap = dynamic(() => import("./TripMap"), { ssr: false });
 
@@ -52,7 +53,7 @@ const interests = [
 
 const budgetLevels = [
   { id: "budget", label: "Low Budget", desc: "Hostales, konbini, transporte público", price: "~80€/día", icon: "💰" },
-  { id: "mid", label: "Comfort", desc: "Hoteles 3★, restaurantes mixtos, JR Pass", price: "~160€/día", icon: "💎" },
+  { id: "mid", label: "Comfort", desc: "Hoteles 3★, restaurantes mixtos, trenes rápidos", price: "~160€/día", icon: "💎" },
   { id: "high", label: "Premium", desc: "Ryokan, wagyu, JR Green Car, spas", price: "~350€/día", icon: "👑" },
 ];
 
@@ -756,7 +757,7 @@ function getItinerary(days: number, selectedInterests: InterestId[], budget: str
     } else if (budget === "high") {
       const premiumAdditions: Record<string, (string | DayActivity)[]> = {
         "Kioto": [
-          { name: "Ryokan premium (noche)", cost: "high", link: `https://www.booking.com/searchresults.html?ss=Kyoto&aid=3049503`, linkLabel: "Reservar en Booking", provider: "booking" },
+          { name: "Ryokan premium (noche)", cost: "high", link: bookingUrl("Kyoto"), linkLabel: "Reservar en Booking", provider: "booking" },
         ],
         "Tokio": [
           { name: "Wagyu omakase", cost: "high", link: `${GM}Wagyu+Restaurant+Tokyo`, linkLabel: "Google Maps", provider: "maps" },
@@ -874,10 +875,10 @@ export default function TripPlannerPage() {
     <div className="max-w-6xl mx-auto px-4 py-12">
       <div className="text-center mb-12">
         <h1 className="text-4xl font-bold text-gray-900 mb-4">
-          🗾 Generador de Viaje
+          🗾 Planificador de viaje a Japón
         </h1>
         <p className="text-xl text-gray-600 max-w-2xl mx-auto">
-          Selecciona días, intereses y presupuesto. Recibe un itinerario personalizado con precios reales, enlaces para reservar y alternativas para cada nivel.
+          Selecciona días, intereses y presupuesto. Recibe un itinerario personalizado con precios orientativos, enlaces para reservar y alternativas para cada nivel.
         </p>
       </div>
 
@@ -1136,10 +1137,8 @@ export default function TripPlannerPage() {
               </div>
               <div className="bg-white rounded-lg p-4">
                 <div className="text-2xl mb-1">🚄</div>
-                <div className="font-bold">JR Pass {days <= 7 ? "7d" : days <= 14 ? "14d" : "Sin pass"}</div>
-                <div className="text-sm text-gray-500">
-                  {days <= 7 ? "~290€, solo si haces varios trayectos largos" : days <= 14 ? "~460€, solo si haces varios trayectos largos" : "Compra billetes sueltos"}
-                </div>
+                <div className="font-bold">Trenes</div>
+                <div className="text-sm text-gray-500">Suma los billetes sueltos antes de comprar el JR Pass: en la ruta Tokio-Kioto-Osaka no compensa</div>
               </div>
             </div>
           </div>

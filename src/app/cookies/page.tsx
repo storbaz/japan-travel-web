@@ -66,7 +66,8 @@ export default function CookiesPage() {
           <h2 className="text-xl font-bold text-gray-900 mb-2">5. Cookies de afiliados</h2>
           <p>
             Cuando pulsas un enlace de afiliado (Booking, GetYourGuide, DiscoverCars, Tiqets o
-            Amazon), el comercio puede instalar una cookie para atribuir la compra. Esa cookie la
+            Amazon), el comercio puede instalar una cookie para atribuir la compra. En el caso de Booking, el enlace pasa antes por la red de afiliados CJ,
+            que también puede instalar la suya. Esa cookie la
             gestiona el comercio y se rige por su propia política de cookies. Si aceptas las cookies,
             GetYourGuide guarda además un identificador al entrar en ViajApp para atribuir las reservas.
           </p>

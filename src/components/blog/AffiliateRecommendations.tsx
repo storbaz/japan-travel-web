@@ -1,3 +1,5 @@
+import { bookingUrl } from "@/lib/booking";
+
 const AMAZON_ES_TAG = "viajapp-21";
 
 const amazonUrl = (query: string) =>
@@ -107,7 +109,7 @@ export default function AffiliateRecommendations({ category }: Props) {
       </div>
 
       <div className="grid grid-cols-1 sm:grid-cols-3 gap-3">
-        <a href="https://www.booking.com/searchresults.html?ss=Japan&aid=3049503" target="_blank" rel="noopener noreferrer sponsored" className="flex items-center gap-2 bg-blue-600 hover:bg-blue-700 text-white px-4 py-3 rounded-lg text-sm font-medium transition">
+        <a href={bookingUrl("Japan")} target="_blank" rel="noopener noreferrer sponsored" className="flex items-center gap-2 bg-blue-600 hover:bg-blue-700 text-white px-4 py-3 rounded-lg text-sm font-medium transition">
           <span className="text-lg">🏨</span>
           <div>
             <div>Hoteles en Japón</div>

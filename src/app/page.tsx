@@ -5,6 +5,7 @@ import Link from "next/link";
 import { useExchangeRate } from "@/hooks/useExchangeRate";
 import { CONTENT_URL } from "@/lib/api";
 import SeoContent from "@/components/SeoContent";
+import { bookingUrl } from "@/lib/booking";
 
 interface SectionCard {
   title: string;
@@ -119,7 +120,7 @@ export default function Home() {
       />
 
       <div className="mt-12 grid grid-cols-1 md:grid-cols-3 gap-4">
-        <a href="https://www.booking.com/searchresults.html?ss=Japan&aid=3049503" target="_blank" rel="noopener noreferrer" className="bg-white rounded-xl border border-gray-100 p-5 hover:shadow-md transition-all text-center">
+        <a href={bookingUrl("Japan")} target="_blank" rel="noopener noreferrer sponsored" className="bg-white rounded-xl border border-gray-100 p-5 hover:shadow-md transition-all text-center">
           <div className="text-2xl mb-2">🏨</div>
           <div className="font-bold text-gray-900">Hoteles en Japon</div>
           <div className="text-sm text-gray-600 mt-1">Los mejores precios en Booking.com</div>

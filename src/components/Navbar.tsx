@@ -185,7 +185,7 @@ export default function Navbar() {
             ) : (
               <div className="flex items-center gap-3 ml-2 border-l border-white/30 pl-3">
                 <Link href="/login" className={`${ornaments.hover} transition`}>Entrar</Link>
-                <Link href="/register" className="bg-white px-3 py-1 rounded-lg hover:bg-white/90 transition font-medium" style={{ color: navbarFrom }}>
+                <Link href="/register" className="bg-white dark:bg-white! px-3 py-1 rounded-lg hover:bg-white/90 transition font-medium" style={{ color: navbarFrom }}>
                   Registrarse
                 </Link>
               </div>
@@ -246,7 +246,7 @@ export default function Navbar() {
               ) : (
                 <>
                   <Link href="/login" onClick={() => setMobileOpen(false)} className="block px-3 py-2 rounded-lg hover:bg-white/10 transition">Entrar</Link>
-                  <Link href="/register" onClick={() => setMobileOpen(false)} className="block px-3 py-2 rounded-lg bg-white text-center font-medium" style={{ color: navbarFrom }}>Registrarse</Link>
+                  <Link href="/register" onClick={() => setMobileOpen(false)} className="block px-3 py-2 rounded-lg bg-white dark:bg-white! text-center font-medium" style={{ color: navbarFrom }}>Registrarse</Link>
                 </>
               )}
             </div>

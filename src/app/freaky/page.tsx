@@ -3,6 +3,7 @@
 import { useState } from "react";
 import Link from "next/link";
 import { useExchangeRate, formatPriceWithEur } from "@/hooks/useExchangeRate";
+import { bookingUrl } from "@/lib/booking";
 
 interface FreakyItem {
   id: string;
@@ -183,7 +184,7 @@ const freakyItems: FreakyItem[] = [
     location: "Múltiples ubicaciones",
     price: "4,000-6,000 yenes/noche",
     affiliateLinks: [
-      { name: "Booking.com", url: "https://www.booking.com/searchresults.html?ss=nine+hours+tokyo&aid=3049503" },
+      { name: "Booking.com", url: bookingUrl("nine hours tokyo") },
       { name: "Agoda", url: "https://www.agoda.com/search?city=14562" },
     ],
   },
@@ -195,7 +196,7 @@ const freakyItems: FreakyItem[] = [
     location: "Tokio, Osaka",
     price: "6,000-10,000 yenes/noche",
     affiliateLinks: [
-      { name: "Booking.com", url: "https://www.booking.com/searchresults.html?ss=first+cabin+japan&aid=3049503" },
+      { name: "Booking.com", url: bookingUrl("first cabin japan") },
     ],
   },
   {
@@ -427,7 +428,7 @@ const freakyItems: FreakyItem[] = [
     location: "Ikebukuro, Shinjuku, Osaka",
     price: "5,000-8,000 yenes",
     affiliateLinks: [
-      { name: "Booking.com", url: "https://www.booking.com/searchresults.html?ss=book+and+bed+japan&aid=3049503" },
+      { name: "Booking.com", url: bookingUrl("book and bed japan") },
     ],
   },
   {
@@ -438,7 +439,7 @@ const freakyItems: FreakyItem[] = [
     location: "Kyoto",
     price: "5,000-8,000 yenes",
     affiliateLinks: [
-      { name: "Booking.com", url: "https://www.booking.com/searchresults.html?ss=the+millennials+kyoto&aid=3049503" },
+      { name: "Booking.com", url: bookingUrl("the millennials kyoto") },
     ],
   },
   // Kawaii extra

@@ -1,19 +1,7 @@
 "use client";
 
 import { useState, useEffect, useCallback } from "react";
-import { CONTENT_URL } from "@/lib/api";
-import { SkeletonCards } from "@/components/Skeleton";
-
-interface Festival {
-  name: string;
-  name_jp: string;
-  season: string;
-  months: string[];
-  description: string;
-  best_cities: string | string[];
-  dates_2026: string;
-  tips: string[];
-}
+import { festivals as allFestivals, type Festival } from "@/lib/festivals";
 
 const seasonColors: Record<string, string> = {
   primavera: "bg-pink-100 border-pink-200",
@@ -42,7 +30,7 @@ const cityCoords: Record<string, { lat: number; lon: number }> = {
   yokohama: { lat: 35.4437, lon: 139.638 },
 };
 
-function getNotifPrefs(): Record<string, boolean> {
+function getSaved(): Record<string, boolean> {
   if (typeof window === "undefined") return {};
   try {
     return JSON.parse(localStorage.getItem("viajapp_event_notifs") || "{}");
@@ -51,7 +39,7 @@ function getNotifPrefs(): Record<string, boolean> {
   }
 }
 
-function saveNotifPrefs(prefs: Record<string, boolean>) {
+function storeSaved(prefs: Record<string, boolean>) {
   localStorage.setItem("viajapp_event_notifs", JSON.stringify(prefs));
 }
 
@@ -83,30 +71,19 @@ const cityNames: Record<string, string> = {
 };
 
 export default function EventsPage() {
-  const [festivals, setFestivals] = useState<Festival[]>([]);
   const [filter, setFilter] = useState("todos");
-  const [loading, setLoading] = useState(true);
   const [userCity, setUserCity] = useState<string | null>(null);
   const [geoLoading, setGeoLoading] = useState(false);
-  const [notifPrefs, setNotifPrefs] = useState<Record<string, boolean>>({});
+  const [saved, setSaved] = useState<Record<string, boolean>>({});
   const [locationError, setLocationError] = useState<string | null>(null);
   const [mounted, setMounted] = useState(false);
 
   useEffect(() => {
     setMounted(true);
-    setNotifPrefs(getNotifPrefs());
+    setSaved(getSaved());
   }, []);
 
-  useEffect(() => {
-    const url = filter === "todos" ? `${CONTENT_URL}/events/festivals` : `${CONTENT_URL}/events/festivals?season=${filter}`;
-    fetch(url)
-      .then((res) => res.json())
-      .then((data) => {
-        setFestivals(data.festivals || []);
-        setLoading(false);
-      })
-      .catch(() => setLoading(false));
-  }, [filter]);
+  const festivals = filter === "todos" ? allFestivals : allFestivals.filter((f) => f.season === filter);
 
   const detectCity = useCallback(() => {
     if (!navigator.geolocation) {
@@ -130,21 +107,13 @@ export default function EventsPage() {
     );
   }, []);
 
-  const toggleNotif = (festivalName: string) => {
-    const updated = { ...notifPrefs, [festivalName]: !notifPrefs[festivalName] };
-    setNotifPrefs(updated);
-    saveNotifPrefs(updated);
-    if (updated[festivalName] && "Notification" in window && Notification.permission === "default") {
-      Notification.requestPermission();
-    }
+  const toggleSaved = (festivalName: string) => {
+    const updated = { ...saved, [festivalName]: !saved[festivalName] };
+    setSaved(updated);
+    storeSaved(updated);
   };
 
-  const nearbyEvents = userCity
-    ? festivals.filter((f) => {
-        const cities = Array.isArray(f.best_cities) ? f.best_cities : [f.best_cities];
-        return cities.some((c) => c.toLowerCase().includes(userCity.toLowerCase()));
-      })
-    : [];
+  const nearbyEvents = userCity ? allFestivals.filter((f) => f.cities.includes(cityNames[userCity])) : [];
 
   const isFestivalActive = (festival: Festival) => {
     const currentMonth = new Date().toLocaleString("es-ES", { month: "long" }).toLowerCase();
@@ -153,8 +122,8 @@ export default function EventsPage() {
 
   return (
     <div className="max-w-5xl mx-auto px-4 py-12">
-      <h1 className="text-4xl font-bold text-gray-900 mb-2">⛩️ Eventos y Festivales</h1>
-      <p className="text-gray-600 mb-8">Descubre que pasa en Japon durante tu visita</p>
+      <h1 className="text-4xl font-bold text-gray-900 mb-2">⛩️ Festivales de Japón</h1>
+      <p className="text-gray-600 mb-8">Fechas, ciudades y consejos de las fiestas y temporadas más conocidas, al día para 2027.</p>
 
       {mounted && (
         <div className="bg-gradient-to-r from-purple-50 to-pink-50 rounded-2xl p-6 mb-8 border border-purple-100">
@@ -178,22 +147,22 @@ export default function EventsPage() {
                       <span className="text-lg">{seasonEmojis[f.season]}</span>
                       <div className="flex-1 min-w-0">
                         <div className="font-medium text-gray-900 text-sm truncate">{f.name}</div>
-                        <div className="text-xs text-gray-500">{f.dates_2026}</div>
+                        <div className="text-xs text-gray-500">{f.dates}</div>
                       </div>
-                      <button onClick={() => toggleNotif(f.name)}
-                        className={`text-xs px-3 py-1 rounded-full font-medium transition ${notifPrefs[f.name] ? "bg-green-100 text-green-700" : "bg-gray-100 text-gray-500 hover:bg-gray-200"}`}>
-                        {notifPrefs[f.name] ? "🔔 Activo" : "🔕 Notificar"}
+                      <button onClick={() => toggleSaved(f.name)}
+                        className={`text-xs px-3 py-1 rounded-full font-medium transition ${saved[f.name] ? "bg-green-100 text-green-700" : "bg-gray-100 text-gray-500 hover:bg-gray-200"}`}>
+                        {saved[f.name] ? "⭐ Guardado" : "☆ Guardar"}
                       </button>
                     </div>
                   ))}
                 </div>
               ) : (
-                <p className="text-sm text-gray-500">No hay eventos programados en {cityNames[userCity]} este momento.</p>
+                <p className="text-sm text-gray-500">No tenemos ningún festival de {cityNames[userCity]} en la lista.</p>
               )}
             </div>
           )}
           {!userCity && !locationError && !geoLoading && (
-            <p className="text-sm text-gray-500">Haz clic en "Detectar mi ubicación" para ver eventos cercanos con notificaciones.</p>
+            <p className="text-sm text-gray-500">Si ya estás en Japón, mira qué festivales tienen lugar en tu ciudad.</p>
           )}
         </div>
       )}
@@ -206,32 +175,28 @@ export default function EventsPage() {
         ))}
       </div>
 
-      {loading ? (
-        <SkeletonCards count={4} />
-      ) : (
-        <div className="space-y-6">
+      <div className="space-y-6">
           {festivals.map((festival, i) => {
-            const active = isFestivalActive(festival);
-            const cities = Array.isArray(festival.best_cities) ? festival.best_cities : [festival.best_cities];
-            const isNearby = userCity && cities.some((c) => c.toLowerCase().includes(userCity.toLowerCase()));
+            const active = mounted && isFestivalActive(festival);
+            const isNearby = userCity && festival.cities.includes(cityNames[userCity]);
 
             return (
               <div key={i} className={`rounded-xl border-2 p-6 transition ${seasonColors[festival.season] || "bg-white border-gray-200"} ${active ? "ring-2 ring-green-400" : ""}`}>
-                <div className="flex items-start justify-between mb-3">
+                <div className="flex flex-wrap items-start justify-between gap-3 mb-3">
                   <div className="flex-1">
                     <div className="flex items-center gap-2">
                       <h2 className="text-xl font-bold text-gray-900">{seasonEmojis[festival.season]} {festival.name}</h2>
-                      {active && <span className="text-xs bg-green-500 text-white px-2 py-0.5 rounded-full font-medium">AHORA</span>}
+                      {active && <span className="text-xs bg-green-500 text-white px-2 py-0.5 rounded-full font-medium">ESTE MES</span>}
                       {isNearby && <span className="text-xs bg-purple-500 text-white px-2 py-0.5 rounded-full font-medium">📍 CERCA</span>}
                     </div>
-                    <div className="text-gray-600">{festival.name_jp}</div>
+                    <div className="text-gray-600">{festival.japanese}</div>
                   </div>
-                  <div className="flex items-center gap-2 flex-shrink-0">
-                    <span className="text-sm bg-white/70 rounded-full px-3 py-1">{festival.dates_2026}</span>
+                  <div className="flex flex-wrap items-center gap-2">
+                    <span className="text-sm bg-white/70 rounded-full px-3 py-1">{festival.dates}</span>
                     {mounted && (
-                      <button onClick={() => toggleNotif(festival.name)}
-                        className={`text-xs px-3 py-1 rounded-full font-medium transition ${notifPrefs[festival.name] ? "bg-green-100 text-green-700 border border-green-200" : "bg-gray-100 text-gray-500 hover:bg-gray-200 border border-gray-200"}`}>
-                        {notifPrefs[festival.name] ? "🔔" : "🔕"}
+                      <button onClick={() => toggleSaved(festival.name)}
+                        className={`text-xs px-3 py-1 rounded-full font-medium transition ${saved[festival.name] ? "bg-green-100 text-green-700 border border-green-200" : "bg-gray-100 text-gray-500 hover:bg-gray-200 border border-gray-200"}`}>
+                        {saved[festival.name] ? "⭐ Guardado" : "☆ Guardar"}
                       </button>
                     )}
                   </div>
@@ -239,9 +204,9 @@ export default function EventsPage() {
                 <p className="text-gray-700 mb-4">{festival.description}</p>
                 <div className="mb-3">
                   <span className="text-sm font-medium text-gray-600">Mejores ciudades: </span>
-                  <span className="text-sm text-gray-800">{Array.isArray(festival.best_cities) ? festival.best_cities.join(", ") : festival.best_cities}</span>
+                  <span className="text-sm text-gray-800">{festival.cities.join(", ")}</span>
                 </div>
-                <div className="bg-white/50 rounded-lg p-3">
+                <div className="bg-white/50 dark:bg-black/20 rounded-lg p-3">
                   <div className="text-sm font-medium text-gray-600 mb-1">Consejos:</div>
                   <ul className="text-sm text-gray-700 space-y-1">
                     {festival.tips.map((tip, j) => <li key={j}>• {tip}</li>)}
@@ -250,8 +215,7 @@ export default function EventsPage() {
               </div>
             );
           })}
-        </div>
-      )}
+      </div>
     </div>
   );
 }

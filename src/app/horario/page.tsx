@@ -40,12 +40,10 @@ function formatDate(tz: string): string {
   return new Date().toLocaleDateString("es-ES", { timeZone: tz, weekday: "long", day: "numeric", month: "long" });
 }
 
-function getTzAbbr(tz: string): string {
-  try {
-    return new Intl.DateTimeFormat("es-ES", { timeZone: tz, timeZoneName: "short" }).formatToParts(new Date()).find(p => p.type === "timeZoneName")?.value || tz;
-  } catch {
-    return tz;
-  }
+function getMinutes(tz: string): number {
+  const parts = new Intl.DateTimeFormat("en-GB", { timeZone: tz, hour: "2-digit", minute: "2-digit", hourCycle: "h23" }).formatToParts(new Date());
+  const value = (type: string) => Number(parts.find((p) => p.type === type)?.value);
+  return value("hour") * 60 + value("minute");
 }
 
 type Advice = { msg: string; color: string };
@@ -69,16 +67,23 @@ export default function HorarioPage() {
   const [alarmId, setAlarmId] = useState<number | null>(null);
 
   useEffect(() => {
-    const id = window.setInterval(() => setNow(Date.now()), 1000);
-    return () => clearInterval(id);
+    const tick = () => setNow(Date.now());
+    const first = window.setTimeout(tick, 0);
+    const id = window.setInterval(tick, 1000);
+    return () => {
+      window.clearTimeout(first);
+      window.clearInterval(id);
+    };
   }, []);
 
   const country = countries.find((c) => c.id === selectedCountry) || countries[0];
-  const jpAbbr = getTzAbbr("Asia/Tokyo");
-  const countryAbbr = getTzAbbr(country.tz);
-  const jpHour = parseInt(new Date().toLocaleString("es-ES", { timeZone: "Asia/Tokyo", hour: "numeric", hour12: false }));
-  const lcHour = parseInt(new Date().toLocaleString("es-ES", { timeZone: country.tz, hour: "numeric", hour12: false }));
-  const advice = getCallAdvice(country.name, lcHour);
+  const ready = now > 0;
+  const countryMinutes = getMinutes(country.tz);
+  const ahead = (getMinutes("Asia/Tokyo") - countryMinutes + 1440) % 1440;
+  const behind = ahead > 720 + 180;
+  const gap = behind ? 1440 - ahead : ahead;
+  const gapText = `${Math.floor(gap / 60)} h${gap % 60 ? ` ${gap % 60} min` : ""}`;
+  const advice = getCallAdvice(country.name, Math.floor(countryMinutes / 60));
 
   const setAlarm = () => {
     if (alarmId !== null) window.clearInterval(alarmId);
@@ -115,35 +120,40 @@ export default function HorarioPage() {
   return (
     <div className="max-w-3xl mx-auto px-4 py-12">
       <h1 className="text-4xl font-bold text-gray-900 mb-2">🕐 Diferencia horaria</h1>
-      <p className="text-gray-600 mb-8">Compara la hora de Japón con cualquier país del mundo.</p>
+      <p className="text-gray-600 mb-8">La hora de Japón frente a la de tu país, en directo.</p>
 
       <div className="grid md:grid-cols-2 gap-6 mb-6">
         <div className="bg-white rounded-2xl shadow-sm border border-gray-100 p-6 text-center">
           <div className="text-5xl mb-2">🇯🇵</div>
-          <div className="text-4xl font-bold text-gray-900 font-mono">{formatTime("Asia/Tokyo")}</div>
-          <div className="text-gray-500 mt-1 capitalize">{formatDate("Asia/Tokyo")}</div>
-          <div className="text-sm text-gray-400 mt-1">Japón (JST, {jpAbbr})</div>
+          <div className="text-4xl font-bold text-gray-900 font-mono">{ready ? formatTime("Asia/Tokyo") : "--:--:--"}</div>
+          <div className="text-gray-500 mt-1 capitalize">{ready && formatDate("Asia/Tokyo")}</div>
+          <div className="text-sm text-gray-400 mt-1">Japón</div>
         </div>
         <div className="bg-white rounded-2xl shadow-sm border border-gray-100 p-6 text-center">
           <div className="text-5xl mb-2">{country.flag}</div>
-          <div className="text-4xl font-bold text-gray-900 font-mono">{formatTime(country.tz)}</div>
-          <div className="text-gray-500 mt-1 capitalize">{formatDate(country.tz)}</div>
-          <div className="text-sm text-gray-400 mt-1">{country.name} ({countryAbbr})</div>
+          <div className="text-4xl font-bold text-gray-900 font-mono">{ready ? formatTime(country.tz) : "--:--:--"}</div>
+          <div className="text-gray-500 mt-1 capitalize">{ready && formatDate(country.tz)}</div>
+          <div className="text-sm text-gray-400 mt-1">{country.name}</div>
         </div>
       </div>
 
       <div className="mb-6">
-        <label className="block text-sm font-medium text-gray-600 mb-2">Selecciona un país para comparar:</label>
-        <select value={selectedCountry} onChange={(e) => setSelectedCountry(e.target.value)} className="w-full sm:w-auto px-4 py-3 border border-gray-300 rounded-xl text-sm font-medium bg-white shadow-sm">
+        <label htmlFor="pais" className="block text-sm font-medium text-gray-600 mb-2">Selecciona un país para comparar:</label>
+        <select id="pais" value={selectedCountry} onChange={(e) => setSelectedCountry(e.target.value)} className="w-full sm:w-auto px-4 py-3 border border-gray-300 rounded-xl text-sm font-medium bg-white shadow-sm">
           {countries.map((c) => (
             <option key={c.id} value={c.id}>{c.flag} {c.name}</option>
           ))}
         </select>
       </div>
 
-      <div className={`rounded-2xl p-5 mb-6 font-bold text-center text-lg ${advice.color}`}>
-        {advice.msg}
-      </div>
+      {ready && (
+        <div className={`rounded-2xl p-5 mb-6 font-bold text-center text-lg ${advice.color}`}>
+          {advice.msg}
+          <div className="text-sm font-normal mt-1">
+            {gap === 0 ? `Japón y ${country.name} tienen la misma hora` : `Japón va ${gapText} ${behind ? "por detrás de" : "por delante de"} ${country.name}`}
+          </div>
+        </div>
+      )}
 
       <div className="bg-white rounded-2xl shadow-sm border border-gray-100 p-6 mb-6">
         <h2 className="text-lg font-bold text-gray-900 mb-2">⏰ Recordatorio para llamar</h2>
@@ -163,15 +173,6 @@ export default function HorarioPage() {
           )}
         </div>
         {alarmMsg && <div className="text-sm font-medium text-gray-700">{alarmMsg}</div>}
-      </div>
-
-      <div className="bg-blue-50 rounded-xl p-5 border border-blue-100">
-        <h3 className="font-bold text-blue-900 mb-2">💡 Tips de horario</h3>
-        <ul className="space-y-2 text-sm text-blue-800">
-          <li>• <strong>Horario laboral Japón:</strong> 9:00-18:00. No llames a empresas después de las 17:00 (hora japonesa)</li>
-          <li>• <strong>Mejor momento para llamar a {country.name}:</strong> entre las 9:00 y 14:00 o 17:00 y 22:00 (hora local)</li>
-          <li>• <strong>Diferencia actual:</strong> cuando en Japón son las 12:00, en {country.name} son las {(12 - (jpHour - lcHour) + 24) % 24}:00</li>
-        </ul>
       </div>
     </div>
   );

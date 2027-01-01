@@ -1,9 +1,9 @@
 "use client";
 
 import { useState, useEffect } from "react";
-import { useRouter } from "next/navigation";
 import { useAuth } from "@/contexts/AuthContext";
 import { apiFetch } from "@/lib/api";
+import LoginInvite from "@/components/LoginInvite";
 
 interface ExpenseGroup {
   id: string;
@@ -35,7 +35,6 @@ interface GroupDetail extends ExpenseGroup {
 
 export default function SharedExpensesPage() {
   const { user, token, loading: authLoading } = useAuth();
-  const router = useRouter();
   const [groups, setGroups] = useState<ExpenseGroup[]>([]);
   const [loading, setLoading] = useState(true);
   const [selectedGroup, setSelectedGroup] = useState<GroupDetail | null>(null);
@@ -62,9 +61,9 @@ export default function SharedExpensesPage() {
 
   useEffect(() => {
     if (authLoading) return;
-    if (!token) { router.push("/login"); return; }
+    if (!token) return;
     loadGroups();
-  }, [authLoading, token, router]);
+  }, [authLoading, token]);
 
   const createGroup = async (e: React.FormEvent) => {
     e.preventDefault();
@@ -123,7 +122,15 @@ export default function SharedExpensesPage() {
     } catch {}
   };
 
-  if (!user) return null;
+  if (!user) {
+    return (
+      <div className="max-w-4xl mx-auto px-4 py-12">
+        <h1 className="text-4xl font-bold text-gray-900 mb-2">💸 Gastos compartidos</h1>
+        <p className="text-gray-600 mb-8">Apunta quién paga cada cosa y mira cómo queda la cuenta de cada persona.</p>
+        {!authLoading && <LoginInvite text="Con una cuenta puedes crear el grupo del viaje y guardar los gastos." />}
+      </div>
+    );
+  }
 
   if (selectedGroup) {
     return (
@@ -185,7 +192,7 @@ export default function SharedExpensesPage() {
               </div>
             </div>
             <div>
-              <label className="block text-xs text-gray-500 mb-1">Descripcion</label>
+              <label className="block text-xs text-gray-500 mb-1">Descripción</label>
               <input type="text" value={expDesc} onChange={(e) => setExpDesc(e.target.value)} className="w-full border border-gray-300 rounded-lg px-3 py-1.5 text-sm" placeholder="Cena, transporte, hotel..." />
             </div>
             <div>
@@ -233,7 +240,7 @@ export default function SharedExpensesPage() {
       <div className="flex items-center justify-between mb-8">
         <div>
           <h1 className="text-4xl font-bold text-gray-900 mb-2">💸 Gastos Compartidos</h1>
-          <p className="text-gray-600">Divide gastos con tus companeros de viaje</p>
+          <p className="text-gray-600">Divide los gastos con quienes viajan contigo</p>
         </div>
         <button onClick={() => setShowCreate(!showCreate)} className="bg-red-600 text-white px-4 py-2 rounded-lg font-medium hover:bg-red-700 transition">
           {showCreate ? "Cancelar" : "+ Grupo"}
@@ -244,10 +251,10 @@ export default function SharedExpensesPage() {
         <form onSubmit={createGroup} className="bg-white rounded-xl shadow-sm border border-gray-100 p-6 mb-8 space-y-4">
           <div>
             <label className="block text-sm font-medium text-gray-700 mb-1">Nombre del grupo</label>
-            <input type="text" value={groupName} onChange={(e) => setGroupName(e.target.value)} required placeholder="Viaje a Tokio 2026" className="w-full border border-gray-300 rounded-lg px-3 py-2" />
+            <input type="text" value={groupName} onChange={(e) => setGroupName(e.target.value)} required placeholder="Viaje a Tokio 2027" className="w-full border border-gray-300 rounded-lg px-3 py-2" />
           </div>
           <div>
-            <label className="block text-sm font-medium text-gray-700 mb-1">Descripcion</label>
+            <label className="block text-sm font-medium text-gray-700 mb-1">Descripción</label>
             <input type="text" value={groupDesc} onChange={(e) => setGroupDesc(e.target.value)} placeholder="Grupo de amigos..." className="w-full border border-gray-300 rounded-lg px-3 py-2" />
           </div>
           <button type="submit" className="bg-red-600 text-white px-6 py-2 rounded-lg font-medium hover:bg-red-700 transition">Crear grupo</button>
