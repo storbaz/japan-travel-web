@@ -7,7 +7,7 @@ export default function PrivacyPage() {
   return (
     <div className="max-w-3xl mx-auto px-4 py-12">
       <h1 className="text-3xl font-bold text-gray-900 mb-6">Politica de Privacidad</h1>
-      <p className="text-sm text-gray-500 mb-8">Ultima actualizacion: 25 de julio de 2026</p>
+      <p className="text-sm text-gray-500 mb-8">Ultima actualizacion: 1 de enero de 2027</p>
 
       <div className="prose prose-gray max-w-none space-y-6 text-gray-700 text-sm leading-relaxed">
         <section>
@@ -16,7 +16,7 @@ export default function PrivacyPage() {
           <ul className="list-disc pl-5 mt-2 space-y-1">
             <li><strong>Cuenta:</strong> Nombre, email y contrasena (encriptada) cuando te registras.</li>
             <li><strong>Ubicacion:</strong> Solo cuando el usuario lo activa voluntariamente para mostrar puntos cercanos en el mapa. No se almacena ni se comparte.</li>
-            <li><strong>Datos de uso:</strong> Estadisticas anonimas de uso de la app (paginas visitadas, funciones utilizadas) para mejorar el servicio.</li>
+            <li><strong>Datos de uso:</strong> Estadisticas anonimas de uso de la app (paginas visitadas, funciones utilizadas) para mejorar el servicio. Las medimos con Google Analytics, Vercel Analytics y Cloudflare Web Analytics; este ultimo no usa cookies.</li>
           </ul>
         </section>
 
@@ -34,7 +34,7 @@ export default function PrivacyPage() {
           <p>No vendemos ni compartimos tu informacion personal con terceros, excepto:</p>
           <ul className="list-disc pl-5 mt-2 space-y-1">
             <li>Cuando lo exija la ley.</li>
-            <li>Con proveedores de servicios necesarios para el funcionamiento de la app (hosting, base de datos).</li>
+            <li>Con proveedores de servicios necesarios para el funcionamiento de la app (hosting, base de datos, medicion de visitas).</li>
           </ul>
         </section>
 

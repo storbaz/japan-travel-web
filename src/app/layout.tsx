@@ -175,6 +175,12 @@ export default function RootLayout({
         </ThemeProvider>
         <BottomNav />
         <Analytics />
+        <script
+          defer
+          type="module"
+          src="https://static.cloudflareinsights.com/beacon.min.js"
+          data-cf-beacon='{"token": "60451dd752324eb3b6f052943b88f85e"}'
+        />
       </body>
     </html>
   );

@@ -11,7 +11,7 @@ export default function CookiesPage() {
   return (
     <div className="max-w-3xl mx-auto px-4 py-12">
       <h1 className="text-3xl font-bold text-gray-900 mb-6">Política de cookies</h1>
-      <p className="text-sm text-gray-500 mb-8">Última actualización: 15 de noviembre de 2026</p>
+      <p className="text-sm text-gray-500 mb-8">Última actualización: 1 de enero de 2027</p>
 
       <div className="prose prose-gray max-w-none space-y-6 text-gray-700 text-sm leading-relaxed">
         <section>
@@ -37,7 +37,9 @@ export default function CookiesPage() {
           <p>
             Usamos Google Analytics y Vercel Analytics para saber qué páginas se visitan y mejorar el
             contenido. Los datos se tratan de forma agregada: páginas vistas, dispositivo, país y
-            origen de la visita. Puedes rechazarlas sin que afecte al uso de la web.
+            origen de la visita. Puedes rechazarlas sin que afecte al uso de la web. También usamos
+            Cloudflare Web Analytics, que cuenta las visitas sin cookies ni almacenamiento en tu
+            dispositivo.
           </p>
         </section>
 
