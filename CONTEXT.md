@@ -36,7 +36,7 @@ ViajApp está en producción en https://www.viajapp.app con 58+ páginas funcion
 ## Afiliados (enlaces confirmados)
 
 - **GetYourGuide:** `partner_id=NRWCY1R` (slugs: tokyo-l193, osaka-l1204, kyoto-l96826, hiroshima-l32662, nara-l1707, kanazawa-l32537, hakone-l1875, nagoya-l32669)
-- **Booking:** `aid=3049503`
+- **Booking:** red CJ (`src/lib/booking.ts`)
 - **Amazon JP:** `tag=viajapp-21`
 - **AdSense:** `ca-pub-3991602479547271`
 - **Japan Wireless:** `https://www.japan-wireless.com/?via=antonio` — pendiente integrar en trip planner y página de connectivity

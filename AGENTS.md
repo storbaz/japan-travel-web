@@ -39,7 +39,7 @@ ViajApp es una plataforma web de viajes a Japón con 63+ páginas, desplegada en
 - Google AdSense: `ca-pub-3991602479547271`
 - Amazon JP: `tag=viajapp-21`
 - GetYourGuide: `partner_id=NRWCY1R`
-- Booking.com: `aid=3049503`
+- Booking.com: red CJ (`src/lib/booking.ts`)
 
 ## Estructura de archivos
 

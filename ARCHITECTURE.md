@@ -76,7 +76,7 @@ Si 401 → limpia localStorage → redirect /login
 | Google AdSense | `ca-pub-3991602479547271` | Múltiples páginas (AdBanner) |
 | GetYourGuide | `partner_id=NRWCY1R` | Trip planner, city pages, food |
 | Klook | — | Trip planner (actividades) |
-| Booking.com | `aid=3049503` | City pages (hoteles) |
+| Booking.com | red CJ (`src/lib/booking.ts`) | City pages (hoteles) |
 | Amazon JP | `tag=viajapp-21` | Forgot-to-buy, shopping |
 
 ## Slugs de GetYourGuide
