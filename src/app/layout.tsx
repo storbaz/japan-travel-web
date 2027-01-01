@@ -7,6 +7,7 @@ import Navbar from "@/components/Navbar";
 import BottomNav from "@/components/BottomNav";
 import Footer from "@/components/Footer";
 import ServiceWorker from "@/components/ServiceWorker";
+import CookieConsent from "@/components/CookieConsent";
 import ClientShell from "@/components/ClientShell";
 
 const now = new Date();
@@ -154,13 +155,6 @@ export default function RootLayout({
         {process.env.NEXT_PUBLIC_ADSENSE_CLIENT && (
           <script async src={`https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=${process.env.NEXT_PUBLIC_ADSENSE_CLIENT}`} crossOrigin="anonymous" />
         )}
-        <script async defer src="https://widget.getyourguide.com/dist/pa.umd.production.min.js" data-gyg-partner-id="NRWCY1R" />
-        {process.env.NEXT_PUBLIC_GA_ID && (
-          <>
-            <script async src={`https://www.googletagmanager.com/gtag/js?id=${process.env.NEXT_PUBLIC_GA_ID}`} />
-            <script dangerouslySetInnerHTML={{ __html: `window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());gtag('config','${process.env.NEXT_PUBLIC_GA_ID}');` }} />
-          </>
-        )}
       </head>
       <body className="bg-gray-50 min-h-screen">
         <ServiceWorker />
@@ -174,6 +168,7 @@ export default function RootLayout({
           </AuthProvider>
         </ThemeProvider>
         <BottomNav />
+        <CookieConsent />
         <Analytics />
         <script
           defer

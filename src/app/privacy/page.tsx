@@ -16,7 +16,7 @@ export default function PrivacyPage() {
           <ul className="list-disc pl-5 mt-2 space-y-1">
             <li><strong>Cuenta:</strong> Nombre, email y contrasena (encriptada) cuando te registras.</li>
             <li><strong>Ubicacion:</strong> Solo cuando el usuario lo activa voluntariamente para mostrar puntos cercanos en el mapa. No se almacena ni se comparte.</li>
-            <li><strong>Datos de uso:</strong> Estadisticas anonimas de uso de la app (paginas visitadas, funciones utilizadas) para mejorar el servicio. Las medimos con Google Analytics, Vercel Analytics y Cloudflare Web Analytics; este ultimo no usa cookies.</li>
+            <li><strong>Datos de uso:</strong> Estadisticas anonimas de uso de la app (paginas visitadas, funciones utilizadas) para mejorar el servicio. Las medimos con Vercel Analytics y Cloudflare Web Analytics, que no usan cookies, y con Google Analytics solo si aceptas sus cookies.</li>
           </ul>
         </section>
 

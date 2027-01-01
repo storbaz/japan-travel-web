@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import CookieSettingsButton from "@/components/CookieSettingsButton";
 
 export const metadata: Metadata = {
   title: "Política de cookies",
@@ -35,18 +36,18 @@ export default function CookiesPage() {
         <section>
           <h2 className="text-xl font-bold text-gray-900 mb-2">3. Cookies de medición</h2>
           <p>
-            Usamos Google Analytics y Vercel Analytics para saber qué páginas se visitan y mejorar el
-            contenido. Los datos se tratan de forma agregada: páginas vistas, dispositivo, país y
-            origen de la visita. Puedes rechazarlas sin que afecte al uso de la web. También usamos
-            Cloudflare Web Analytics, que cuenta las visitas sin cookies ni almacenamiento en tu
-            dispositivo.
+            Usamos Google Analytics para saber qué páginas se visitan y mejorar el contenido. Solo se
+            activa si aceptas las cookies, y puedes rechazarlas sin que afecte al uso de la web. Los
+            datos se tratan de forma agregada: páginas vistas, dispositivo, país y origen de la visita.
+            También usamos Vercel Analytics y Cloudflare Web Analytics, que cuentan las visitas sin
+            cookies ni almacenamiento en tu dispositivo.
           </p>
         </section>
 
         <section>
           <h2 className="text-xl font-bold text-gray-900 mb-2">4. Cookies publicitarias</h2>
           <p>
-            ViajApp muestra anuncios de Google AdSense. Google y sus socios pueden usar cookies para
+            ViajApp puede mostrar anuncios de Google AdSense. Google y sus socios pueden usar cookies para
             mostrar anuncios personalizados según tus visitas a este y otros sitios. Puedes gestionar
             la personalización en{" "}
             <a
@@ -66,7 +67,8 @@ export default function CookiesPage() {
           <p>
             Cuando pulsas un enlace de afiliado (Booking, GetYourGuide, DiscoverCars, Tiqets o
             Amazon), el comercio puede instalar una cookie para atribuir la compra. Esa cookie la
-            gestiona el comercio y se rige por su propia política de cookies.
+            gestiona el comercio y se rige por su propia política de cookies. Si aceptas las cookies,
+            GetYourGuide guarda además un identificador al entrar en ViajApp para atribuir las reservas.
           </p>
         </section>
 
@@ -74,8 +76,12 @@ export default function CookiesPage() {
           <h2 className="text-xl font-bold text-gray-900 mb-2">6. Cómo aceptar, rechazar o eliminar</h2>
           <p>
             Al entrar por primera vez verás un aviso para aceptar o rechazar las cookies no
-            necesarias. Puedes cambiar tu elección cuando quieras desde el enlace «Cookies» del pie de
-            página. Además, puedes bloquear o eliminar cookies desde la configuración de tu navegador:
+            necesarias. Puedes cambiar tu elección cuando quieras en esta página, que está enlazada
+            como «Cookies» al pie de la web:
+          </p>
+          <CookieSettingsButton />
+          <p className="mt-4">
+            Además, puedes bloquear o eliminar cookies desde la configuración de tu navegador:
           </p>
           <ul className="list-disc pl-5 mt-2 space-y-1">
             <li>Chrome: Configuración → Privacidad y seguridad → Cookies.</li>
