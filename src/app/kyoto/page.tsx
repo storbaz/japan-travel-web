@@ -22,9 +22,9 @@ const kyoto: CityData = {
   bookingSearch: "Kyoto",
   tiqetsUrl: "https://www.tiqets.com/en/kyoto-attractions-c72420/?partner=viajaapp-188875",
   mustSee: [
-    { name: "Fushimi Inari", description: "Los mas de 10,000 torii naranjas. Senderismo y fotos icónicas.", free: true },
+    { name: "Fushimi Inari", description: "Los mas de 10,000 torii naranjas. Senderismo y fotos icónicas.", free: true, href: "/place/fushimi-inari" },
     { name: "Kinkaku-ji (Pabellon Dorado)", description: "Templo cubierto de oro reflejado en un estanque. Impresionante.", free: false },
-    { name: "Arashiyama Bamboo Grove", description: "Bosque de bambu gigante. Paseo etereo y fotografico.", free: true },
+    { name: "Arashiyama Bamboo Grove", description: "Bosque de bambu gigante. Paseo etereo y fotografico.", free: true, href: "/place/arashiyama-bamboo" },
     { name: "Gion", description: "Barrio de geishas. Pasea por las calles de tarde para ver maikos.", free: true },
     { name: "Kiyomizu-dera", description: "Templo con terraza de madera con vistas a la ciudad. Patrimonio UNESCO.", free: false },
     { name: "Nijo Castle", description: "Castillo con suelo cantarin que alertaba de intrusos.", free: false },

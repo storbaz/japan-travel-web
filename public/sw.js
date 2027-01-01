@@ -1,4 +1,4 @@
-const CACHE_NAME = "japan-travel-v9";
+const CACHE_NAME = "japan-travel-v10";
 const API_CACHE = "japan-travel-api-v2";
 const MAPS_CACHE = "japan-travel-maps-v1";
 
@@ -56,7 +56,6 @@ const PRECACHE_URLS = [
 const OFFLINE_PAGES = ["/", "/offline", "/phrases", "/emergency", "/allergy-card", "/itineraries"];
 const OFFLINE_DATA = [
   ...["basico", "restaurante", "compras", "transporte", "hotel", "emergencia"].map((c) => `/api/content/culture/phrases?category=${c}`),
-  ...["contacts", "phrases", "hospitals", "tips"].map((name) => `/api/content/emergency/${name}`),
   "/api/content/culture/allergies",
 ];
 

@@ -22,7 +22,8 @@ const tokyo: CityData = {
   bookingSearch: "Tokyo",
   tiqetsUrl: "https://www.tiqets.com/en/tokyo-attractions-c72181/?partner=viajaapp-188875",
   mustSee: [
-    { name: "Sensoji (Asakusa)", description: "El templo mas antiguo de Tokio. Entrada gratuita, espectacular de noche.", free: true },
+    { name: "Sensoji (Asakusa)", description: "El templo mas antiguo de Tokio. Entrada gratuita, espectacular de noche.", free: true, href: "/place/senso-ji" },
+    { name: "Cruce de Shibuya", description: "Hasta mil personas cruzando a la vez, junto a la estatua de Hachiko. Gratis.", free: true, href: "/place/shibuya-crossing" },
     { name: "Shibuya Sky", description: "Mirador panoramico en el techo del Shibuya Scramble Square. Vistas 360°.", free: false },
     { name: "Meiji Jingu", description: "Santuario dedicado al Emperador Meiji. Bosque tranquilo en el corazon de la ciudad.", free: true },
     { name: "Tokyo Skytree", description: "La torre mas alta del mundo (634m). Vistas increibles y tiendas.", free: false },

@@ -23,7 +23,7 @@ const osaka: CityData = {
   tiqetsUrl: "https://www.tiqets.com/en/osaka-attractions-c28/?partner=viajaapp-188875",
   mustSee: [
     { name: "Osaka Castle", description: "Castillo historico con museo interior y vistas desde el top floor.", free: false },
-    { name: "Dotonbori", description: "La calle de la fama: neones gigantes, comida callejera, el Glico Man.", free: true },
+    { name: "Dotonbori", description: "La calle de la fama: neones gigantes, comida callejera y el cartel de Glico, en obras hasta la primavera de 2027.", free: true, href: "/place/dotonbori" },
     { name: "Shinsekai", description: "Barrio retro con el Tsutenkaku Tower y kushikatsu (brochetas fritas).", free: true },
     { name: "Universal Studios Japan", description: "El parque tematico mas grande de Japon. Harry Potter, Mario Bros.", free: false },
     { name: "Mercado Kuromon", description: "El mercado de Osaka. Mariscos frescos, fruta, street food.", free: true },

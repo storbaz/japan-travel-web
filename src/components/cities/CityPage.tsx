@@ -8,7 +8,7 @@ export interface CityData {
   population: string;
   bestTime: string;
   avgCost: string;
-  mustSee: { name: string; description: string; free: boolean }[];
+  mustSee: { name: string; description: string; free: boolean; href?: string }[];
   food: { name: string; description: string; price: string }[];
   neighborhoods: { name: string; description: string }[];
   gettingAround: string[];
@@ -60,6 +60,11 @@ export default function CityPage({ city }: { city: CityData }) {
                 {place.free && <span className="text-xs bg-green-100 text-green-700 px-2 py-0.5 rounded-full">Gratis</span>}
               </div>
               <p className="text-sm text-gray-600 mt-1">{place.description}</p>
+              {place.href && (
+                <Link href={place.href} className="text-sm text-red-600 hover:text-red-700 font-medium mt-2 inline-block">
+                  Ver guía de {place.name} →
+                </Link>
+              )}
             </div>
           ))}
         </div>

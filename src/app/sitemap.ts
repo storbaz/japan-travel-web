@@ -1,46 +1,12 @@
 import { MetadataRoute } from "next";
 import { blogPosts } from "@/lib/blog";
-import { API_URL } from "@/lib/api";
+import { places } from "@/lib/places";
 
 const BASE_URL = "https://www.viajapp.app";
 
-const AUTO_GENERATED_DATE_RE = /-\d{4}-\d{2}-\d{2}$/;
-
-async function getApiBlogPosts(): Promise<{ slug: string; date: string }[]> {
-  try {
-    const res = await fetch(`${API_URL}/v1/blog/posts`, {
-      next: { revalidate: 3600 },
-      signal: AbortSignal.timeout(5000),
-    });
-    if (res.ok) {
-      const data = await res.json();
-      const posts = data.posts || [];
-      return posts
-        .map((p: { slug?: string; date?: string; created_at?: string }) => ({
-          slug: p.slug || "",
-          date: p.date || p.created_at || "",
-        }))
-        .filter((p: { slug: string }) => p.slug && !AUTO_GENERATED_DATE_RE.test(p.slug));
-    }
-  } catch (error) {
-    console.error("Error fetching API blog posts for sitemap:", error);
-  }
-  return [];
-}
-
-const placeSlugs = [
-  "senso-ji",
-  "fushimi-inari",
-  "shibuya-crossing",
-  "arashiyama-bamboo",
-  "dotonbori",
-];
-
 const blogUrl = (slug: string) => `${BASE_URL}/blog/${encodeURIComponent(slug)}`;
 
-export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
-  const apiPosts = await getApiBlogPosts();
-
+export default function sitemap(): MetadataRoute.Sitemap {
   const pages = [
     { path: "", priority: 1, changeFrequency: "weekly" as const },
     { path: "/about", priority: 0.8, changeFrequency: "monthly" as const },
@@ -117,13 +83,7 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
       changeFrequency: "weekly" as const,
       priority: 0.8,
     })),
-    ...apiPosts.map((post) => ({
-      url: blogUrl(post.slug),
-      lastModified: post.date ? new Date(post.date) : new Date(),
-      changeFrequency: "weekly" as const,
-      priority: 0.8,
-    })),
-    ...placeSlugs.map((slug) => ({
+    ...Object.keys(places).map((slug) => ({
       url: `${BASE_URL}/place/${slug}`,
       lastModified: new Date(),
       changeFrequency: "monthly" as const,

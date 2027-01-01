@@ -1,155 +1,126 @@
-"use client";
-
-import { useState } from "react";
+import type { Metadata } from "next";
 import Link from "next/link";
-import { useParams } from "next/navigation";
-import { useExchangeRate, yenToEur } from "@/hooks/useExchangeRate";
+import { notFound } from "next/navigation";
+import { places, PLACES_CHECKED } from "@/lib/places";
 
-const places: Record<string, {
-  name: string;
-  city: string;
-  type: string;
-  description: string;
-  address: string;
-  hours: string;
-  price: string;
-  tips: string[];
-  mapQuery: string;
-  gygLink?: string;
-  bookingLink?: string;
-}> = {
-  "senso-ji": {
-    name: "Senso-ji",
-    city: "Tokio",
-    type: "Templo",
-    description: "El templo mas antiguo de Tokio, fundado en 645 d.C. El torii Kaminarimon y la calle Nakamise son iconicos.",
-    address: "2-3-1 Asakusa, Taito-ku, Tokio",
-    hours: "Templo: 24h. Recinto principal: 6:00-17:00",
-    price: "Gratis",
-    tips: ["Ve temprano (antes de 8am) para evitar multitudes", "Los souvenirs de Nakamise son caros: busca en calles laterales", "El templo iluminado de noche es espectacular"],
-    mapQuery: "Senso-ji Temple Tokyo",
-  },
-  "fushimi-inari": {
-    name: "Fushimi Inari Taisha",
-    city: "Kioto",
-    type: "Santuario",
-    description: "Mas de 10,000 torii naranjas que cubren un sendero de montaña. El hike completo dura 2-3 horas.",
-    address: "68 Fukakusa Yabunouchicho, Fushimi-ku, Kioto",
-    hours: "24h (recinto principal hasta 18:00)",
-    price: "Gratis",
-    tips: ["El recorrido completo tarda 2-3 horas", "La mitad del camino ya es impresionante", "Los ramen del pie de la montana son excelentes"],
-    mapQuery: "Fushimi Inari Taisha Kyoto",
-  },
-  "shibuya-crossing": {
-    name: "Shibuya Crossing",
-    city: "Tokio",
-    type: "Atraccion",
-    description: "El cruce peatonal mas famoso del mundo. Hasta 3,000 personas cruzan a la vez.",
-    address: "Shibuya, Tokio",
-    hours: "24h",
-    price: "Gratis",
-    tips: ["Ve al Starbucks del Shibuya Sky para ver desde arriba", "Shibuya Sky (mirador) vale la pena", "La estatua de Hachiko esta al lado"],
-    mapQuery: "Shibuya Crossing Tokyo",
-  },
-  "arashiyama-bamboo": {
-    name: "Bosque de Bambu de Arashiyama",
-    city: "Kioto",
-    type: "Naturaleza",
-    description: "Un sendero entre bambues gigantes que crean un efecto hipnotico. Imprescindible en Kioto.",
-    address: "Sagaogurayama Tabuchiyamacho, Ukyo-ku, Kioto",
-    hours: "24h",
-    price: "Gratis",
-    tips: ["Ve antes de las 8am para evitar multitudes", "El mejor momento es cuando sopla el viento", "Combina con el Puente Togetsukyo y el Monkey Park"],
-    mapQuery: "Arashiyama Bamboo Grove Kyoto",
-  },
-  "dotonbori": {
-    name: "Dotonbori",
-    city: "Osaka",
-    type: "Barrio",
-    description: "La calle mas famosa de Osaka: neones gigantes, el Glico Man y la mejor street food de Japon.",
-    address: "Dotonbori, Chuo-ku, Osaka",
-    hours: "24h (restaurantes hasta tarde)",
-    price: "Gratis (comida desde ¥500)",
-    tips: ["Prueba takoyaki en Wanaka o Kukuru", "El Glico Man es mejor de noche", "Evita los restaurantes con colas enormes: hay alternativas igual de buenas"],
-    mapQuery: "Dotonbori Osaka",
-  },
-};
+interface Props {
+  params: Promise<{ slug: string }>;
+}
 
-export default function PlacePage() {
-  const { slug } = useParams();
-  const { rate } = useExchangeRate();
-  const place = places[slug as string];
+export const dynamicParams = false;
 
-  if (!place) {
-    return (
-      <div className="max-w-4xl mx-auto px-4 py-12 text-center">
-        <div className="text-6xl mb-4">🔍</div>
-        <h1 className="text-2xl font-bold text-gray-900 mb-2">Lugar no encontrado</h1>
-        <p className="text-gray-600 mb-6">Este lugar no esta disponible aun.</p>
-        <Link href="/" className="bg-red-600 text-white px-6 py-2 rounded-lg font-medium hover:bg-red-700 transition">Volver al inicio</Link>
-      </div>
-    );
-  }
+export function generateStaticParams() {
+  return Object.keys(places).map((slug) => ({ slug }));
+}
+
+export async function generateMetadata({ params }: Props): Promise<Metadata> {
+  const { slug } = await params;
+  const place = places[slug];
+  if (!place) return {};
+  return {
+    title: place.metaTitle,
+    description: place.metaDescription,
+    alternates: { canonical: `/place/${slug}` },
+    openGraph: { title: place.metaTitle, description: place.metaDescription },
+  };
+}
+
+export default async function PlacePage({ params }: Props) {
+  const { slug } = await params;
+  const place = places[slug];
+  if (!place) notFound();
+
+  const others = Object.entries(places).filter(([key]) => key !== slug);
 
   return (
     <div className="max-w-4xl mx-auto px-4 py-12">
-      <Link href="/" className="text-red-600 hover:text-red-700 text-sm font-medium mb-6 inline-block">← Inicio</Link>
+      <Link href={place.cityHref} className="text-red-600 hover:text-red-700 text-sm font-medium mb-6 inline-block">
+        ← Guía de {place.city}
+      </Link>
 
       <article>
-        <div className="mb-6">
-          <span className="text-xs font-medium px-3 py-1 rounded-full bg-red-100 text-red-700">{place.type}</span>
-          <span className="text-xs text-gray-400 ml-3">{place.city}</span>
+        <div className="mb-4 text-xs">
+          <span className="font-medium px-3 py-1 rounded-full bg-red-100 text-red-700">{place.type}</span>
+          <span className="text-gray-500 ml-3">{place.city}</span>
         </div>
 
-        <h1 className="text-3xl sm:text-4xl font-bold text-gray-900 mb-4">{place.name}</h1>
-        <p className="text-gray-600 text-lg mb-8">{place.description}</p>
+        <h1 className="text-3xl sm:text-4xl font-bold text-gray-900">{place.name}</h1>
+        <p lang="ja" className="text-gray-500 mt-1 mb-4">{place.japanese}</p>
+        <p className="text-gray-700 text-lg leading-relaxed mb-8">{place.intro}</p>
 
-        <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 mb-8">
-          <div className="bg-white rounded-xl border border-gray-100 p-5">
-            <h3 className="font-bold text-gray-900 mb-1">Direccion</h3>
-            <p className="text-sm text-gray-600">{place.address}</p>
-          </div>
-          <div className="bg-white rounded-xl border border-gray-100 p-5">
-            <h3 className="font-bold text-gray-900 mb-1">Horario</h3>
-            <p className="text-sm text-gray-600">{place.hours}</p>
-          </div>
-          <div className="bg-white rounded-xl border border-gray-100 p-5">
-            <h3 className="font-bold text-gray-900 mb-1">Precio</h3>
-            <p className="text-sm text-gray-600">{place.price}</p>
-          </div>
-          <div className="bg-white rounded-xl border border-gray-100 p-5">
-            <h3 className="font-bold text-gray-900 mb-1">Ubicacion</h3>
-            <a href={`https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(place.mapQuery)}`} target="_blank" rel="noopener noreferrer" className="text-sm text-blue-600 hover:underline">Ver en Google Maps ↗</a>
-          </div>
-        </div>
+        <dl className="grid grid-cols-1 sm:grid-cols-2 gap-4 mb-4">
+          {place.facts.map((fact) => (
+            <div key={fact.label} className="bg-white rounded-xl border border-gray-100 p-5">
+              <dt className="font-bold text-gray-900 mb-1">{fact.label}</dt>
+              <dd className="text-sm text-gray-600">{fact.value}</dd>
+            </div>
+          ))}
+        </dl>
+        <a
+          href={`https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(place.mapQuery)}`}
+          target="_blank"
+          rel="noopener noreferrer"
+          className="text-sm text-blue-600 hover:underline inline-block mb-10"
+        >
+          📍 Ver en Google Maps ↗
+        </a>
 
-        <div className="bg-white rounded-xl border border-gray-100 p-6 mb-8">
+        {place.sections.map((section) => (
+          <section key={section.title} className="mb-10">
+            <h2 className="text-2xl font-bold text-gray-900 mb-3">{section.title}</h2>
+            {section.paragraphs.map((paragraph) => (
+              <p key={paragraph} className="text-gray-700 leading-relaxed mb-4">{paragraph}</p>
+            ))}
+          </section>
+        ))}
+
+        <section className="bg-white rounded-xl border border-gray-100 p-6 mb-10">
           <h2 className="text-xl font-bold text-gray-900 mb-4">Consejos</h2>
-          <ul className="space-y-2">
-            {place.tips.map((tip, i) => (
-              <li key={i} className="flex items-start gap-2 text-sm text-gray-700">
-                <span className="text-red-500 mt-0.5">•</span>
-                <span>{tip}</span>
+          <ul className="list-disc pl-5 space-y-2 text-gray-700">
+            {place.tips.map((tip) => (
+              <li key={tip}>{tip}</li>
+            ))}
+          </ul>
+        </section>
+
+        <section className="mb-10">
+          <h2 className="text-2xl font-bold text-gray-900 mb-4">Preguntas frecuentes</h2>
+          <div className="space-y-4">
+            {place.faqs.map((faq) => (
+              <div key={faq.q} className="bg-white rounded-xl border border-gray-100 p-5">
+                <h3 className="font-bold text-gray-900 mb-1">{faq.q}</h3>
+                <p className="text-gray-700 text-sm leading-relaxed">{faq.a}</p>
+              </div>
+            ))}
+          </div>
+        </section>
+
+        <section className="text-sm text-gray-600 mb-10">
+          <h2 className="font-bold text-gray-900 mb-2">Fuentes</h2>
+          <p className="mb-2">Horarios y precios consultados el {PLACES_CHECKED}. Pueden cambiar: confírmalos antes de ir.</p>
+          <ul className="list-disc pl-5 space-y-1">
+            {place.sources.map((source) => (
+              <li key={source.url}>
+                <a href={source.url} target="_blank" rel="noopener noreferrer" className="text-blue-600 hover:underline">
+                  {source.label}
+                </a>
               </li>
             ))}
           </ul>
-        </div>
-
-        <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
-          <a href={`https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(place.mapQuery)}`} target="_blank" rel="noopener noreferrer" className="bg-white rounded-xl border border-gray-100 p-5 hover:shadow-md transition-all text-center">
-            <div className="text-3xl mb-2">🗺️</div>
-            <div className="font-bold text-gray-900">Google Maps</div>
-            <div className="text-xs text-blue-600 mt-1">Abrir ↗</div>
-          </a>
-          {place.gygLink && (
-            <a href={place.gygLink} target="_blank" rel="noopener noreferrer" className="bg-white rounded-xl border border-gray-100 p-5 hover:shadow-md transition-all text-center">
-              <div className="text-3xl mb-2">🎯</div>
-              <div className="font-bold text-gray-900">Experiencias</div>
-              <div className="text-xs text-blue-600 mt-1">GetYourGuide ↗</div>
-            </a>
-          )}
-        </div>
+        </section>
       </article>
+
+      <nav aria-label="Otros lugares">
+        <h2 className="text-xl font-bold text-gray-900 mb-4">Otros lugares</h2>
+        <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
+          {others.map(([key, other]) => (
+            <Link key={key} href={`/place/${key}`} className="bg-white rounded-xl border border-gray-100 p-4 hover:shadow-md transition">
+              <span className="font-bold text-gray-900 block">{other.name}</span>
+              <span className="text-sm text-gray-600">{other.city}</span>
+            </Link>
+          ))}
+        </div>
+      </nav>
     </div>
   );
 }
