@@ -12,7 +12,7 @@ export default function CookiesPage() {
   return (
     <div className="max-w-3xl mx-auto px-4 py-12">
       <h1 className="text-3xl font-bold text-gray-900 mb-6">Política de cookies</h1>
-      <p className="text-sm text-gray-500 mb-8">Última actualización: 1 de enero de 2027</p>
+      <p className="text-sm text-gray-500 mb-8">Última actualización: 2 de enero de 2027</p>
 
       <div className="prose prose-gray max-w-none space-y-6 text-gray-700 text-sm leading-relaxed">
         <section>
@@ -65,8 +65,8 @@ export default function CookiesPage() {
         <section>
           <h2 className="text-xl font-bold text-gray-900 mb-2">5. Cookies de afiliados</h2>
           <p>
-            Cuando pulsas un enlace de afiliado (Booking, GetYourGuide, DiscoverCars, Tiqets o
-            Amazon), el comercio puede instalar una cookie para atribuir la compra. En el caso de Booking, el enlace pasa antes por la red de afiliados CJ,
+            Cuando pulsas un enlace de afiliado (Booking, GetYourGuide, Klook, Viator, Tiqets,
+            Amazon, Japan Wireless, Ninja WiFi, Japan Bullet Train, Japan Bus Tickets o Airport Taxi Tokyo), el comercio puede instalar una cookie para atribuir la compra. En el caso de Booking, el enlace pasa antes por la red de afiliados CJ,
             que también puede instalar la suya. Esa cookie la
             gestiona el comercio y se rige por su propia política de cookies. Si aceptas las cookies,
             GetYourGuide guarda además un identificador al entrar en ViajApp para atribuir las reservas.
