@@ -4,6 +4,7 @@ import { useEffect, useRef, useSyncExternalStore } from "react";
 import { getCookieChoice, subscribeCookieChoice } from "@/lib/cookieConsent";
 
 const TIQETS_PARTNER = "viajaapp-188875";
+const TIQETS_TOKYO = "72181";
 const TIQETS_LOADER = "https://widgets.tiqets.com/loader.js";
 
 interface TiqetsWidgetProps {
@@ -36,7 +37,7 @@ export default function TiqetsWidget({ itemCount = 6, title = "Entradas y experi
         data-content-type="product"
         data-partner={TIQETS_PARTNER}
         data-item_count={itemCount}
-        data-destination-type="recommendation"
+        data-city-id={TIQETS_TOKYO}
         data-language="es"
         data-currency="EUR"
       />

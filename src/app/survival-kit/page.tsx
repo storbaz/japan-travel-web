@@ -219,7 +219,7 @@ export default function SurvivalKitPage() {
               <div className="text-xs text-gray-500 mt-1">Explora todas las atracciones</div>
             </a>
           </div>
-          <TiqetsWidget itemCount={4} title="Las más reservadas en Japón" />
+          <TiqetsWidget itemCount={4} title="Entradas para Tokio" />
         </div>
         <div className="mt-6 bg-white rounded-xl border border-orange-200 p-6">
           <h3 className="font-bold text-gray-900 mb-4">🔋 Cargar tu movil en Japon</h3>

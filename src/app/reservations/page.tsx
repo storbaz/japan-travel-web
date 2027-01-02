@@ -517,7 +517,7 @@ export default function ReservationsPage() {
             <div className="text-sm text-gray-600 mt-1">Castillos, acuarios y ocio de la ciudad.</div>
           </a>
         </div>
-        <TiqetsWidget itemCount={6} title="Las entradas más reservadas en Japón" />
+        <TiqetsWidget itemCount={6} title="Entradas para Tokio" />
       </div>
 
       {/* Transport affiliate links */}

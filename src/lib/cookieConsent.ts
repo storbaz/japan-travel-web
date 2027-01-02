@@ -1,6 +1,6 @@
 export type CookieChoice = "accepted" | "rejected" | null;
 
-const KEY = "viajapp_cookie_choice";
+const KEY = "viajapp_cookie_choice_2";
 const EVENT = "viajapp-cookie-choice";
 
 let memory: CookieChoice = null;
