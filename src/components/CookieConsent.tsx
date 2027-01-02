@@ -59,8 +59,8 @@ export default function CookieConsent() {
       className="fixed left-3 right-3 bottom-20 lg:bottom-4 z-[1100] max-w-4xl mx-auto bg-white border border-gray-200 rounded-2xl shadow-2xl p-4 md:p-5 md:flex md:items-center md:gap-6"
     >
       <p className="text-sm text-gray-700 leading-relaxed">
-        Usamos cookies de Google Analytics y GetYourGuide para saber qué páginas se visitan y qué reservas
-        vienen de ViajApp. Solo se activan si las aceptas.{" "}
+        Usamos cookies de Google Analytics, GetYourGuide y Tiqets para saber qué páginas se visitan, mostrarte
+        entradas y saber qué reservas vienen de ViajApp. Solo se activan si las aceptas.{" "}
         <Link href="/cookies" className="text-blue-700 dark:text-blue-400 underline">
           Más información
         </Link>

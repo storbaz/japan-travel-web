@@ -38,7 +38,7 @@ export default function PrivacyPage() {
             <li>Con Google: la web carga su botón de acceso, así que recibe tu dirección IP. Si eliges entrar con tu cuenta de Google, también interviene en la identificación. Además, podemos mostrar anuncios de Google AdSense, que puede usar cookies.</li>
             <li>Con servicios de mapas: OpenStreetMap (mapas y búsqueda de direcciones) y OSRM (cálculo de rutas) reciben las direcciones que buscas o tu ubicación, si la compartes, y tu dirección IP. Si abres una ruta en Google Maps, el enlace incluye tu ubicación.</li>
             <li>Con servicios de traducción y voz: el texto que escribes en el traductor puede enviarse a MyMemory, y el que escuchas, a Google. Si usas el micrófono, tu navegador puede enviar el audio a su proveedor (por ejemplo, Google) para reconocerlo. No incluyas ahí datos personales.</li>
-            <li>Con Tiqets: en las páginas de reservas y del kit de supervivencia mostramos un recuadro suyo de entradas, así que recibe tu dirección IP.</li>
+            <li>Con Tiqets, solo si aceptas las cookies: en las páginas de reservas y del kit de supervivencia mostramos un recuadro suyo de entradas, así que recibe tu dirección IP.</li>
             <li>Con ipapi.co o ip-api.com: al abrir la página de vuelos reciben tu dirección IP para deducir desde qué país sales.</li>
             <li>Con ExchangeRate-API: recibe tu dirección IP al consultar el cambio de moneda.</li>
           </ul>
@@ -63,7 +63,7 @@ export default function PrivacyPage() {
 
         <section>
           <h2 className="text-xl font-bold text-gray-900 mb-2">6. Cookies y tecnologías similares</h2>
-          <p>Las cookies de medición y de GetYourGuide solo se activan si las aceptas. El detalle y el botón para cambiar tu elección están en la <a href="/cookies" className="text-blue-700 underline">política de cookies</a>.</p>
+          <p>Las cookies de medición, de GetYourGuide y de Tiqets solo se activan si las aceptas. El detalle y el botón para cambiar tu elección están en la <a href="/cookies" className="text-blue-700 underline">política de cookies</a>.</p>
         </section>
 
         <section>

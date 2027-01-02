@@ -69,7 +69,8 @@ export default function CookiesPage() {
             Amazon, Japan Wireless, Ninja WiFi, Japan Bullet Train, Japan Bus Tickets o Airport Taxi Tokyo), el comercio puede instalar una cookie para atribuir la compra. En el caso de Booking, el enlace pasa antes por la red de afiliados CJ,
             que también puede instalar la suya. Esa cookie la
             gestiona el comercio y se rige por su propia política de cookies. Si aceptas las cookies,
-            GetYourGuide guarda además un identificador al entrar en ViajApp para atribuir las reservas.
+            GetYourGuide guarda además un identificador al entrar en ViajApp para atribuir las reservas,
+            y Tiqets guarda el idioma y la moneda al mostrar su recuadro de entradas.
           </p>
         </section>
 

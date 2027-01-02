@@ -1,6 +1,7 @@
 "use client";
 
-import { useEffect, useRef } from "react";
+import { useEffect, useRef, useSyncExternalStore } from "react";
+import { getCookieChoice, subscribeCookieChoice } from "@/lib/cookieConsent";
 
 const TIQETS_PARTNER = "viajaapp-188875";
 const TIQETS_LOADER = "https://widgets.tiqets.com/loader.js";
@@ -11,16 +12,19 @@ interface TiqetsWidgetProps {
 }
 
 export default function TiqetsWidget({ itemCount = 6, title = "Entradas y experiencias recomendadas" }: TiqetsWidgetProps) {
+  const accepted = useSyncExternalStore(subscribeCookieChoice, getCookieChoice, () => null) === "accepted";
   const loaderLoaded = useRef(false);
 
   useEffect(() => {
-    if (loaderLoaded.current) return;
+    if (!accepted || loaderLoaded.current) return;
     loaderLoaded.current = true;
     const script = document.createElement("script");
     script.src = TIQETS_LOADER;
     script.defer = true;
     document.body.appendChild(script);
-  }, []);
+  }, [accepted]);
+
+  if (!accepted) return null;
 
   return (
     <div className="my-8">
